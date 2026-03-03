@@ -1,0 +1,23 @@
+{
+    "app": { "name": "ML Fotometría Astronómica" },
+    "nav": {
+        "bienvenida":      "Panel Principal",
+        "seleccion":       "Selección de Carpeta",
+        "clasificacion":   "Clasificación de Imágenes",
+        "validacion":      "Validación",
+        "confirmacion":    "Info Visual del Tiempo",
+        "cabecera":        "Edición Cabecera .fits",
+        "api_conexion":    "Conexión a la API",
+        "api_resultados":  "Resultados de la API",
+        "api_mapas":       "Mapas de la API"
+    },
+    "theme": { "dark": "Modo Oscuro", "light": "Modo Claro" },
+    "lang":  { "es": "Español", "en": "English" },
+    "bienvenida": {
+        "titulo":      "Panel Principal",
+        "subtitulo":   "Bienvenido a la aplicación de uso de Machine Learning para el Seguimiento Fotométrico Astronómico",
+        "acerca":      "Acerca de esta aplicación",
+        "descripcion": "Herramienta para el Análisis Avanzado de Datos Astronómicos Impulsada por Machine Learning.\nEsta aplicación representa una solución diseñada para el análisis exhaustivo de datos astronómicos.\nIntegra técnicas de Machine Learning para extraer información valiosa de las imágenes astronómicas en formato .fits.\nCaracterísticas principales:\n• Clasificación de Imágenes .fits\n• Seguimiento de la Trayectoria Estelar\n• Visualización Interactiva de Resultados\n\nImportante:\nEsta aplicación requiere una conexión activa a internet para acceder a extensas bases de datos astronómicas.",
+        "siguiente":   "Proceso Siguiente"
+    }
+}

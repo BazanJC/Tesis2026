@@ -1,0 +1,33 @@
+import flet as ft
+import importlib
+
+ROUTES = [
+    {
+        "path": "/",
+        "view": "views.pages.bienvenida_view.BienvenidaView",
+        "label": "Bienvenida",
+        "icon": ft.Icons.DASHBOARD,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+    
+]
+
+def load_view(view_path: str):
+    module_name, class_name = view_path.rsplit(".", 1)
+    try:
+        module = importlib.import_module(module_name)
+        return getattr(module, class_name)
+    except (ImportError, AttributeError) as e:
+        print(f"Error al cargar view {view_path}: {e}")
+        return None
+
+def get_routes():
+    routes = {}
+    for r in ROUTES:
+        def create_view_lambda(path=r["view"]):
+            return lambda page, router: load_view(path)(page, router).render()
+        routes[r["path"]] = create_view_lambda()
+    return routes
+
+routes = get_routes()

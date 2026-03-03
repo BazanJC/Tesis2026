@@ -1,0 +1,117 @@
+2026-03-02 17:55:48,469 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 17:55:48,470 | INFO | flet | Starting up TCP server on localhost:65507
+2026-03-02 17:55:48,477 | INFO | flet | Flet app has started...
+2026-03-02 17:55:48,808 | INFO | flet | App session started
+2026-03-02 17:55:48,816 | INFO | Router | Navigating to: /
+2026-03-02 17:55:48,839 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 17:56:06,718 | INFO | Router | Navigating to: /
+2026-03-02 17:56:09,380 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 17:56:10,418 | INFO | Router | Navigating to: /
+2026-03-02 17:56:11,500 | INFO | Router | Navigating to: /
+2026-03-02 17:57:38,967 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 18:39:03,895 | INFO | flet | Session was garbage collected: tQoXV0nuuNAbNphF
+2026-03-02 18:40:20,964 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 18:40:20,965 | INFO | flet | Starting up TCP server on localhost:64271
+2026-03-02 18:40:20,970 | INFO | flet | Flet app has started...
+2026-03-02 18:40:21,294 | INFO | flet | App session started
+2026-03-02 18:40:21,300 | INFO | Router | Navigating to: /
+2026-03-02 18:40:21,334 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 18:41:54,670 | INFO | Router | Navigating to: /
+2026-03-02 18:41:55,668 | INFO | Router | Navigating to: /
+2026-03-02 18:41:56,268 | INFO | Router | Navigating to: /
+2026-03-02 18:41:56,870 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 18:41:57,509 | INFO | Router | Navigating to: /
+2026-03-02 18:42:03,159 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 18:42:12,012 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 18:42:13,084 | INFO | Router | Navigating to: /
+2026-03-02 18:42:13,750 | INFO | Router | Navigating to: /bienvenida
+2026-03-02 18:42:20,808 | INFO | Router | Navigating to: /
+2026-03-02 18:48:16,803 | INFO | flet | Session was garbage collected: qgbIHkQyvXVpyaZF
+2026-03-02 18:48:21,217 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 18:48:21,218 | INFO | flet | Starting up TCP server on localhost:62364
+2026-03-02 18:48:21,222 | INFO | flet | Flet app has started...
+2026-03-02 18:48:21,491 | INFO | flet | App session started
+2026-03-02 18:48:21,492 | WARNING | Router | Route not found: /
+2026-03-02 18:48:21,492 | INFO | Router | Navigating to: /
+2026-03-02 18:48:21,493 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 28, in navigate
+    view = routes[route](self.page, self)
+           ~~~~~~^^^^^^^
+KeyError: '/'
+2026-03-02 18:48:21,494 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 18:48:24,702 | INFO | flet | Session was garbage collected: pgND7Mb7v3TFPPDW
+2026-03-02 18:51:10,110 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 18:51:10,111 | INFO | flet | Starting up TCP server on localhost:64861
+2026-03-02 18:51:10,115 | INFO | flet | Flet app has started...
+2026-03-02 18:51:10,378 | INFO | flet | App session started
+2026-03-02 18:51:10,379 | INFO | Router | Navigating to: /
+2026-03-02 18:51:10,398 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 18:51:17,208 | INFO | Router | Navigating to: /
+2026-03-02 18:51:17,740 | INFO | Router | Navigating to: /
+2026-03-02 18:51:45,147 | INFO | flet | Session was garbage collected: Qk6Hrpvij5sF32lx
+2026-03-02 18:53:24,344 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 18:53:24,345 | INFO | flet | Starting up TCP server on localhost:60578
+2026-03-02 18:53:24,350 | INFO | flet | Flet app has started...
+2026-03-02 18:53:24,650 | INFO | flet | App session started
+2026-03-02 18:53:24,651 | INFO | Router | Navigating to: /
+2026-03-02 18:53:24,664 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 18:53:26,880 | INFO | Router | Navigating to: /
+2026-03-02 18:53:29,678 | INFO | Router | Navigating to: /
+2026-03-02 18:53:31,076 | INFO | Router | Navigating to: /
+2026-03-02 18:53:42,554 | WARNING | Router | Route not found: /seleccion
+2026-03-02 18:53:42,554 | INFO | Router | Navigating to: /
+2026-03-02 18:54:21,738 | WARNING | Router | Route not found: /seleccion
+2026-03-02 18:54:21,738 | INFO | Router | Navigating to: /
+2026-03-02 18:54:23,776 | INFO | Router | Navigating to: /
+2026-03-02 18:54:26,996 | INFO | Router | Navigating to: /
+2026-03-02 18:54:41,828 | INFO | Router | Navigating to: /
+2026-03-02 18:54:42,952 | INFO | Router | Navigating to: /
+2026-03-02 18:54:49,766 | INFO | Router | Navigating to: /
+2026-03-02 20:47:10,779 | INFO | flet | Session was garbage collected: JC2CXU4vxEACFIP6
+2026-03-02 20:47:28,746 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 20:47:28,748 | INFO | flet | Starting up TCP server on localhost:52613
+2026-03-02 20:47:28,754 | INFO | flet | Flet app has started...
+2026-03-02 20:47:29,196 | INFO | flet | App session started
+2026-03-02 20:47:29,199 | INFO | Router | Navigating to: /
+2026-03-02 20:47:29,224 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 20:47:33,687 | INFO | Router | Navigating to: /
+2026-03-02 20:47:36,480 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\layouts\main_layout.py", line 117, in <lambda>
+    on_click=lambda e: cambiar_idioma("en"),
+                       ~~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\layouts\main_layout.py", line 68, in cambiar_idioma
+    BT.refresh_all()
+    ^^
+NameError: name 'BT' is not defined. Did you mean: 'T'?
+2026-03-02 20:47:38,801 | INFO | flet | Session was garbage collected: 7e9Q05FHRK2h8bQq
+2026-03-02 20:48:13,162 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 20:48:13,163 | INFO | flet | Starting up TCP server on localhost:59782
+2026-03-02 20:48:13,168 | INFO | flet | Flet app has started...
+2026-03-02 20:48:13,522 | INFO | flet | App session started
+2026-03-02 20:48:13,524 | INFO | Router | Navigating to: /
+2026-03-02 20:48:13,544 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 20:48:16,046 | INFO | Router | Navigating to: /
+2026-03-02 20:48:18,412 | INFO | Router | Navigating to: /
+2026-03-02 20:48:19,378 | INFO | Router | Navigating to: /
+2026-03-02 20:48:21,061 | INFO | Router | Navigating to: /
+2026-03-02 20:48:25,369 | INFO | Router | Navigating to: /
+2026-03-02 20:48:34,857 | INFO | Router | Navigating to: /
+2026-03-02 20:49:05,750 | INFO | Router | Navigating to: /
+2026-03-02 20:49:06,302 | INFO | Router | Navigating to: /
+2026-03-02 20:49:06,829 | INFO | Router | Navigating to: /
+2026-03-02 20:49:11,170 | INFO | Router | Navigating to: /
+2026-03-02 20:49:28,746 | WARNING | Router | Route not found: /seleccion
+2026-03-02 20:49:28,746 | INFO | Router | Navigating to: /
+2026-03-02 20:49:29,575 | WARNING | Router | Route not found: /seleccion
+2026-03-02 20:49:29,576 | INFO | Router | Navigating to: /
+2026-03-02 20:49:30,529 | WARNING | Router | Route not found: /seleccion
+2026-03-02 20:49:30,530 | INFO | Router | Navigating to: /
+2026-03-02 20:49:34,204 | INFO | Router | Navigating to: /
+2026-03-02 20:49:40,773 | INFO | flet | Session was garbage collected: pzwTE1N0n0NY26Rk

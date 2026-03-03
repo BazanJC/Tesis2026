@@ -1,0 +1,1 @@
+@"E:\Tesis_fotometria\TesisMejorado\venv\Scripts\fleting.exe" %*

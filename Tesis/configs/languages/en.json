@@ -1,0 +1,23 @@
+{
+    "app": { "name": "ML Astronomical Photometry" },
+    "nav": {
+        "bienvenida":      "Main Panel",
+        "seleccion":       "Folder Selection",
+        "clasificacion":   "Image Classification",
+        "validacion":      "Validation",
+        "confirmacion":    "Visual Time Info",
+        "cabecera":        "Edit .fits Header",
+        "api_conexion":    "API Connection",
+        "api_resultados":  "API Results",
+        "api_mapas":       "API Maps"
+    },
+    "theme": { "dark": "Dark Mode", "light": "Light Mode" },
+    "lang":  { "es": "Español", "en": "English" },
+    "bienvenida": {
+        "titulo":      "Main Panel",
+        "subtitulo":   "Welcome to the Machine Learning application for Astronomical Photometric Tracking",
+        "acerca":      "About this application",
+        "descripcion": "Tool for Advanced Analysis of Astronomical Data Powered by Machine Learning.\nThis application represents a solution designed for comprehensive analysis of astronomical data.\nIt integrates Machine Learning techniques to extract valuable information from astronomical images in .fits format.\nKey features:\n• Classification of .fits Images\n• Stellar Trajectory Tracking\n• Interactive Visualization of Results\n\nImportant:\nThis application requires an active internet connection to access extensive astronomical databases.",
+        "siguiente":   "Next Process"
+    }
+}

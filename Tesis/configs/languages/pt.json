@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Tesis"
+  },
+  "menu": {
+    "home": "Inicio",
+    "settings": "Configurações",
+    "help": "Ajuda"
+  },
+  "home": {
+    "title": "Bem-vindo ao Tesis"
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma"
+  }
+}
