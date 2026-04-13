@@ -1,6 +1,7 @@
 
 import flet as ft
 from core.logger import get_logger
+from core.state import AppState
 
 logger = get_logger("Router")
 class Router:
@@ -14,6 +15,7 @@ class Router:
         return routes
 
     def navigate(self, route):
+        AppState.current_route = route
         routes = self.routes
 
         if route not in routes:

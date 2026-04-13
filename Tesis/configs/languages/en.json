@@ -19,5 +19,18 @@
         "acerca":      "About this application",
         "descripcion": "Tool for Advanced Analysis of Astronomical Data Powered by Machine Learning.\nThis application represents a solution designed for comprehensive analysis of astronomical data.\nIt integrates Machine Learning techniques to extract valuable information from astronomical images in .fits format.\nKey features:\n• Classification of .fits Images\n• Stellar Trajectory Tracking\n• Interactive Visualization of Results\n\nImportant:\nThis application requires an active internet connection to access extensive astronomical databases.",
         "siguiente":   "Next Process"
+    },
+    "seleccion": {
+        "titulo":          "Image Selection",
+        "subtitulo":       "Select a folder containing FITS files to start the analysis",
+        "instrucciones":   "Instructions",
+        "instrucciones_texto": "To start the analysis of astronomical images:\n\n1. Click the 'Select Folder' button to choose a directory containing FITS files.\n2. The system will automatically verify the number of available FITS files.\n3. Once files are detected, the 'Continue' button will be enabled.\n4. Press 'Continue' to proceed to the next step.\n\nNote: Only files with .FITS extension will be processed.",
+        "estado":          "Selection Status",
+        "sin_carpeta":     "No folder has been selected",
+        "fits_count":      "Number of .FITS Files: 0",
+        "seleccionar":     "Select Folder",
+        "continuar":       "Continue",
+        "carpeta_ok":      "Selected folder: ",
+        "sin_fits":        "No .FITS files found"
     }
 }

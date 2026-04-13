@@ -19,5 +19,18 @@
         "acerca":      "Acerca de esta aplicación",
         "descripcion": "Herramienta para el Análisis Avanzado de Datos Astronómicos Impulsada por Machine Learning.\nEsta aplicación representa una solución diseñada para el análisis exhaustivo de datos astronómicos.\nIntegra técnicas de Machine Learning para extraer información valiosa de las imágenes astronómicas en formato .fits.\nCaracterísticas principales:\n• Clasificación de Imágenes .fits\n• Seguimiento de la Trayectoria Estelar\n• Visualización Interactiva de Resultados\n\nImportante:\nEsta aplicación requiere una conexión activa a internet para acceder a extensas bases de datos astronómicas.",
         "siguiente":   "Proceso Siguiente"
-    }
+    },
+    "seleccion": {
+        "titulo":          "Selección de Imágenes",
+        "subtitulo":       "Seleccione una carpeta que contenga archivos FITS para comenzar el análisis",
+        "instrucciones":   "Instrucciones",
+        "instrucciones_texto": "Para comenzar el análisis de imágenes astronómicas:\n\n1. Haga clic en el botón 'Seleccionar Carpeta' para elegir un directorio que contenga archivos FITS.\n2. El sistema verificará automáticamente la cantidad de archivos FITS disponibles.\n3. Una vez que se hayan detectado los archivos, se habilitará el botón 'Continuar'.\n4. Presione 'Continuar' para proceder al siguiente paso del análisis.\n\nNota: Solo se procesarán archivos con extensión .FITS ya corregidos.",
+        "estado":          "Estado de la Selección",
+        "sin_carpeta":     "No se ha seleccionado ninguna carpeta",
+        "fits_count":      "Cantidad de Archivos .FITS: 0",
+        "seleccionar":     "Seleccionar un archivo FITS de la carpeta",
+        "continuar":       "Continuar",
+        "carpeta_ok":      "Carpeta seleccionada: ",
+        "sin_fits":        "No se encontraron archivos .FITS"
+}
 }

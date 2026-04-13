@@ -2,6 +2,7 @@ import flet as ft
 from configs.app_config import AppConfig
 from core.logger import get_logger
 from core.error_handler import GlobalErrorHandler
+from core.state import AppState
 import runtime_imports
 
 logger = get_logger("App")
@@ -19,14 +20,15 @@ def main(page: ft.Page):
             page.window.top       = 50
             page.window.maximized = True
 
-        # Aplicar temas desde configs/theme.py
         from configs.theme import LIGHT_THEME, DARK_THEME
-        page.theme       = LIGHT_THEME
-        page.dark_theme  = DARK_THEME
-        page.theme_mode  = AppConfig.THEME_MODE
+        page.theme      = LIGHT_THEME
+        page.dark_theme = DARK_THEME
+        page.theme_mode = AppConfig.THEME_MODE
 
         from core.i18n import I18n
         I18n.load("es")
+
+        # ← sin picker aquí, ya no se necesita
 
         from core.router import Router
         from configs.routes import routes

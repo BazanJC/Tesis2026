@@ -10,6 +10,14 @@ ROUTES = [
         "show_in_top": True,
         "show_in_bottom": False,
     },
+    {
+        "path": "/seleccion",
+        "view": "views.pages.seleccion_view.SeleccionView",
+        "label": "Seleccion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
     
 ]
 

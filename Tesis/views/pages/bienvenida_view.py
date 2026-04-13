@@ -11,9 +11,6 @@ class BienvenidaView:
         self.controller = BienvenidaController()
 
     def render(self):
-        # ← get_colors() se llama AQUÍ, en cada render
-        # Así cuando el tema cambia y router.navigate() recarga
-        # la vista, los colores son los correctos
         colors = get_colors(self.page)
 
         # ── Botón siguiente ───────────────────────────────────
@@ -45,10 +42,10 @@ class BienvenidaView:
                     ),
                 ],
             ),
-            padding=Sizes.CARD_PADDING,
             border_radius=Sizes.CARD_RADIUS,
             bgcolor=colors["panel_bg"],
-            border=ft.border.all(1, colors["panel_border"]),
+            border=ft.Border.all(1, colors["panel_border"]),
+            padding=ft.Padding.all(Sizes.CARD_PADDING),  # ← CARD_PADDING aquí
         )
 
         # ── Contenido principal ───────────────────────────────
@@ -66,8 +63,6 @@ class BienvenidaView:
                         alignment=ft.MainAxisAlignment.START,
                         spacing=15,
                         controls=[
-
-                            # Título
                             T("bienvenida.titulo",
                               theme_style=ft.TextThemeStyle.HEADLINE_LARGE,
                               text_align=ft.TextAlign.CENTER,
@@ -76,7 +71,6 @@ class BienvenidaView:
 
                             ft.Container(height=10),
 
-                            # Subtítulo
                             T("bienvenida.subtitulo",
                               text_align=ft.TextAlign.CENTER,
                               size=Sizes.BODY_SIZE,
@@ -84,8 +78,6 @@ class BienvenidaView:
 
                             ft.Container(height=20),
 
-                            # Panel descripción — expand para ocupar
-                            # el ancho disponible sin cortar
                             ft.Container(
                                 content=descripcion_panel,
                                 expand=True,
@@ -93,14 +85,13 @@ class BienvenidaView:
 
                             ft.Container(height=20),
 
-                            # Botón siguiente
                             ft.Row(
                                 alignment=ft.MainAxisAlignment.CENTER,
                                 controls=[btn_siguiente],
                             ),
                         ],
                     ),
-                    padding=ft.padding.all(Sizes.PAGE_PADDING),
+                    padding=ft.Padding.all(Sizes.PAGE_PADDING),  # ← corregido
                     border_radius=Sizes.CARD_RADIUS,
                     bgcolor=colors["background"],
                     shadow=ft.BoxShadow(

@@ -115,3 +115,532 @@ NameError: name 'BT' is not defined. Did you mean: 'T'?
 2026-03-02 20:49:30,530 | INFO | Router | Navigating to: /
 2026-03-02 20:49:34,204 | INFO | Router | Navigating to: /
 2026-03-02 20:49:40,773 | INFO | flet | Session was garbage collected: pzwTE1N0n0NY26Rk
+2026-03-02 21:58:47,364 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 21:58:47,366 | INFO | flet | Starting up TCP server on localhost:50791
+2026-03-02 21:58:47,372 | INFO | flet | Flet app has started...
+2026-03-02 21:58:47,747 | INFO | flet | App session started
+2026-03-02 21:58:47,755 | INFO | Router | Navigating to: /
+2026-03-02 21:58:47,788 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 21:58:51,740 | INFO | Router | Navigating to: /seleccion
+2026-03-02 21:58:51,769 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 28, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 37, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 80, in render
+    folder_picker = ft.FilePicker(on_result=on_folder_selected)
+TypeError: FilePicker.__init__() got an unexpected keyword argument 'on_result'
+2026-03-02 21:59:05,050 | INFO | flet | Session was garbage collected: rt01CZQOC2q5AVsg
+2026-03-02 22:03:28,164 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:03:28,165 | INFO | flet | Starting up TCP server on localhost:60020
+2026-03-02 22:03:28,169 | INFO | flet | Flet app has started...
+2026-03-02 22:03:28,460 | INFO | flet | App session started
+2026-03-02 22:03:28,461 | INFO | Router | Navigating to: /
+2026-03-02 22:03:28,479 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:03:31,052 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:03:42,275 | INFO | flet | Session was garbage collected: USjYOKg1rhiNWiAA
+2026-03-02 22:04:47,343 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:04:47,344 | INFO | flet | Starting up TCP server on localhost:60036
+2026-03-02 22:04:47,348 | INFO | flet | Flet app has started...
+2026-03-02 22:04:47,617 | INFO | flet | App session started
+2026-03-02 22:04:47,618 | INFO | Router | Navigating to: /
+2026-03-02 22:04:47,638 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:04:50,426 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:04:58,090 | INFO | flet | Session was garbage collected: UJJ5PMDLb3VWBQx6
+2026-03-02 22:07:23,043 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:07:23,044 | INFO | flet | Starting up TCP server on localhost:52431
+2026-03-02 22:07:23,048 | INFO | flet | Flet app has started...
+2026-03-02 22:07:23,326 | INFO | flet | App session started
+2026-03-02 22:07:23,327 | INFO | Router | Navigating to: /
+2026-03-02 22:07:23,347 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:07:25,096 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:07:32,567 | INFO | flet | Session was garbage collected: pAxLESiv13nBFvqM
+2026-03-02 22:09:45,012 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:09:45,013 | INFO | flet | Starting up TCP server on localhost:63862
+2026-03-02 22:09:45,017 | INFO | flet | Flet app has started...
+2026-03-02 22:09:45,284 | INFO | flet | App session started
+2026-03-02 22:09:45,285 | INFO | Router | Navigating to: /
+2026-03-02 22:09:45,304 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:09:47,392 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:10:08,926 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 50, in abrir_carpeta
+    await folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(54).get_directory_path
+2026-03-02 22:10:09,858 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 50, in abrir_carpeta
+    await folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(54).get_directory_path
+2026-03-02 22:10:32,299 | INFO | flet | Session was garbage collected: Zz2C7rpdUQ9iq6bb
+2026-03-02 22:13:52,360 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:13:52,361 | INFO | flet | Starting up TCP server on localhost:57645
+2026-03-02 22:13:52,366 | INFO | flet | Flet app has started...
+2026-03-02 22:13:52,736 | INFO | flet | App session started
+2026-03-02 22:13:52,737 | INFO | Router | Navigating to: /
+2026-03-02 22:13:52,747 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 28, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 37, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not callable
+2026-03-02 22:13:52,749 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:13:55,281 | INFO | flet | Session was garbage collected: 0QXgbElF9CeSeyEx
+2026-03-02 22:14:50,206 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:14:50,207 | INFO | flet | Starting up TCP server on localhost:62930
+2026-03-02 22:14:50,212 | INFO | flet | Flet app has started...
+2026-03-02 22:14:50,503 | INFO | flet | App session started
+2026-03-02 22:14:50,505 | INFO | Router | Navigating to: /
+2026-03-02 22:14:50,524 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:14:53,066 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:15:04,885 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 199, in _abrir_carpeta
+    await self.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(50).get_directory_path
+2026-03-02 22:15:26,918 | INFO | flet | Session was garbage collected: UD6TrorHc1RxmAHE
+2026-03-02 22:15:41,203 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:15:41,203 | INFO | flet | Starting up TCP server on localhost:50980
+2026-03-02 22:15:41,210 | INFO | flet | Flet app has started...
+2026-03-02 22:15:41,490 | INFO | flet | App session started
+2026-03-02 22:15:41,491 | INFO | Router | Navigating to: /
+2026-03-02 22:15:41,504 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:15:45,445 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:16:05,588 | INFO | flet | Session was garbage collected: xDpttii6lskFPKsH
+2026-03-02 22:18:45,821 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:18:45,823 | INFO | flet | Starting up TCP server on localhost:54512
+2026-03-02 22:18:45,828 | INFO | flet | Flet app has started...
+2026-03-02 22:18:46,160 | INFO | flet | App session started
+2026-03-02 22:18:46,162 | INFO | Router | Navigating to: /
+2026-03-02 22:18:46,176 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:18:47,944 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:19:02,439 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 193, in _abrir_carpeta
+    await self.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(50).get_directory_path
+2026-03-02 22:19:04,859 | INFO | flet | Session was garbage collected: nCBDM5YwSex4WnvP
+2026-03-02 22:26:45,671 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:26:45,672 | INFO | flet | Starting up TCP server on localhost:57569
+2026-03-02 22:26:45,678 | INFO | flet | Flet app has started...
+2026-03-02 22:26:46,117 | INFO | flet | App session started
+2026-03-02 22:26:46,120 | INFO | Router | Navigating to: /
+2026-03-02 22:26:46,132 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:26:49,820 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:27:01,017 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 189, in _abrir_carpeta
+    await AppState.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(9).get_directory_path
+2026-03-02 22:27:05,969 | INFO | flet | Session was garbage collected: 0UZrjx6gkbOF4qGq
+2026-03-02 22:30:45,343 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:30:45,344 | INFO | flet | Starting up TCP server on localhost:56110
+2026-03-02 22:30:45,349 | INFO | flet | Flet app has started...
+2026-03-02 22:30:45,666 | INFO | flet | App session started
+2026-03-02 22:30:45,668 | INFO | Router | Navigating to: /
+2026-03-02 22:30:45,683 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:30:48,148 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:30:59,471 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 201, in _abrir_carpeta
+    await self.folder_picker.pick_files(
+    ...<2 lines>...
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 332, in pick_files
+    files = await self._invoke_method(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(51).pick_files
+2026-03-02 22:31:05,200 | INFO | flet | Session was garbage collected: DL1VoBaooR8l4ATH
+2026-03-02 22:33:46,298 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:33:46,299 | INFO | flet | Starting up TCP server on localhost:62413
+2026-03-02 22:33:46,303 | INFO | flet | Flet app has started...
+2026-03-02 22:33:46,560 | INFO | flet | App session started
+2026-03-02 22:33:46,562 | INFO | Router | Navigating to: /
+2026-03-02 22:33:46,574 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:33:48,640 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:33:49,748 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 173, in abrir_carpeta
+    await self.page.update_async()
+          ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Page' object has no attribute 'update_async'
+2026-03-02 22:33:52,992 | INFO | flet | Session was garbage collected: oITrPr0HooBKPo3c
+2026-03-02 22:35:56,156 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:35:56,156 | INFO | flet | Starting up TCP server on localhost:57791
+2026-03-02 22:35:56,161 | INFO | flet | Flet app has started...
+2026-03-02 22:35:56,448 | INFO | flet | App session started
+2026-03-02 22:35:56,449 | INFO | Router | Navigating to: /
+2026-03-02 22:35:56,462 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:35:59,888 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:37:49,424 | INFO | flet | Session was garbage collected: gGaRFR50KxVYx22G
+2026-03-02 22:38:55,941 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:38:55,942 | INFO | flet | Starting up TCP server on localhost:54548
+2026-03-02 22:38:55,946 | INFO | flet | Flet app has started...
+2026-03-02 22:38:56,243 | INFO | flet | App session started
+2026-03-02 22:38:56,244 | INFO | Router | Navigating to: /
+2026-03-02 22:38:56,258 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:38:58,338 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:39:09,559 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 54, in abrir_carpeta
+    await self.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(50).get_directory_path
+2026-03-02 22:39:14,961 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 54, in abrir_carpeta
+    await self.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(50).get_directory_path
+2026-03-02 22:40:19,646 | INFO | flet | Session was garbage collected: 2cnlyvz2OWFXcBWV
+2026-03-02 22:43:58,664 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:43:58,665 | INFO | flet | Starting up TCP server on localhost:65074
+2026-03-02 22:43:58,670 | INFO | flet | Flet app has started...
+2026-03-02 22:43:58,994 | INFO | flet | App session started
+2026-03-02 22:43:58,995 | INFO | Router | Navigating to: /
+2026-03-02 22:43:59,007 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:44:00,625 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:44:12,216 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 56, in abrir_carpeta
+    archivos = await picker.pick_files(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 332, in pick_files
+    files = await self._invoke_method(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(97).pick_files
+2026-03-02 22:44:15,016 | INFO | flet | Session was garbage collected: MjLHHY5VUrRcvgep
+2026-03-02 22:44:32,145 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:44:32,146 | INFO | flet | Starting up TCP server on localhost:65080
+2026-03-02 22:44:32,150 | INFO | flet | Flet app has started...
+2026-03-02 22:44:32,405 | INFO | flet | App session started
+2026-03-02 22:44:32,406 | INFO | Router | Navigating to: /
+2026-03-02 22:44:32,418 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:44:33,901 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:44:35,765 | INFO | Router | Navigating to: /
+2026-03-02 22:44:40,291 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:44:43,743 | INFO | Router | Navigating to: /
+2026-03-02 22:44:46,875 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:45:01,917 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 56, in abrir_carpeta
+    archivos = await picker.pick_files(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 332, in pick_files
+    files = await self._invoke_method(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(294).pick_files
+2026-03-02 22:45:29,000 | INFO | flet | Session was garbage collected: A1hxkPm5GWf5pntr
+2026-03-02 22:58:32,315 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 22:58:32,316 | INFO | flet | Starting up TCP server on localhost:49998
+2026-03-02 22:58:32,321 | INFO | flet | Flet app has started...
+2026-03-02 22:58:32,738 | INFO | flet | App session started
+2026-03-02 22:58:32,741 | INFO | Router | Navigating to: /
+2026-03-02 22:58:32,753 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 22:58:35,431 | INFO | Router | Navigating to: /seleccion
+2026-03-02 22:58:46,472 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 416, in _trigger_event
+    await event_handler(e)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 74, in abrir_carpeta
+    await AppState.folder_picker.get_directory_path()
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\services\file_picker.py", line 238, in get_directory_path
+    return await self._invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 360, in _invoke_method
+    return await self.page.session.invoke_method(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._i, method_name, arguments, timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 389, in invoke_method
+    raise RuntimeError(err)
+RuntimeError: TimeoutException after 0:00:10.000000: Timeout waiting for invoke method listener for FilePicker(9).get_directory_path
+2026-03-02 22:59:10,471 | INFO | flet | Session was garbage collected: mpmR7RpsYP09NoPn
+2026-03-02 23:02:47,872 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 23:02:47,874 | INFO | flet | Starting up TCP server on localhost:51031
+2026-03-02 23:02:47,879 | INFO | flet | Flet app has started...
+2026-03-02 23:02:48,250 | INFO | flet | App session started
+2026-03-02 23:02:48,252 | INFO | Router | Navigating to: /
+2026-03-02 23:02:48,265 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 23:02:49,667 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:04:51,898 | INFO | flet | Session was garbage collected: zLoiYj4hjOFuvyPn
+2026-03-02 23:05:34,497 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 23:05:34,498 | INFO | flet | Starting up TCP server on localhost:53642
+2026-03-02 23:05:34,503 | INFO | flet | Flet app has started...
+2026-03-02 23:05:34,786 | INFO | flet | App session started
+2026-03-02 23:05:34,788 | INFO | Router | Navigating to: /
+2026-03-02 23:05:34,801 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 23:05:36,733 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:05:36,735 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 28, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 37, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\seleccion_view.py", line 71, in render
+    AppState.folder_picker.on_result = on_folder_selected
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AppState' has no attribute 'folder_picker'
+2026-03-02 23:05:39,426 | INFO | flet | Session was garbage collected: ehCM9OMZCGbbXQeN
+2026-03-02 23:15:27,671 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 23:15:27,672 | INFO | flet | Starting up TCP server on localhost:53157
+2026-03-02 23:15:27,677 | INFO | flet | Flet app has started...
+2026-03-02 23:15:28,071 | INFO | flet | App session started
+2026-03-02 23:15:28,072 | INFO | Router | Navigating to: /
+2026-03-02 23:15:28,085 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 23:15:31,961 | INFO | Router | Navigating to: /
+2026-03-02 23:15:32,977 | INFO | Router | Navigating to: /
+2026-03-02 23:15:35,120 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:15:47,993 | WARNING | Router | Route not found: /clasificacion
+2026-03-02 23:15:47,993 | INFO | Router | Navigating to: /
+2026-03-02 23:15:51,263 | INFO | Router | Navigating to: /
+2026-03-02 23:15:52,699 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:16:06,795 | INFO | Router | Navigating to: /
+2026-03-02 23:16:15,923 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:16:18,806 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:16:19,818 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:16:34,341 | INFO | Router | Navigating to: /
+2026-03-02 23:17:40,099 | INFO | flet | Session was garbage collected: UPJmi8deU4K1vMFT
+2026-03-02 23:19:40,015 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-02 23:19:40,016 | INFO | flet | Starting up TCP server on localhost:64998
+2026-03-02 23:19:40,022 | INFO | flet | Flet app has started...
+2026-03-02 23:19:40,394 | INFO | flet | App session started
+2026-03-02 23:19:40,402 | INFO | Router | Navigating to: /
+2026-03-02 23:19:40,415 | INFO | App | Aplicación iniciada con éxito
+2026-03-02 23:19:42,481 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:19:43,980 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:19:47,750 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:20:29,817 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:20:31,182 | INFO | Router | Navigating to: /seleccion
+2026-03-02 23:20:35,543 | INFO | flet | Session was garbage collected: JcopeHVrFpiPXxf8
+2026-03-03 11:42:26,214 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-03-03 11:42:26,216 | INFO | flet | Starting up TCP server on localhost:60680
+2026-03-03 11:42:26,220 | INFO | flet | Flet app has started...
+2026-03-03 11:42:26,540 | INFO | flet | App session started
+2026-03-03 11:42:26,542 | INFO | Router | Navigating to: /
+2026-03-03 11:42:26,555 | INFO | App | Aplicación iniciada con éxito
+2026-03-03 11:43:03,477 | INFO | Router | Navigating to: /
+2026-03-03 11:43:09,661 | INFO | Router | Navigating to: /
+2026-03-03 11:43:13,354 | INFO | Router | Navigating to: /
+2026-03-03 11:43:14,780 | INFO | Router | Navigating to: /seleccion
+2026-03-03 11:43:22,182 | INFO | Router | Navigating to: /seleccion
+2026-03-03 11:43:29,078 | INFO | Router | Navigating to: /seleccion
+2026-03-03 11:43:31,299 | INFO | Router | Navigating to: /seleccion
+2026-03-03 11:43:51,422 | INFO | flet | Session was garbage collected: 7rD11jKHYGPvDyp9
+2026-04-13 10:47:43,847 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 10:47:43,854 | INFO | flet | Starting up TCP server on localhost:62308
+2026-04-13 10:47:43,870 | INFO | flet | Flet app has started...
+2026-04-13 10:47:44,722 | INFO | flet | App session started
+2026-04-13 10:47:44,733 | INFO | Router | Navigating to: /
+2026-04-13 10:47:44,782 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 10:47:49,326 | INFO | Router | Navigating to: /
+2026-04-13 10:47:51,060 | INFO | Router | Navigating to: /
+2026-04-13 10:47:53,582 | INFO | Router | Navigating to: /seleccion
+2026-04-13 10:48:07,025 | WARNING | Router | Route not found: /clasificacion
+2026-04-13 10:48:07,026 | INFO | Router | Navigating to: /
+2026-04-13 10:48:09,432 | INFO | Router | Navigating to: /seleccion
+2026-04-13 10:48:20,812 | INFO | Router | Navigating to: /seleccion
+2026-04-13 10:48:24,643 | INFO | Router | Navigating to: /seleccion
+2026-04-13 10:48:27,507 | INFO | Router | Navigating to: /
+2026-04-13 10:48:37,815 | INFO | flet | Session was garbage collected: SJEdaoxbHmV8x4R9
