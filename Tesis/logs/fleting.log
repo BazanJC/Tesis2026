@@ -644,3 +644,297 @@ AttributeError: type object 'AppState' has no attribute 'folder_picker'
 2026-04-13 10:48:24,643 | INFO | Router | Navigating to: /seleccion
 2026-04-13 10:48:27,507 | INFO | Router | Navigating to: /
 2026-04-13 10:48:37,815 | INFO | flet | Session was garbage collected: SJEdaoxbHmV8x4R9
+2026-04-13 15:56:10,375 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 15:56:10,381 | INFO | flet | Starting up TCP server on localhost:57874
+2026-04-13 15:56:10,397 | INFO | flet | Flet app has started...
+2026-04-13 15:56:11,050 | INFO | flet | App session started
+2026-04-13 15:56:11,069 | INFO | Router | Navigating to: /
+2026-04-13 15:56:11,120 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 15:56:17,085 | INFO | Router | Navigating to: /seleccion
+2026-04-13 15:56:25,777 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 15:57:02,857 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 15:57:04,245 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 15:57:05,709 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 15:57:07,470 | INFO | Router | Navigating to: /seleccion
+2026-04-13 15:57:19,377 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 15:57:39,893 | INFO | flet | Session was garbage collected: 8vABDrBnWU2WpIS8
+2026-04-13 16:03:08,458 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 16:03:08,459 | INFO | flet | Starting up TCP server on localhost:50480
+2026-04-13 16:03:08,464 | INFO | flet | Flet app has started...
+2026-04-13 16:03:08,821 | INFO | flet | App session started
+2026-04-13 16:03:08,823 | INFO | Router | Navigating to: /
+2026-04-13 16:03:08,840 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 16:03:11,103 | INFO | Router | Navigating to: /seleccion
+2026-04-13 16:03:16,729 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 16:11:24,577 | WARNING | Router | Route not found: /validacion
+2026-04-13 16:11:24,577 | INFO | Router | Navigating to: /
+2026-04-13 16:11:27,859 | INFO | flet | Session was garbage collected: NzX1jHPMsKfI77bc
+2026-04-13 16:21:17,307 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 16:21:17,309 | INFO | flet | Starting up TCP server on localhost:61231
+2026-04-13 16:21:17,315 | INFO | flet | Flet app has started...
+2026-04-13 16:21:17,790 | INFO | flet | App session started
+2026-04-13 16:21:17,793 | INFO | Router | Navigating to: /
+2026-04-13 16:21:17,813 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 16:21:20,231 | INFO | Router | Navigating to: /seleccion
+2026-04-13 16:21:27,007 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 16:30:53,055 | INFO | flet | Session was garbage collected: z3OCNqu05XuZal8D
+2026-04-13 18:28:37,031 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 18:28:37,032 | INFO | flet | Starting up TCP server on localhost:49689
+2026-04-13 18:28:37,038 | INFO | flet | Flet app has started...
+2026-04-13 18:28:37,592 | INFO | flet | App session started
+2026-04-13 18:28:37,594 | INFO | Router | Navigating to: /
+2026-04-13 18:28:37,607 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 18:28:41,416 | INFO | Router | Navigating to: /seleccion
+2026-04-13 18:28:47,352 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 18:29:37,810 | INFO | flet | Session was garbage collected: UTIRHXZvj8icRnKP
+2026-04-13 18:36:24,971 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 18:36:24,973 | INFO | flet | Starting up TCP server on localhost:58924
+2026-04-13 18:36:24,977 | INFO | flet | Flet app has started...
+2026-04-13 18:36:25,379 | INFO | flet | App session started
+2026-04-13 18:36:25,381 | INFO | Router | Navigating to: /
+2026-04-13 18:36:25,393 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 18:36:26,986 | INFO | Router | Navigating to: /seleccion
+2026-04-13 18:36:33,024 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 18:37:02,219 | INFO | flet | Session was garbage collected: EFAY2zcf8DZBcGWJ
+2026-04-13 20:52:19,196 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-13 20:52:19,199 | INFO | flet | Starting up TCP server on localhost:63629
+2026-04-13 20:52:19,208 | INFO | flet | Flet app has started...
+2026-04-13 20:52:19,722 | INFO | flet | App session started
+2026-04-13 20:52:19,724 | INFO | Router | Navigating to: /
+2026-04-13 20:52:19,740 | INFO | App | Aplicación iniciada con éxito
+2026-04-13 20:52:24,412 | INFO | Router | Navigating to: /seleccion
+2026-04-13 20:52:30,093 | INFO | Router | Navigating to: /clasificacion
+2026-04-13 21:28:57,516 | INFO | flet | Session was garbage collected: aBGfaWBjIlilzNUa
+2026-04-14 00:18:45,729 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 00:18:45,730 | INFO | flet | Starting up TCP server on localhost:59231
+2026-04-14 00:18:45,737 | INFO | flet | Flet app has started...
+2026-04-14 00:18:46,205 | INFO | flet | App session started
+2026-04-14 00:18:46,206 | INFO | Router | Navigating to: /
+2026-04-14 00:18:46,219 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 00:18:48,418 | INFO | Router | Navigating to: /seleccion
+2026-04-14 00:18:54,735 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 00:25:29,894 | INFO | flet | Session was garbage collected: PSi6QXb2DF0TJvx6
+2026-04-14 02:02:52,056 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 02:02:52,057 | INFO | flet | Starting up TCP server on localhost:62219
+2026-04-14 02:02:52,062 | INFO | flet | Flet app has started...
+2026-04-14 02:02:52,526 | INFO | flet | App session started
+2026-04-14 02:02:52,528 | INFO | Router | Navigating to: /
+2026-04-14 02:02:52,548 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 02:02:54,331 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:03:00,204 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:19:30,808 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:19:35,015 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:19:48,839 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:19:50,443 | INFO | Router | Navigating to: /
+2026-04-14 02:19:51,282 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:19:54,304 | INFO | flet | Session was garbage collected: 3mnTP1PLfjhXvq0U
+2026-04-14 02:20:03,952 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 02:20:03,953 | INFO | flet | Starting up TCP server on localhost:52775
+2026-04-14 02:20:03,959 | INFO | flet | Flet app has started...
+2026-04-14 02:20:04,311 | INFO | flet | App session started
+2026-04-14 02:20:04,313 | INFO | Router | Navigating to: /
+2026-04-14 02:20:04,329 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 02:20:06,386 | INFO | Router | Navigating to: /
+2026-04-14 02:20:08,387 | INFO | Router | Navigating to: /
+2026-04-14 02:20:09,612 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:20:18,224 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:24:05,946 | INFO | flet | Session was garbage collected: YHuGpvAJ5P71MN6q
+2026-04-14 02:24:13,107 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 02:24:13,108 | INFO | flet | Starting up TCP server on localhost:58335
+2026-04-14 02:24:13,112 | INFO | flet | Flet app has started...
+2026-04-14 02:24:13,461 | INFO | flet | App session started
+2026-04-14 02:24:13,463 | INFO | Router | Navigating to: /
+2026-04-14 02:24:13,480 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 02:24:14,775 | INFO | Router | Navigating to: /
+2026-04-14 02:24:16,161 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:24:22,362 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:48:16,579 | INFO | flet | Session was garbage collected: 8fXcD3hdvr7npGyn
+2026-04-14 02:48:25,189 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 02:48:25,194 | INFO | flet | Starting up TCP server on localhost:54015
+2026-04-14 02:48:25,207 | INFO | flet | Flet app has started...
+2026-04-14 02:48:25,707 | INFO | flet | App session started
+2026-04-14 02:48:25,713 | INFO | Router | Navigating to: /
+2026-04-14 02:48:25,737 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 02:48:27,004 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:48:31,067 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 02:49:13,295 | INFO | flet | Session was garbage collected: R4r8FEPJ6n7YJmmV
+2026-04-14 02:51:07,069 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 02:51:07,070 | INFO | flet | Starting up TCP server on localhost:53739
+2026-04-14 02:51:07,074 | INFO | flet | Flet app has started...
+2026-04-14 02:51:07,353 | INFO | flet | App session started
+2026-04-14 02:51:07,354 | INFO | Router | Navigating to: /
+2026-04-14 02:51:07,364 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 02:51:08,357 | INFO | Router | Navigating to: /seleccion
+2026-04-14 02:51:11,797 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 03:05:07,957 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 03:05:07,958 | INFO | flet | Starting up TCP server on localhost:53739
+2026-04-14 03:05:07,964 | INFO | flet | Flet app has started...
+2026-04-14 03:05:08,252 | INFO | flet | App session started
+2026-04-14 03:05:08,254 | INFO | Router | Navigating to: /
+2026-04-14 03:05:08,264 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 03:05:40,972 | INFO | Router | Navigating to: /seleccion
+2026-04-14 03:05:43,781 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 03:05:52,583 | INFO | flet | Session was garbage collected: qLDn2ETk9YzTkV11
+2026-04-14 03:06:08,425 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 03:06:08,426 | INFO | flet | Starting up TCP server on localhost:59839
+2026-04-14 03:06:08,430 | INFO | flet | Flet app has started...
+2026-04-14 03:06:08,747 | INFO | flet | App session started
+2026-04-14 03:06:08,748 | INFO | Router | Navigating to: /
+2026-04-14 03:06:08,760 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 03:06:10,063 | INFO | Router | Navigating to: /seleccion
+2026-04-14 03:06:12,703 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 03:07:15,452 | INFO | flet | Session was garbage collected: vmJHANROjcN523nA
+2026-04-14 03:07:19,348 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 03:07:19,348 | INFO | flet | Starting up TCP server on localhost:57915
+2026-04-14 03:07:19,353 | INFO | flet | Flet app has started...
+2026-04-14 03:07:19,626 | INFO | flet | App session started
+2026-04-14 03:07:19,627 | INFO | Router | Navigating to: /
+2026-04-14 03:07:19,637 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 03:07:20,543 | INFO | Router | Navigating to: /seleccion
+2026-04-14 03:07:23,105 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 03:11:02,864 | INFO | flet | Session was garbage collected: nx7Gve5D3WKDi9mL
+2026-04-14 06:17:46,947 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 06:17:46,949 | INFO | flet | Starting up TCP server on localhost:50942
+2026-04-14 06:17:46,954 | INFO | flet | Flet app has started...
+2026-04-14 06:17:47,390 | INFO | flet | App session started
+2026-04-14 06:17:47,392 | INFO | Router | Navigating to: /
+2026-04-14 06:17:47,403 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 06:17:53,771 | INFO | Router | Navigating to: /seleccion
+2026-04-14 06:17:57,249 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 06:18:38,322 | INFO | flet | Session was garbage collected: axbAiDCP4DJI8R3e
+2026-04-14 06:31:44,354 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 06:31:44,355 | INFO | flet | Starting up TCP server on localhost:59516
+2026-04-14 06:31:44,361 | INFO | flet | Flet app has started...
+2026-04-14 06:31:44,725 | INFO | flet | App session started
+2026-04-14 06:31:44,727 | INFO | Router | Navigating to: /
+2026-04-14 06:31:44,739 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 06:31:47,365 | INFO | Router | Navigating to: /seleccion
+2026-04-14 06:31:50,091 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 06:35:31,095 | INFO | flet | Session was garbage collected: UnlrH9epR4xECrtH
+2026-04-14 06:41:00,236 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 06:41:00,237 | INFO | flet | Starting up TCP server on localhost:58682
+2026-04-14 06:41:00,242 | INFO | flet | Flet app has started...
+2026-04-14 06:41:00,533 | INFO | flet | App session started
+2026-04-14 06:41:00,534 | INFO | Router | Navigating to: /
+2026-04-14 06:41:00,545 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 06:41:02,378 | INFO | Router | Navigating to: /seleccion
+2026-04-14 06:41:07,567 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 06:43:50,590 | INFO | flet | Session was garbage collected: QnBoR1zYi1kohZ90
+2026-04-14 06:49:55,446 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 06:49:55,447 | INFO | flet | Starting up TCP server on localhost:58342
+2026-04-14 06:49:55,451 | INFO | flet | Flet app has started...
+2026-04-14 06:49:55,733 | INFO | flet | App session started
+2026-04-14 06:49:55,735 | INFO | Router | Navigating to: /
+2026-04-14 06:49:55,745 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 06:49:57,121 | INFO | Router | Navigating to: /seleccion
+2026-04-14 06:50:01,593 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 06:55:25,976 | INFO | flet | Session was garbage collected: Vt1W21qp27rg5AoF
+2026-04-14 06:58:47,725 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 06:58:47,726 | INFO | flet | Starting up TCP server on localhost:55302
+2026-04-14 06:58:47,730 | INFO | flet | Flet app has started...
+2026-04-14 06:58:47,996 | INFO | flet | App session started
+2026-04-14 06:58:47,997 | INFO | Router | Navigating to: /
+2026-04-14 06:58:48,008 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 06:58:49,807 | INFO | Router | Navigating to: /seleccion
+2026-04-14 06:58:52,543 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 06:58:52,556 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 46, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: ClasificacionView.__init__() takes 2 positional arguments but 3 were given
+2026-04-14 06:59:21,216 | INFO | flet | Session was garbage collected: 98raoYMtvVFykEFd
+2026-04-14 07:00:51,630 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 07:00:51,631 | INFO | flet | Starting up TCP server on localhost:55201
+2026-04-14 07:00:51,635 | INFO | flet | Flet app has started...
+2026-04-14 07:00:51,898 | INFO | flet | App session started
+2026-04-14 07:00:51,899 | INFO | Router | Navigating to: /
+2026-04-14 07:00:51,909 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 07:00:52,935 | INFO | Router | Navigating to: /seleccion
+2026-04-14 07:00:55,425 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 07:01:11,009 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\clasificacion_view.py", line 41, in iniciar_proceso
+    carpeta = self.controller.get_carpeta()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ClasificacionController' object has no attribute 'get_carpeta'
+2026-04-14 07:01:15,187 | INFO | flet | Session was garbage collected: rKw9iCSHqXRRu8r9
+2026-04-14 07:01:58,989 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 07:01:58,990 | INFO | flet | Starting up TCP server on localhost:55222
+2026-04-14 07:01:58,994 | INFO | flet | Flet app has started...
+2026-04-14 07:01:59,262 | INFO | flet | App session started
+2026-04-14 07:01:59,266 | INFO | Router | Navigating to: /
+2026-04-14 07:01:59,276 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 07:02:00,401 | INFO | Router | Navigating to: /seleccion
+2026-04-14 07:02:02,819 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 07:02:17,121 | INFO | flet | Session was garbage collected: ZVUb2Rr9byUK16Nv
+2026-04-14 07:02:42,281 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 07:02:42,281 | INFO | flet | Starting up TCP server on localhost:55232
+2026-04-14 07:02:42,286 | INFO | flet | Flet app has started...
+2026-04-14 07:02:42,549 | INFO | flet | App session started
+2026-04-14 07:02:42,550 | INFO | Router | Navigating to: /
+2026-04-14 07:02:42,560 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 07:02:44,221 | INFO | Router | Navigating to: /seleccion
+2026-04-14 07:02:47,379 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 07:03:17,416 | INFO | flet | Session was garbage collected: XIgLTr8VKaeRR0nE
+2026-04-14 07:04:10,403 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 07:04:10,404 | INFO | flet | Starting up TCP server on localhost:59183
+2026-04-14 07:04:10,408 | INFO | flet | Flet app has started...
+2026-04-14 07:04:10,679 | INFO | flet | App session started
+2026-04-14 07:04:10,681 | INFO | Router | Navigating to: /
+2026-04-14 07:04:10,692 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 07:04:12,313 | INFO | Router | Navigating to: /seleccion
+2026-04-14 07:04:14,769 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 07:04:14,786 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 46, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\clasificacion_view.py", line 104, in render
+    self.controller.procesar_async(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        carpeta,
+        ^^^^^^^^
+    ...<2 lines>...
+        on_error=on_error,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: ClasificacionController.procesar_async() got an unexpected keyword argument 'on_progress'
+2026-04-14 07:04:16,670 | INFO | flet | Session was garbage collected: oRSwfsmoahsGrVLh
+2026-04-14 11:45:34,014 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 11:45:34,020 | INFO | flet | Starting up TCP server on localhost:60209
+2026-04-14 11:45:34,033 | INFO | flet | Flet app has started...
+2026-04-14 11:45:34,480 | INFO | flet | App session started
+2026-04-14 11:45:34,486 | INFO | Router | Navigating to: /
+2026-04-14 11:45:34,509 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 11:45:38,372 | INFO | Router | Navigating to: /seleccion
+2026-04-14 11:45:41,498 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 11:50:35,534 | INFO | flet | Session was garbage collected: CH8e2mmeC919bwVI
+2026-04-14 11:51:55,181 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 11:51:55,181 | INFO | flet | Starting up TCP server on localhost:58031
+2026-04-14 11:51:55,186 | INFO | flet | Flet app has started...
+2026-04-14 11:51:55,448 | INFO | flet | App session started
+2026-04-14 11:51:55,449 | INFO | Router | Navigating to: /
+2026-04-14 11:51:55,460 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 11:51:57,238 | INFO | Router | Navigating to: /seleccion
+2026-04-14 11:51:59,946 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 11:52:45,972 | INFO | flet | Session was garbage collected: DsI96UCc6tH3R1yb
+2026-04-14 11:53:47,342 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-14 11:53:47,343 | INFO | flet | Starting up TCP server on localhost:51321
+2026-04-14 11:53:47,347 | INFO | flet | Flet app has started...
+2026-04-14 11:53:47,595 | INFO | flet | App session started
+2026-04-14 11:53:47,596 | INFO | Router | Navigating to: /
+2026-04-14 11:53:47,607 | INFO | App | Aplicación iniciada con éxito
+2026-04-14 11:53:49,300 | INFO | Router | Navigating to: /seleccion
+2026-04-14 11:53:52,003 | INFO | Router | Navigating to: /clasificacion
+2026-04-14 12:23:03,522 | INFO | flet | Session was garbage collected: U6PGAxrFMGYKKk8A

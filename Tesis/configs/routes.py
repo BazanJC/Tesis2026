@@ -2,6 +2,7 @@ import flet as ft
 import importlib
 
 ROUTES = [
+    
     {
         "path": "/",
         "view": "views.pages.bienvenida_view.BienvenidaView",
@@ -14,6 +15,14 @@ ROUTES = [
         "path": "/seleccion",
         "view": "views.pages.seleccion_view.SeleccionView",
         "label": "Seleccion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+    {
+        "path": "/clasificacion",
+        "view": "views.pages.clasificacion_view.ClasificacionView",
+        "label": "Clasificacion",
         "icon": ft.Icons.CHEVRON_RIGHT,
         "show_in_top": True,
         "show_in_bottom": False,

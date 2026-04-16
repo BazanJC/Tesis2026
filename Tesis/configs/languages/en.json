@@ -32,5 +32,21 @@
         "continuar":       "Continue",
         "carpeta_ok":      "Selected folder: ",
         "sin_fits":        "No .FITS files found"
-    }
+    },
+    "clasificacion": {
+    "titulo":          "FITS Image Processing",
+    "subtitulo":       "This process may take several minutes depending on the number of images",
+    "instrucciones":   "Image Processing",
+    "instrucciones_texto": "The system is analyzing and classifying your FITS images:\n\n1. Images are processed automatically when entering this view.\n2. The progress bar shows processing progress.\n3. When finished, a CSV file with results will be generated.\n4. You can continue to the next step when processing is complete.\n\nNote: Do not close the application during processing to avoid data loss.",
+    "estado":          "Processing Status",
+    "preparando":      "Preparing processing...",
+    "en_curso":        "Processing in progress...",
+    "completado":      "✅ Processing complete. Results saved in:\n",
+    "sin_carpeta":     "❌ No folder has been selected",
+    "dir_invalido":    "❌ Invalid directory",
+    "sin_fits":        "⚠️ No FITS files found to process.",
+    "continuar":       "Continue",
+    "ya_en_curso":     "Processing is already in progress",
+    "ya_completado":   "Processing has already finished"
+}
 }

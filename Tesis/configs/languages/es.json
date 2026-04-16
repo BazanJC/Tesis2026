@@ -32,5 +32,21 @@
         "continuar":       "Continuar",
         "carpeta_ok":      "Carpeta seleccionada: ",
         "sin_fits":        "No se encontraron archivos .FITS"
+},
+"clasificacion": {
+    "titulo":          "Procesamiento de Imágenes FITS",
+    "subtitulo":       "Este proceso puede tomar varios minutos dependiendo de la cantidad de imágenes",
+    "instrucciones":   "Procesamiento de Imágenes",
+    "instrucciones_texto": "El sistema está analizando y clasificando sus imágenes FITS:\n\n1. Las imágenes se procesan automáticamente al entrar en esta vista.\n2. La barra de progreso muestra el avance del procesamiento.\n3. Al finalizar, se generará un archivo CSV con los resultados.\n4. Podrá continuar al siguiente paso cuando el procesamiento esté completo.\n\nNota: No cierre la aplicación durante el procesamiento para evitar la pérdida de datos.",
+    "estado":          "Estado del Procesamiento",
+    "preparando":      "Preparando procesamiento...",
+    "en_curso":        "Procesamiento en curso...",
+    "completado":      "✅ Procesamiento completado. Resultados guardados en:\n",
+    "sin_carpeta":     "❌ No se ha seleccionado ninguna carpeta",
+    "dir_invalido":    "❌ Directorio no válido",
+    "sin_fits":        "⚠️ No se encontraron archivos FITS para procesar.",
+    "continuar":       "Continuar",
+    "ya_en_curso":     "El procesamiento ya está en curso",
+    "ya_completado":   "El procesamiento ya ha finalizado"
 }
 }
