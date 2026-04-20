@@ -48,5 +48,24 @@
     "continuar":       "Continue",
     "ya_en_curso":     "Processing is already in progress",
     "ya_completado":   "Processing has already finished"
+},
+"validacion": {
+    "titulo":        "Image Preview",
+    "dir_actual":    "Current directory: ",
+    "sin_dir":       "Current directory: Not selected",
+    "csv_cargado":   "CSV File: ",
+    "sin_csv":       "CSV File: Not loaded",
+    "instrucciones": "Classified Image Validation",
+    "instrucciones_texto": "Images have been automatically classified. You can now review and modify categories:\n\n1. Click any image to see its preview.\n2. In the detail view, you can change the image category.\n3. Changes are automatically saved to the CSV file.\n4. Once review is complete, click Continue.\n\nImages are color-coded according to their current category.",
+    "leyenda":       "Image types:",
+    "buenas":        "Good",
+    "malas":         "Bad",
+    "sin_estrellas": "No stars",
+    "listado":       "List of classified images",
+    "continuar":     "Continue to next stage",
+    "sin_resultados": "⚠️ No classification results found",
+    "sin_clasificados": "⚠️ No classified files in CSV",
+    "cat_actualizada": "Category updated: ",
+    "error_csv":     "Error saving changes: "
 }
 }

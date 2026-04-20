@@ -48,5 +48,24 @@
     "continuar":       "Continuar",
     "ya_en_curso":     "El procesamiento ya está en curso",
     "ya_completado":   "El procesamiento ya ha finalizado"
+},
+"validacion": {
+    "titulo":        "Previsualización de Imágenes",
+    "dir_actual":    "Directorio actual: ",
+    "sin_dir":       "Directorio actual: No seleccionado",
+    "csv_cargado":   "Archivo CSV: ",
+    "sin_csv":       "Archivo CSV: No cargado",
+    "instrucciones": "Validación de Imágenes Clasificadas",
+    "instrucciones_texto": "Las imágenes han sido clasificadas automáticamente. Ahora puede revisar y modificar las categorías:\n\n1. Haga clic en cualquier imagen para ver su previsualización.\n2. En la vista detallada, puede cambiar la categoría de la imagen.\n3. Los cambios se guardan automáticamente en el archivo CSV.\n4. Una vez finalizada la revisión, haga clic en Continuar.\n\nLas imágenes están codificadas por colores según su categoría actual.",
+    "leyenda":       "Tipos de imágenes:",
+    "buenas":        "Buenas",
+    "malas":         "Malas",
+    "sin_estrellas": "Sin estrellas",
+    "listado":       "Listado de imágenes clasificadas",
+    "continuar":     "Continuar a la siguiente etapa",
+    "sin_resultados": "⚠️ No se encontraron resultados de clasificación",
+    "sin_clasificados": "⚠️ No hay archivos clasificados en el CSV",
+    "cat_actualizada": "Categoría actualizada: ",
+    "error_csv":     "Error al guardar cambios: "
 }
 }

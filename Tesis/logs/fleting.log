@@ -938,3 +938,436 @@ TypeError: ClasificacionController.procesar_async() got an unexpected keyword ar
 2026-04-14 11:53:49,300 | INFO | Router | Navigating to: /seleccion
 2026-04-14 11:53:52,003 | INFO | Router | Navigating to: /clasificacion
 2026-04-14 12:23:03,522 | INFO | flet | Session was garbage collected: U6PGAxrFMGYKKk8A
+2026-04-16 13:52:39,837 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-16 13:52:39,843 | INFO | flet | Starting up TCP server on localhost:54262
+2026-04-16 13:52:39,855 | INFO | flet | Flet app has started...
+2026-04-16 13:52:40,392 | INFO | flet | App session started
+2026-04-16 13:52:40,398 | INFO | Router | Navigating to: /
+2026-04-16 13:52:40,422 | INFO | App | Aplicación iniciada con éxito
+2026-04-16 13:52:43,346 | INFO | Router | Navigating to: /seleccion
+2026-04-16 13:52:49,604 | INFO | Router | Navigating to: /clasificacion
+2026-04-16 14:06:23,830 | INFO | Router | Navigating to: /validacion
+2026-04-16 14:06:24,655 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 55, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not callable
+2026-04-16 14:07:42,278 | INFO | flet | Session was garbage collected: Fyo2weHk3C3RWHz0
+2026-04-16 14:09:33,114 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-16 14:09:33,116 | INFO | flet | Starting up TCP server on localhost:55231
+2026-04-16 14:09:33,124 | INFO | flet | Flet app has started...
+2026-04-16 14:09:33,403 | INFO | flet | App session started
+2026-04-16 14:09:33,404 | INFO | Router | Navigating to: /
+2026-04-16 14:09:33,416 | INFO | App | Aplicación iniciada con éxito
+2026-04-16 14:09:34,539 | INFO | Router | Navigating to: /seleccion
+2026-04-16 14:09:41,038 | INFO | Router | Navigating to: /clasificacion
+2026-04-16 14:11:02,622 | INFO | Router | Navigating to: /validacion
+2026-04-16 14:11:06,476 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 165, in show_file_details
+    self.page.open(loading_dlg)
+    ^^^^^^^^^^^^^^
+AttributeError: 'Page' object has no attribute 'open'
+2026-04-16 14:11:54,703 | INFO | flet | Session was garbage collected: LjFh0FPRefXd8sHw
+2026-04-17 18:28:54,782 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 18:28:54,788 | INFO | flet | Starting up TCP server on localhost:50819
+2026-04-17 18:28:54,801 | INFO | flet | Flet app has started...
+2026-04-17 18:28:55,307 | INFO | flet | App session started
+2026-04-17 18:28:55,315 | INFO | Router | Navigating to: /
+2026-04-17 18:28:55,344 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 18:28:56,700 | INFO | Router | Navigating to: /seleccion
+2026-04-17 18:29:01,525 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 18:30:30,760 | INFO | Router | Navigating to: /validacion
+2026-04-17 18:30:34,076 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 185, in show_file_details
+    alignment=ft.alignment.center,
+              ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'flet.controls.alignment' has no attribute 'center'
+2026-04-17 18:30:58,881 | INFO | flet | Session was garbage collected: NnDa4W0BHukpGJyJ
+2026-04-17 18:34:32,642 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 18:34:32,644 | INFO | flet | Starting up TCP server on localhost:60764
+2026-04-17 18:34:32,648 | INFO | flet | Flet app has started...
+2026-04-17 18:34:32,918 | INFO | flet | App session started
+2026-04-17 18:34:32,919 | INFO | Router | Navigating to: /
+2026-04-17 18:34:32,931 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 18:34:34,002 | INFO | Router | Navigating to: /seleccion
+2026-04-17 18:34:36,282 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 18:37:02,240 | INFO | Router | Navigating to: /validacion
+2026-04-17 18:37:09,198 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 348, in show_file_details
+    self.image_container     = self._img_container(img_path, err)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 170, in _img_container
+    fit=ft.ImageFit.CONTAIN,
+        ^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\__init__.py", line 1180, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+AttributeError: module 'flet' has no attribute 'ImageFit'
+2026-04-17 18:37:13,482 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 348, in show_file_details
+    self.image_container     = self._img_container(img_path, err)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 170, in _img_container
+    fit=ft.ImageFit.CONTAIN,
+        ^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\__init__.py", line 1180, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+AttributeError: module 'flet' has no attribute 'ImageFit'
+2026-04-17 18:38:35,882 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 18:38:35,883 | INFO | flet | Starting up TCP server on localhost:49670
+2026-04-17 18:38:35,888 | INFO | flet | Flet app has started...
+2026-04-17 18:38:36,185 | INFO | flet | App session started
+2026-04-17 18:38:36,186 | INFO | Router | Navigating to: /
+2026-04-17 18:38:36,197 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 18:38:37,693 | INFO | Router | Navigating to: /seleccion
+2026-04-17 18:38:40,831 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 18:40:16,583 | INFO | Router | Navigating to: /validacion
+2026-04-17 18:40:31,849 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 348, in show_file_details
+    self.image_container     = self._img_container(img_path, err)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 170, in _img_container
+    fit=ft.ImageFit.CONTAIN,
+        ^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\__init__.py", line 1180, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+AttributeError: module 'flet' has no attribute 'ImageFit'
+2026-04-17 18:45:37,163 | INFO | flet | Session was garbage collected: E2d4DHCtygKlRLPT
+2026-04-17 23:08:28,228 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 23:08:28,229 | INFO | flet | Starting up TCP server on localhost:49672
+2026-04-17 23:08:28,236 | INFO | flet | Flet app has started...
+2026-04-17 23:08:28,577 | INFO | flet | App session started
+2026-04-17 23:08:28,579 | INFO | Router | Navigating to: /
+2026-04-17 23:08:28,593 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 23:08:29,701 | INFO | Router | Navigating to: /seleccion
+2026-04-17 23:08:32,373 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 23:10:18,451 | INFO | Router | Navigating to: /validacion
+2026-04-17 23:10:26,124 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 360, in show_file_details
+    ft.Tab(
+    ~~~~~~^
+        text="Color",
+        ^^^^^^^^^^^^^
+        icon=ft.Icons.IMAGE,
+        ^^^^^^^^^^^^^^^^^^^^
+        content=self.image_container,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+TypeError: Tab.__init__() got an unexpected keyword argument 'text'
+2026-04-17 23:11:26,513 | INFO | flet | Session was garbage collected: M8zZy2tOazRAw3Ve
+2026-04-17 23:12:52,401 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 23:12:52,402 | INFO | flet | Starting up TCP server on localhost:59108
+2026-04-17 23:12:52,407 | INFO | flet | Flet app has started...
+2026-04-17 23:12:52,696 | INFO | flet | App session started
+2026-04-17 23:12:52,698 | INFO | Router | Navigating to: /
+2026-04-17 23:12:52,710 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 23:12:53,813 | INFO | Router | Navigating to: /seleccion
+2026-04-17 23:12:57,311 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 23:14:21,873 | INFO | Router | Navigating to: /validacion
+2026-04-17 23:14:29,379 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 125, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 360, in show_file_details
+    ft.Tab(
+    ~~~~~~^
+        label="Color",
+        ^^^^^^^^^^^^^^
+        icon=ft.Icons.IMAGE,
+        ^^^^^^^^^^^^^^^^^^^^
+        content=self.image_container,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+TypeError: Tab.__init__() got an unexpected keyword argument 'content'
+2026-04-17 23:17:44,976 | INFO | flet | Session was garbage collected: WZOG9hhLhARIyU2F
+2026-04-17 23:17:55,257 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-17 23:17:55,258 | INFO | flet | Starting up TCP server on localhost:62755
+2026-04-17 23:17:55,263 | INFO | flet | Flet app has started...
+2026-04-17 23:17:55,544 | INFO | flet | App session started
+2026-04-17 23:17:55,546 | INFO | Router | Navigating to: /
+2026-04-17 23:17:55,558 | INFO | App | Aplicación iniciada con éxito
+2026-04-17 23:17:56,763 | INFO | Router | Navigating to: /seleccion
+2026-04-17 23:18:00,381 | INFO | Router | Navigating to: /clasificacion
+2026-04-17 23:19:25,453 | INFO | Router | Navigating to: /validacion
+2026-04-17 23:22:48,913 | INFO | flet | Session was garbage collected: oGm3ZVSTmbkgH6Y4
+2026-04-18 09:57:27,450 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 09:57:27,456 | INFO | flet | Starting up TCP server on localhost:60875
+2026-04-18 09:57:27,477 | INFO | flet | Flet app has started...
+2026-04-18 09:57:28,105 | INFO | flet | App session started
+2026-04-18 09:57:28,120 | INFO | Router | Navigating to: /
+2026-04-18 09:57:28,172 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 09:57:29,486 | INFO | Router | Navigating to: /seleccion
+2026-04-18 09:57:32,753 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 10:00:29,199 | INFO | Router | Navigating to: /validacion
+2026-04-18 10:03:47,693 | INFO | flet | Session was garbage collected: XVixpwQNyLsK4TsW
+2026-04-18 15:23:41,773 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 15:23:41,778 | INFO | flet | Starting up TCP server on localhost:56972
+2026-04-18 15:23:41,791 | INFO | flet | Flet app has started...
+2026-04-18 15:23:42,288 | INFO | flet | App session started
+2026-04-18 15:23:42,295 | INFO | Router | Navigating to: /
+2026-04-18 15:23:42,323 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 15:23:44,777 | INFO | Router | Navigating to: /seleccion
+2026-04-18 15:23:48,027 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 15:25:19,161 | INFO | Router | Navigating to: /validacion
+2026-04-18 15:25:19,981 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 55, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 16, in __init__
+    self.processor  = FitsProcessor()
+                      ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'FitsProcessor' where it is not associated with a value
+2026-04-18 15:25:42,507 | INFO | flet | Session was garbage collected: L4gEmM3CfbknbLrH
+2026-04-18 15:35:34,672 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 15:35:34,673 | INFO | flet | Starting up TCP server on localhost:61843
+2026-04-18 15:35:34,677 | INFO | flet | Flet app has started...
+2026-04-18 15:35:34,951 | INFO | flet | App session started
+2026-04-18 15:35:34,952 | INFO | Router | Navigating to: /
+2026-04-18 15:35:34,962 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 15:35:36,015 | INFO | Router | Navigating to: /seleccion
+2026-04-18 15:35:42,067 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 15:37:41,697 | INFO | Router | Navigating to: /validacion
+2026-04-18 15:40:24,264 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 15:40:24,265 | INFO | flet | Starting up TCP server on localhost:59313
+2026-04-18 15:40:24,269 | INFO | flet | Flet app has started...
+2026-04-18 15:40:24,534 | INFO | flet | App session started
+2026-04-18 15:40:24,535 | INFO | Router | Navigating to: /
+2026-04-18 15:40:24,546 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 15:40:25,973 | INFO | Router | Navigating to: /seleccion
+2026-04-18 15:40:28,947 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 15:41:46,507 | INFO | Router | Navigating to: /validacion
+2026-04-18 15:42:55,444 | INFO | flet | Session was garbage collected: opuQAF7BMtKt4xfE
+2026-04-18 22:46:38,060 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 22:46:38,062 | INFO | flet | Starting up TCP server on localhost:60495
+2026-04-18 22:46:38,069 | INFO | flet | Flet app has started...
+2026-04-18 22:46:38,432 | INFO | flet | App session started
+2026-04-18 22:46:38,434 | INFO | Router | Navigating to: /
+2026-04-18 22:46:38,448 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 22:46:41,329 | INFO | Router | Navigating to: /seleccion
+2026-04-18 22:46:46,180 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 22:48:11,307 | INFO | Router | Navigating to: /validacion
+2026-04-18 22:51:43,571 | INFO | flet | Session was garbage collected: eriGzZsMIFvub3JP
+2026-04-18 22:54:07,706 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 22:54:07,707 | INFO | flet | Starting up TCP server on localhost:60821
+2026-04-18 22:54:07,713 | INFO | flet | Flet app has started...
+2026-04-18 22:54:08,023 | INFO | flet | App session started
+2026-04-18 22:54:08,025 | INFO | Router | Navigating to: /
+2026-04-18 22:54:08,041 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 22:54:10,279 | INFO | Router | Navigating to: /seleccion
+2026-04-18 22:54:13,775 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 22:55:36,213 | INFO | Router | Navigating to: /validacion
+2026-04-18 22:58:44,926 | INFO | flet | Session was garbage collected: JpEHqGseGnfFVP0d
+2026-04-18 22:58:49,228 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 22:58:49,229 | INFO | flet | Starting up TCP server on localhost:65376
+2026-04-18 22:58:49,233 | INFO | flet | Flet app has started...
+2026-04-18 22:58:49,509 | INFO | flet | App session started
+2026-04-18 22:58:49,511 | INFO | Router | Navigating to: /
+2026-04-18 22:58:49,524 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 22:58:51,409 | INFO | Router | Navigating to: /seleccion
+2026-04-18 22:58:54,105 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:00:15,627 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:03:33,831 | INFO | flet | Session was garbage collected: AvYP3ktbXVrvFORu
+2026-04-18 23:03:45,179 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 23:03:45,180 | INFO | flet | Starting up TCP server on localhost:58096
+2026-04-18 23:03:45,184 | INFO | flet | Flet app has started...
+2026-04-18 23:03:45,487 | INFO | flet | App session started
+2026-04-18 23:03:45,488 | INFO | Router | Navigating to: /
+2026-04-18 23:03:45,501 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 23:03:46,569 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:03:48,600 | INFO | Router | Navigating to: /
+2026-04-18 23:03:50,109 | INFO | Router | Navigating to: /
+2026-04-18 23:03:51,545 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:03:55,405 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:05:19,261 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:05:55,612 | INFO | flet | Session was garbage collected: hDTfRLIrw5Qbj30t
+2026-04-18 23:20:36,956 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 23:20:36,957 | INFO | flet | Starting up TCP server on localhost:53376
+2026-04-18 23:20:36,961 | INFO | flet | Flet app has started...
+2026-04-18 23:20:37,249 | INFO | flet | App session started
+2026-04-18 23:20:37,250 | INFO | Router | Navigating to: /
+2026-04-18 23:20:37,262 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 23:20:39,084 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:20:42,031 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:22:03,231 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:22:06,750 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 126, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 320, in show_file_details
+    cat_buttons = self._create_category_buttons()
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 227, in _create_category_buttons
+    btn = ft.FilledButton(
+        text=label,
+    ...<6 lines>...
+        on_click=lambda e, cat=cat_value: self.change_category(e, cat),
+    )
+TypeError: FilledButton.__init__() got an unexpected keyword argument 'text'
+2026-04-18 23:22:17,323 | INFO | flet | Session was garbage collected: 21PlGe0HSheIzK45
+2026-04-18 23:22:28,722 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 23:22:28,723 | INFO | flet | Starting up TCP server on localhost:63402
+2026-04-18 23:22:28,728 | INFO | flet | Flet app has started...
+2026-04-18 23:22:29,022 | INFO | flet | App session started
+2026-04-18 23:22:29,023 | INFO | Router | Navigating to: /
+2026-04-18 23:22:29,036 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 23:22:30,933 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:22:34,291 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:23:57,241 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:24:14,040 | INFO | flet | Session was garbage collected: jnrOmKMm8xbY2Uvj
+2026-04-18 23:31:43,040 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 23:31:43,041 | INFO | flet | Starting up TCP server on localhost:64177
+2026-04-18 23:31:43,048 | INFO | flet | Flet app has started...
+2026-04-18 23:31:43,459 | INFO | flet | App session started
+2026-04-18 23:31:43,460 | INFO | Router | Navigating to: /
+2026-04-18 23:31:43,473 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 23:31:46,737 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:31:49,937 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:33:18,255 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:33:20,783 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\validacion_view.py", line 126, in <lambda>
+    on_click=lambda e, f=fname: self._viewer.show_file_details(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        f, category=self._categorias.get(f, "")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 320, in show_file_details
+    cat_buttons = self._create_category_buttons()
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\components\fits_viewer.py", line 227, in _create_category_buttons
+    btn = ft.FilledButton(
+        text=label,
+    ...<6 lines>...
+        on_click=lambda e, cat=cat_value: self.change_category(e, cat),
+    )
+TypeError: FilledButton.__init__() got an unexpected keyword argument 'text'
+2026-04-18 23:34:19,868 | INFO | flet | Session was garbage collected: ipVNiAIAAZkcuaOl
+2026-04-18 23:38:29,109 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-18 23:38:29,110 | INFO | flet | Starting up TCP server on localhost:60935
+2026-04-18 23:38:29,114 | INFO | flet | Flet app has started...
+2026-04-18 23:38:29,410 | INFO | flet | App session started
+2026-04-18 23:38:29,412 | INFO | Router | Navigating to: /
+2026-04-18 23:38:29,427 | INFO | App | Aplicación iniciada con éxito
+2026-04-18 23:38:30,789 | INFO | Router | Navigating to: /seleccion
+2026-04-18 23:38:34,305 | INFO | Router | Navigating to: /clasificacion
+2026-04-18 23:40:04,591 | INFO | Router | Navigating to: /validacion
+2026-04-18 23:40:31,338 | INFO | flet | Session was garbage collected: wPmaTCnR7wwTmpNm
+2026-04-19 10:29:53,720 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-19 10:29:53,727 | INFO | flet | Starting up TCP server on localhost:53464
+2026-04-19 10:29:53,743 | INFO | flet | Flet app has started...
+2026-04-19 10:29:54,272 | INFO | flet | App session started
+2026-04-19 10:29:54,283 | INFO | Router | Navigating to: /
+2026-04-19 10:29:54,325 | INFO | App | Aplicación iniciada con éxito
+2026-04-19 10:29:56,068 | INFO | Router | Navigating to: /seleccion
+2026-04-19 10:29:59,365 | INFO | Router | Navigating to: /clasificacion
+2026-04-19 10:31:41,113 | INFO | Router | Navigating to: /validacion
+2026-04-19 11:01:28,624 | INFO | flet | Session was garbage collected: AXPBiqm0bncBt8iN

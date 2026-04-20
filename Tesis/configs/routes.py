@@ -2,6 +2,15 @@ import flet as ft
 import importlib
 
 ROUTES = [
+    {
+        "path": "/validacion",
+        "view": "views.pages.validacion_view.ValidacionView",
+        "label": "Validacion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+
     
     {
         "path": "/",
