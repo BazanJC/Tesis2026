@@ -99,7 +99,40 @@ class FitsClassifier:
         except Exception:
             return 0, 0, fwhm_est, -1
 
-    # ── Extracción de features (igual que extraer_features() en Colab) ──
+    # ── Extracción de features ──
+    def extraer_metadata(self, file_path: str) -> dict:
+        """Extrae fecha, tiempo_exp, instrumento, filtro, objeto del header."""
+        metadata = {
+            'fecha_obs':   'N/A',
+            'fecha':       'N/A',
+            'tiempo_exp':  0.0,
+            'instrumento': 'N/A',
+            'filtro':      'N/A',
+            'objeto':      'N/A',
+        }
+        try:
+            with fits.open(file_path, memmap=False) as hdul:
+                header = hdul[0].header
+
+                metadata['fecha_obs']   = header.get('DATE-OBS', 'N/A')
+                metadata['fecha']       = header.get('DATE-OBS', 'N/A')
+                metadata['instrumento'] = header.get('INSTRUME', 'N/A')
+                metadata['objeto']      = header.get('OBJECT',   'N/A')
+
+                for kw in ['EXPTIME', 'EXPOSURE', 'EXP_TIME']:
+                    if kw in header:
+                        metadata['tiempo_exp'] = float(header[kw])
+                        break
+
+                for kw in ['FILTER', 'FILTRE', 'FILTRO']:
+                    if kw in header:
+                        metadata['filtro'] = header[kw]
+                        break
+
+        except Exception as e:
+            print(f"Error al extraer metadatos de {file_path}: {e}")
+
+        return metadata
     def extraer_features(self, imagen):
         features = {}
         imagen   = np.nan_to_num(imagen)
@@ -165,7 +198,7 @@ class FitsClassifier:
     # ── Procesar un archivo FITS ──────────────────────────────
     def procesar_fits(self, file_path):
         try:
-            with fits.open(file_path) as hdul:
+            with fits.open(file_path, memmap=False) as hdul:
                 img = hdul[0].data
                 if img is None:
                     return None, None
@@ -174,8 +207,6 @@ class FitsClassifier:
 
                 features, img_small = self.extraer_features(img)
 
-                # ← Caso A: 15 features + 256 embedding = 271
-                # Igual que X_total = np.hstack([X.values, X_img]) en Colab
                 feat_vec = np.array(
                     [features.get(f, 0) for f in self.feature_names]
                 )
@@ -184,23 +215,31 @@ class FitsClassifier:
                 probs = self.model.predict_proba(X)[0]
                 pred  = np.argmax(probs)
 
-                # ← Ajuste borrosas igual que en Colab
-                # y_pred[probs[:,1] > 0.40] = 1
                 if probs[1] > 0.40:
                     pred = 1
 
-                return {
-                    'archivo':       os.path.basename(file_path),
-                    'ruta_completa': file_path,
-                    'categoria':     self.categorias[pred],
-                    'probabilidad':  float(np.max(probs) * 100),
-                    'num_estrellas': int(features.get('num_sources', 0)),
-                    'sharpness':     float(features.get('sharpness', 0)),
-                    'hf_ratio':      float(features.get('hf_ratio', 0)),
-                    'tenengrad':     float(features.get('tenengrad', 0)),
-                    'snr':           float(features.get('snr', 0)),
-                    'blur':          float(features.get('blur', 0)),
-                }, img
+            # ← Extrae metadatos en llamada separada
+            meta = self.extraer_metadata(file_path)
+
+            return {
+                'archivo':       os.path.basename(file_path),
+                'ruta_completa': file_path,
+                'categoria':     self.categorias[pred],
+                'probabilidad':  float(np.max(probs) * 100),
+                'num_estrellas': int(features.get('num_sources', 0)),
+                'sharpness':     float(features.get('sharpness', 0)),
+                'hf_ratio':      float(features.get('hf_ratio', 0)),
+                'tenengrad':     float(features.get('tenengrad', 0)),
+                'snr':           float(features.get('snr', 0)),
+                'blur':          float(features.get('blur', 0)),
+                # ← metadatos del header
+                'fecha_obs':     meta['fecha_obs'],
+                'fecha':         meta['fecha'],
+                'tiempo_exp':    meta['tiempo_exp'],
+                'instrumento':   meta['instrumento'],
+                'filtro':        meta['filtro'],
+                'objeto':        meta['objeto'],
+            }, img
 
         except Exception as e:
             print(f"Error al procesar {file_path}: {e}")
@@ -255,9 +294,12 @@ class FitsClassifier:
                 f"resultados_fits_{timestamp}.csv"
             )
 
+            # ← columnas completas incluyendo metadatos
             columnas = [
                 'archivo', 'categoria', 'probabilidad', 'num_estrellas',
                 'sharpness', 'hf_ratio', 'tenengrad', 'snr', 'blur',
+                'fecha_obs', 'fecha', 'tiempo_exp',
+                'instrumento', 'filtro', 'objeto',
             ]
 
             df   = pd.DataFrame(resultados)

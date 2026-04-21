@@ -3,6 +3,15 @@ import importlib
 
 ROUTES = [
     {
+        "path": "/confirmacion",
+        "view": "views.pages.confirmacion_view.ConfirmacionView",
+        "label": "Confirmacion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+
+    {
         "path": "/validacion",
         "view": "views.pages.validacion_view.ValidacionView",
         "label": "Validacion",

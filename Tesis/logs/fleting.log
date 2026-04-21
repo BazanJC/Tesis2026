@@ -1371,3 +1371,55 @@ TypeError: FilledButton.__init__() got an unexpected keyword argument 'text'
 2026-04-19 10:29:59,365 | INFO | Router | Navigating to: /clasificacion
 2026-04-19 10:31:41,113 | INFO | Router | Navigating to: /validacion
 2026-04-19 11:01:28,624 | INFO | flet | Session was garbage collected: AXPBiqm0bncBt8iN
+2026-04-20 16:21:03,467 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-20 16:21:03,473 | INFO | flet | Starting up TCP server on localhost:50302
+2026-04-20 16:21:03,487 | INFO | flet | Flet app has started...
+2026-04-20 16:21:04,396 | INFO | flet | App session started
+2026-04-20 16:21:04,408 | INFO | Router | Navigating to: /
+2026-04-20 16:21:04,450 | INFO | App | Aplicación iniciada con éxito
+2026-04-20 16:21:05,849 | INFO | Router | Navigating to: /seleccion
+2026-04-20 16:21:08,729 | INFO | Router | Navigating to: /clasificacion
+2026-04-20 16:22:49,439 | INFO | Router | Navigating to: /validacion
+2026-04-20 16:23:06,785 | INFO | Router | Navigating to: /confirmacion
+2026-04-20 16:23:06,882 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 64, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\confirmacion_view.py", line 158, in render
+    content_dist  = _grafica_panel(
+        pie_b64,
+        I18n.t("confirmacion.titulo_pie"),
+        ctrl.texto_pie_stats(stats),
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\confirmacion_view.py", line 134, in _grafica_panel
+    ft.Image(src_base64=b64,
+    ~~~~~~~~^^^^^^^^^^^^^^^^
+             fit=ft.BoxFit.CONTAIN)
+             ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Image.__init__() got an unexpected keyword argument 'src_base64'
+2026-04-20 16:24:59,069 | INFO | flet | Session was garbage collected: bE9b22OsM1Zwf8BC
+2026-04-20 17:03:06,081 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-20 17:03:06,082 | INFO | flet | Starting up TCP server on localhost:61849
+2026-04-20 17:03:06,087 | INFO | flet | Flet app has started...
+2026-04-20 17:03:06,449 | INFO | flet | App session started
+2026-04-20 17:03:06,451 | INFO | Router | Navigating to: /
+2026-04-20 17:03:06,464 | INFO | App | Aplicación iniciada con éxito
+2026-04-20 17:03:07,635 | INFO | Router | Navigating to: /seleccion
+2026-04-20 17:03:10,438 | INFO | Router | Navigating to: /clasificacion
+2026-04-20 17:04:31,483 | INFO | Router | Navigating to: /validacion
+2026-04-20 17:04:41,334 | INFO | Router | Navigating to: /confirmacion
+2026-04-20 17:06:35,596 | INFO | flet | Session was garbage collected: KyJDaYKFgZkJqpCl
+2026-04-20 22:25:27,340 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-20 22:25:27,342 | INFO | flet | Starting up TCP server on localhost:65106
+2026-04-20 22:25:27,349 | INFO | flet | Flet app has started...
+2026-04-20 22:25:27,703 | INFO | flet | App session started
+2026-04-20 22:25:27,705 | INFO | Router | Navigating to: /
+2026-04-20 22:25:27,718 | INFO | App | Aplicación iniciada con éxito
+2026-04-20 22:25:29,510 | INFO | Router | Navigating to: /seleccion
+2026-04-20 22:25:32,886 | INFO | Router | Navigating to: /clasificacion
+2026-04-20 22:26:59,978 | INFO | Router | Navigating to: /validacion
+2026-04-20 22:27:20,096 | INFO | Router | Navigating to: /confirmacion
+2026-04-20 22:28:48,563 | INFO | flet | Session was garbage collected: CVVuSl9sLoHzcuce

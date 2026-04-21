@@ -67,5 +67,28 @@
     "sin_clasificados": "⚠️ No classified files in CSV",
     "cat_actualizada": "Category updated: ",
     "error_csv":     "Error saving changes: "
+},
+"confirmacion": {
+    "titulo":           "Statistical Summary of Images",
+    "cargando":         "Processing data...",
+    "csv_cargado":      "Data loaded: ",
+    "sin_csv":          "Error: CSV not found",
+    "sin_dir":          "Error: No directory selected",
+    "estadisticas":     "Basic Statistics:",
+    "total":            "Total images:",
+    "buenas":           "Good images:",
+    "malas":            "Bad images:",
+    "sin_estrellas":    "No stars:",
+    "tiempo_obs":       "Observation Time:",
+    "fecha_inicio":     "Start date:",
+    "fecha_fin":        "End date:",
+    "tiempo_total":     "Total time:",
+    "tiempo_buenas":    "Good Images:",
+    "tab_distribucion": "Distribution",
+    "tab_tiempos":      "Times",
+    "titulo_pie":       "Image Distribution by Category",
+    "titulo_barras":    "Exposure Time Comparison",
+    "sin_datos":        "No data to display",
+    "continuar":        "Continue to next stage"
 }
 }

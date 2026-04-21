@@ -67,5 +67,28 @@
     "sin_clasificados": "⚠️ No hay archivos clasificados en el CSV",
     "cat_actualizada": "Categoría actualizada: ",
     "error_csv":     "Error al guardar cambios: "
+},
+"confirmacion": {
+    "titulo":           "Resumen Estadístico de Imágenes",
+    "cargando":         "Procesando datos...",
+    "csv_cargado":      "Datos cargados: ",
+    "sin_csv":          "Error: CSV no encontrado",
+    "sin_dir":          "Error: No hay directorio seleccionado",
+    "estadisticas":     "Estadísticas Básicas:",
+    "total":            "Total de imágenes:",
+    "buenas":           "Imágenes buenas:",
+    "malas":            "Imágenes malas:",
+    "sin_estrellas":    "Sin estrellas:",
+    "tiempo_obs":       "Tiempo de Observación:",
+    "fecha_inicio":     "Fecha inicial:",
+    "fecha_fin":        "Fecha final:",
+    "tiempo_total":     "Tiempo total:",
+    "tiempo_buenas":    "Imágenes Buenas:",
+    "tab_distribucion": "Distribución",
+    "tab_tiempos":      "Tiempos",
+    "titulo_pie":       "Distribución de Imágenes por Categoría",
+    "titulo_barras":    "Comparación de Tiempos de Exposición",
+    "sin_datos":        "No hay datos para mostrar",
+    "continuar":        "Continuar a la siguiente etapa"
 }
 }
