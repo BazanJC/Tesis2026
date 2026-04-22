@@ -3218,3 +3218,108 @@ ValueError: AlertDialog has nothing to display. Provide at minimum one of the fo
 2026-04-21 11:25:23,959 | INFO | Router | Navigating to: /validacion
 2026-04-21 11:25:57,030 | INFO | Router | Navigating to: /confirmacion
 2026-04-21 11:26:04,807 | INFO | Router | Navigating to: /cabecera
+2026-04-22 12:08:06,543 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 12:08:06,548 | INFO | flet | Starting up TCP server on localhost:53018
+2026-04-22 12:08:06,554 | INFO | flet | Flet app has started...
+2026-04-22 12:08:07,057 | INFO | flet | App session started
+2026-04-22 12:08:07,065 | INFO | Router | Navigating to: /
+2026-04-22 12:08:07,091 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 12:08:08,579 | INFO | Router | Navigating to: /seleccion
+2026-04-22 12:08:11,195 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 12:09:45,237 | INFO | Router | Navigating to: /validacion
+2026-04-22 12:09:51,763 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 12:09:53,605 | INFO | Router | Navigating to: /cabecera
+2026-04-22 12:09:57,197 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 12:09:58,032 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 79, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not callable
+2026-04-22 12:12:53,391 | INFO | flet | Session was garbage collected: 6hZMuUEurI3tHStS
+2026-04-22 12:15:46,142 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 12:15:46,143 | INFO | flet | Starting up TCP server on localhost:61517
+2026-04-22 12:15:46,148 | INFO | flet | Flet app has started...
+2026-04-22 12:15:46,453 | INFO | flet | App session started
+2026-04-22 12:15:46,455 | INFO | Router | Navigating to: /
+2026-04-22 12:15:46,468 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 12:15:47,511 | INFO | Router | Navigating to: /seleccion
+2026-04-22 12:15:52,439 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 12:17:10,623 | INFO | Router | Navigating to: /validacion
+2026-04-22 12:17:15,883 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 12:17:16,943 | INFO | Router | Navigating to: /cabecera
+2026-04-22 12:17:20,011 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 12:17:20,157 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 79, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 59, in render
+    key_field = ft.TextField(
+        label=I18n.t("api_conexion.api_key_label"),
+    ...<6 lines>...
+        expand=True,
+    )
+TypeError: TextField.__init__() got an unexpected keyword argument 'helper_text'. Did you mean 'helper_style'?
+2026-04-22 12:20:37,482 | INFO | flet | Session was garbage collected: TvmDg3wwfsb6lkt2
+2026-04-22 12:20:44,171 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 12:20:44,172 | INFO | flet | Starting up TCP server on localhost:54430
+2026-04-22 12:20:44,176 | INFO | flet | Flet app has started...
+2026-04-22 12:20:44,437 | INFO | flet | App session started
+2026-04-22 12:20:44,437 | INFO | Router | Navigating to: /
+2026-04-22 12:20:44,448 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 12:20:48,187 | INFO | Router | Navigating to: /seleccion
+2026-04-22 12:20:58,873 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 12:22:44,287 | INFO | Router | Navigating to: /validacion
+2026-04-22 12:22:50,583 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 12:22:54,831 | INFO | Router | Navigating to: /cabecera
+2026-04-22 12:22:57,815 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 12:27:27,017 | INFO | flet | Session was garbage collected: royFBPnVQ4AoRnXW
+2026-04-22 12:28:44,622 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 12:28:44,623 | INFO | flet | Starting up TCP server on localhost:57594
+2026-04-22 12:28:44,628 | INFO | flet | Flet app has started...
+2026-04-22 12:28:44,930 | INFO | flet | App session started
+2026-04-22 12:28:44,932 | INFO | Router | Navigating to: /
+2026-04-22 12:28:44,944 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 12:28:46,871 | INFO | Router | Navigating to: /seleccion
+2026-04-22 12:28:50,241 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 12:30:35,954 | INFO | Router | Navigating to: /validacion
+2026-04-22 12:30:40,069 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 12:30:41,363 | INFO | Router | Navigating to: /cabecera
+2026-04-22 12:30:43,999 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 12:37:14,969 | INFO | flet | Session was garbage collected: XdNjh2uJWydTXg1p
+2026-04-22 13:09:41,326 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 13:09:41,327 | INFO | flet | Starting up TCP server on localhost:56251
+2026-04-22 13:09:41,331 | INFO | flet | Flet app has started...
+2026-04-22 13:09:41,605 | INFO | flet | App session started
+2026-04-22 13:09:41,606 | INFO | Router | Navigating to: /
+2026-04-22 13:09:41,617 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 13:09:42,809 | INFO | Router | Navigating to: /seleccion
+2026-04-22 13:09:45,479 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 13:12:24,162 | INFO | Router | Navigating to: /validacion
+2026-04-22 13:12:48,394 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 13:12:50,123 | INFO | Router | Navigating to: /cabecera
+2026-04-22 13:12:52,964 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 14:26:23,607 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 14:26:23,612 | INFO | flet | Starting up TCP server on localhost:50231
+2026-04-22 14:26:23,625 | INFO | flet | Flet app has started...
+2026-04-22 14:26:24,222 | INFO | flet | App session started
+2026-04-22 14:26:24,228 | INFO | Router | Navigating to: /
+2026-04-22 14:26:24,255 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 14:26:26,931 | INFO | Router | Navigating to: /seleccion
+2026-04-22 14:26:29,554 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 14:29:20,106 | INFO | Router | Navigating to: /validacion
+2026-04-22 14:29:43,190 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 14:29:44,830 | INFO | Router | Navigating to: /cabecera
+2026-04-22 14:29:47,016 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 14:33:59,078 | WARNING | Router | Route not found: /api_resultados
+2026-04-22 14:33:59,079 | INFO | Router | Navigating to: /
+2026-04-22 14:34:02,229 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 14:35:02,911 | INFO | Router | Navigating to: /cabecera
+2026-04-22 14:35:08,372 | INFO | Router | Navigating to: /cabecera
+2026-04-22 14:35:10,367 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 15:47:26,884 | INFO | flet | Session was garbage collected: 1sV9VAVmwFHnvroh

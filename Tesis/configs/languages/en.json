@@ -122,5 +122,30 @@
     "valor_obligatorio": "Value is required",
     "seleccionar_campo": "Select field to delete",
     "campos_restringidos": "Restricted fields cannot be deleted."
+},
+"api_conexion": {
+    "titulo":           "Connection with Astrometry.net",
+    "acerca_titulo":    "About this feature:",
+    "acerca_texto":     "Tool for astronomical analysis via Astrometry.net. Upload FITS images and obtain RA/DEC coordinates, image scale and WCS files.",
+    "pasos_titulo":     "Steps:",
+    "api_key_label":    "Astrometry.net API Key",
+    "api_key_helper":   "Enter your key or use the saved one",
+    "api_key_guardar":  "Save key",
+    "api_key_guardada": "Key saved successfully",
+    "api_key_invalida": "Invalid key — minimum 8 characters",
+    "api_key_actual":   "Current key: ",
+    "sin_clave":        "No key configured",
+    "estado_espera":    "Waiting for operation",
+    "estado_conectado": "Connected to Astrometry.net",
+    "estado_sin_conn":  "Not connected",
+    "subir_archivos":   "Verify files",
+    "conectar":         "Connect and Process",
+    "continuar":        "Continue",
+    "registro":         "Operation log:",
+    "sin_directorio":   "Error: No directory selected",
+    "sin_fits":         "No valid FITS files found",
+    "procesando":       "Processing...",
+    "completado":       "Processing completed",
+    "cancelado":        "Processing cancelled"
 }
 }

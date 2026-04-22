@@ -122,5 +122,30 @@
     "valor_obligatorio": "El valor es obligatorio",
     "seleccionar_campo": "Seleccionar campo a eliminar",
     "campos_restringidos": "Los campos restringidos no se pueden eliminar."
+},
+"api_conexion": {
+    "titulo":           "Conexión con Astrometry.net",
+    "acerca_titulo":    "Acerca de esta función:",
+    "acerca_texto":     "Herramienta para análisis astronómico vía Astrometry.net. Sube imágenes FITS y obtiene coordenadas RA/DEC, escala de imagen y archivos WCS.",
+    "pasos_titulo":     "Pasos:",
+    "api_key_label":    "Clave API de Astrometry.net",
+    "api_key_helper":   "Ingrese su clave o use la guardada",
+    "api_key_guardar":  "Guardar clave",
+    "api_key_guardada": "Clave guardada correctamente",
+    "api_key_invalida": "Clave inválida — mínimo 8 caracteres",
+    "api_key_actual":   "Clave actual: ",
+    "sin_clave":        "Sin clave configurada",
+    "estado_espera":    "Esperando operación",
+    "estado_conectado": "Conectado a Astrometry.net",
+    "estado_sin_conn":  "Sin conectar",
+    "subir_archivos":   "Verificar archivos",
+    "conectar":         "Conectar y Procesar",
+    "continuar":        "Continuar",
+    "registro":         "Registro de operaciones:",
+    "sin_directorio":   "Error: No hay directorio seleccionado",
+    "sin_fits":         "No se encontraron archivos FITS válidos",
+    "procesando":       "Procesando...",
+    "completado":       "Procesamiento completado",
+    "cancelado":        "Procesamiento cancelado"
 }
 }
