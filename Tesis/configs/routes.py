@@ -2,25 +2,7 @@ import flet as ft
 import importlib
 
 ROUTES = [
-    {
-        "path": "/confirmacion",
-        "view": "views.pages.confirmacion_view.ConfirmacionView",
-        "label": "Confirmacion",
-        "icon": ft.Icons.CHEVRON_RIGHT,
-        "show_in_top": True,
-        "show_in_bottom": False,
-    },
 
-    {
-        "path": "/validacion",
-        "view": "views.pages.validacion_view.ValidacionView",
-        "label": "Validacion",
-        "icon": ft.Icons.CHEVRON_RIGHT,
-        "show_in_top": True,
-        "show_in_bottom": False,
-    },
-
-    
     {
         "path": "/",
         "view": "views.pages.bienvenida_view.BienvenidaView",
@@ -41,6 +23,30 @@ ROUTES = [
         "path": "/clasificacion",
         "view": "views.pages.clasificacion_view.ClasificacionView",
         "label": "Clasificacion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+    {
+        "path": "/validacion",
+        "view": "views.pages.validacion_view.ValidacionView",
+        "label": "Validacion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+    {
+        "path": "/confirmacion",
+        "view": "views.pages.confirmacion_view.ConfirmacionView",
+        "label": "Confirmacion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+    {
+        "path": "/cabecera",
+        "view": "views.pages.cabecera_view.CabeceraView",
+        "label": "Cabecera",
         "icon": ft.Icons.CHEVRON_RIGHT,
         "show_in_top": True,
         "show_in_bottom": False,
