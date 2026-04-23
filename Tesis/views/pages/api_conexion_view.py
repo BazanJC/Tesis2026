@@ -1,5 +1,6 @@
 import flet as ft
 import time
+import threading
 from views.layouts.main_layout import MainLayout
 from controllers.api_conexion_controller import ApiConexionController
 from core.i18n import I18n, T, BT
@@ -13,49 +14,98 @@ class ApiConexionView:
         self.controller = ApiConexionController()
         self._fits_path = None
         self._log_ref = None
-        self._current_step = 0  # 0: configuración, 1: procesando, 2: completado
+        self._current_step = 0
+        self._processing = False
+        self._log_queue = []  # Cola de mensajes para UI
 
-    # ── Log helper ────────────────────────────────────────────
+    # ── Log helper con actualización forzada ───────────────────
     def _add_log(self, msg: str, color=None):
+        """Añade un mensaje al log desde cualquier hilo."""
         if self._log_ref is None:
             return
+
         colors = get_colors(self.page)
         ts = time.strftime("%H:%M:%S")
-        
-        # Determinar icono según tipo de mensaje
+
+        # Determinar icono y color
         icon = ft.Icons.INFO_OUTLINE
         if "✅" in msg or "éxito" in msg.lower() or "completado" in msg.lower():
-            icon = ft.Icons.CHECK_CIRCLE_OUTLINE
+            icon  = ft.Icons.CHECK_CIRCLE_OUTLINE
             color = color or ft.Colors.GREEN_400
         elif "❌" in msg or "error" in msg.lower() or "falló" in msg.lower():
-            icon = ft.Icons.ERROR_OUTLINE
+            icon  = ft.Icons.ERROR_OUTLINE
             color = color or ft.Colors.RED_400
         elif "⚠️" in msg or "advertencia" in msg.lower():
-            icon = ft.Icons.WARNING_AMBER
+            icon  = ft.Icons.WARNING_AMBER
             color = color or ft.Colors.AMBER_400
         elif "🚀" in msg or "iniciando" in msg.lower():
-            icon = ft.Icons.PLAY_ARROW
+            icon  = ft.Icons.PLAY_ARROW
             color = color or ft.Colors.BLUE_400
-        
-        self._log_ref.controls.append(
-            ft.Container(
-                content=ft.Row([
-                    ft.Icon(icon, size=14, color=color or ft.Colors.GREY_500),
-                    ft.Text(f"[{ts}]", size=11, color=ft.Colors.GREY_600),
-                    ft.Text(msg, size=12, color=color or colors["text"], expand=True),
-                ], spacing=8),
-                padding=ft.Padding(left=8, top=4, right=8, bottom=4),
-            )
+        elif "descargando" in msg.lower():
+            icon  = ft.Icons.DOWNLOAD
+            color = color or ft.Colors.CYAN_400
+        elif "calibración" in msg.lower():
+            icon  = ft.Icons.ANALYTICS
+            color = color or ft.Colors.PURPLE_400
+
+        log_entry = ft.Container(
+            content=ft.Row([
+                ft.Icon(icon, size=14,
+                        color=color or ft.Colors.GREY_500),
+                ft.Text(f"[{ts}]", size=11,
+                        color=ft.Colors.GREY_600),
+                ft.Text(msg, size=12,
+                        color=color or colors["text"],
+                        expand=True),
+            ], spacing=8),
+            padding=ft.Padding(left=8, top=4,
+                            right=8, bottom=4),
         )
+
+        # Agrega a cola
+        self._log_queue.append(log_entry)
+
+        if threading.current_thread() is threading.main_thread():
+            # Estamos en el hilo principal → actualiza directo
+            self._flush_log_queue()
+        else:
+            # Hilo secundario → usa page.run_thread para
+            # ejecutar en el executor de Flet (Flet 0.81)
+            self.page.run_thread(self._flush_log_queue)
+    
+    def _flush_log_queue(self):
+        """Procesa la cola de mensajes — siempre en hilo de Flet."""
+        if not self._log_ref or not self._log_queue:
+            return
+        for entry in self._log_queue:
+            self._log_ref.controls.append(entry)
+        self._log_queue.clear()
         try:
             self._log_ref.update()
-        except Exception:
-            pass
+            self.page.update()
+        except Exception as e:
+            print(f"Error actualizando log: {e}")
+    
+    async def _flush_log_queue_async(self):
+        """Versión asíncrona para actualizar desde hilos secundarios"""
+        if self._log_ref and self._log_queue:
+            for entry in self._log_queue:
+                self._log_ref.controls.append(entry)
+            self._log_queue.clear()
+            try:
+                await self._log_ref.update_async()
+                await self.page.update_async()
+            except Exception as e:
+                print(f"Error actualizando log async: {e}")
 
     def _clear_log(self):
         if self._log_ref:
             self._log_ref.controls.clear()
-            self._log_ref.update()
+            try:
+                self._log_ref.update()
+                self.page.update()
+            except Exception:
+                pass
 
     # ── Step indicators ───────────────────────────────────────
     def _update_step_indicator(self, step: int):
@@ -99,7 +149,6 @@ class ApiConexionView:
                 )
             )
         
-        # Conectar con líneas
         row = ft.Row(step_indicators, spacing=10, expand=True)
         
         if hasattr(self, '_step_container'):
@@ -114,10 +163,7 @@ class ApiConexionView:
     def _build_status_card(self, colors):
         """Construye la tarjeta de estado principal"""
         
-        # Icono de estado
         self.status_icon = ft.Icon(ft.Icons.PENDING, size=48, color=ft.Colors.ORANGE_400)
-        
-        # Título de estado
         self.status_title = ft.Text(
             "Listo para comenzar",
             size=20,
@@ -125,8 +171,6 @@ class ApiConexionView:
             color=colors["text_primary"],
             text_align=ft.TextAlign.CENTER,
         )
-        
-        # Subtítulo de estado
         self.status_subtitle = ft.Text(
             "Sigue los pasos para procesar tu imagen astronómica",
             size=14,
@@ -134,7 +178,6 @@ class ApiConexionView:
             text_align=ft.TextAlign.CENTER,
         )
         
-        # Información del archivo
         self.file_info = ft.Container(
             content=ft.Row([
                 ft.Icon(ft.Icons.IMAGE, size=16, color=colors["button_bg"]),
@@ -193,12 +236,13 @@ class ApiConexionView:
                 self.key_status.color = ft.Colors.GREEN_600
                 self._add_log("✅ API key guardada correctamente", ft.Colors.GREEN_400)
                 self.key_field.value = ""
-                self.key_field.update()
             else:
                 self.key_status.value = "❌ Clave inválida"
                 self.key_status.color = ft.Colors.RED_400
                 self._add_log("❌ La API key es inválida", ft.Colors.RED_400)
             self.key_status.update()
+            self.key_field.update()
+            self.page.update()
         
         btn_guardar = ft.FilledButton(
             "Guardar",
@@ -233,7 +277,6 @@ class ApiConexionView:
     def _build_action_card(self, colors):
         """Construye la tarjeta con los botones de acción"""
         
-        # Botón principal (cambia según el paso)
         self.main_button = ft.FilledButton(
             "▶️ Iniciar Procesamiento",
             icon=ft.Icons.PLAY_ARROW,
@@ -246,14 +289,12 @@ class ApiConexionView:
             expand=True,
         )
         
-        # Botón secundario
         self.secondary_button = ft.OutlinedButton(
             "🔄 Verificar Archivos",
             icon=ft.Icons.REFRESH,
             on_click=self._verify_files,
         )
         
-        # Botón continuar (se muestra solo al final)
         self.continue_button = ft.FilledButton(
             "➡️ Continuar al Análisis",
             icon=ft.Icons.ARROW_FORWARD,
@@ -262,7 +303,6 @@ class ApiConexionView:
             style=ft.ButtonStyle(bgcolor=ft.Colors.GREEN_600),
         )
         
-        # Barra de progreso
         self.progress_bar = ft.ProgressBar(
             visible=False,
             color=colors["button_bg"],
@@ -286,53 +326,6 @@ class ApiConexionView:
             elevation=2,
         )
 
-    # ── Panel de resultados ───────────────────────────────────
-    def _build_results_preview(self, colors):
-        """Construye un panel de vista previa de resultados"""
-        
-        self.results_card = ft.Card(
-            content=ft.Container(
-                content=ft.Column([
-                    ft.Row([
-                        ft.Icon(ft.Icons.BAR_CHART, color=ft.Colors.GREEN_600),
-                        ft.Text("Resultados de la Calibración", size=16, weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
-                    ], spacing=8),
-                    ft.Divider(height=1, color=colors["panel_border"]),
-                    ft.Column([
-                        self._build_result_row("🌐 Centro (RA)", "--", colors),
-                        self._build_result_row("📍 Centro (Dec)", "--", colors),
-                        self._build_result_row("📏 Escala", "--", colors),
-                        self._build_result_row("🎯 Orientación", "--", colors),
-                        self._build_result_row("📐 Radio", "--", colors),
-                    ], spacing=8),
-                ], spacing=12),
-                padding=ft.Padding.all(15),
-            ),
-            elevation=2,
-            visible=False,
-        )
-        
-        return self.results_card
-    
-    def _build_result_row(self, label: str, value: str, colors):
-        return ft.Container(
-            content=ft.Row([
-                ft.Text(label, size=13, weight=ft.FontWeight.BOLD, color=colors["text_secondary"], width=120),
-                ft.Text(value, size=13, color=colors["text_primary"], expand=True),
-            ]),
-            padding=ft.Padding(left=0, top=5, right=0, bottom=5),
-        )
-    
-    def _update_results_display(self, calibration_data: dict):
-        """Actualiza el panel con los datos de calibración"""
-        if not calibration_data:
-            return
-        
-        # Buscar el contenedor de resultados
-        if hasattr(self, 'results_card') and self.results_card.visible:
-            # Actualizar valores (esto es simplificado, necesitarías guardar referencias)
-            self._add_log(f"📊 Datos obtenidos: RA={calibration_data.get('Centro (RA)', 'N/A')}", ft.Colors.GREEN_400)
-
     # ── Lógica de procesamiento ───────────────────────────────
     def _update_ui_state(self, step: int, message: str = "", error: bool = False):
         """Actualiza la interfaz según el estado del procesamiento"""
@@ -347,6 +340,8 @@ class ApiConexionView:
             self.status_subtitle.value = "Verifica tu API key y los archivos"
             self.main_button.text = "▶️ Iniciar Procesamiento"
             self.main_button.icon = ft.Icons.PLAY_ARROW
+            self.main_button.disabled = False
+            self.secondary_button.disabled = False
             self.continue_button.visible = False
             self.progress_bar.visible = False
             self.progress_text.visible = False
@@ -362,6 +357,7 @@ class ApiConexionView:
             self.progress_bar.visible = True
             self.progress_text.visible = True
             self.progress_text.value = message or "Iniciando..."
+            self.continue_button.visible = False
             
         elif step == 2:  # Completado
             self.status_icon.name = ft.Icons.CHECK_CIRCLE
@@ -391,7 +387,7 @@ class ApiConexionView:
         step_idx = 0 if step == 0 else (1 if step == 1 else (2 if step == 2 else 0))
         self._update_step_indicator(step_idx)
         
-        # Actualizar UI
+        # Forzar actualización completa de UI
         self.status_icon.update()
         self.status_title.update()
         self.status_subtitle.update()
@@ -411,10 +407,12 @@ class ApiConexionView:
             return
         
         self._add_log("🔍 Verificando archivos...")
+        self.page.update()
         
         carpeta = ctrl.get_carpeta()
         if not carpeta:
             self._add_log("❌ No hay directorio seleccionado", ft.Colors.RED_400)
+            self.page.update()
             return
         
         ctrl.setup_output_dir()
@@ -422,6 +420,7 @@ class ApiConexionView:
         
         if df is None:
             self._add_log("❌ No se encontró el archivo CSV", ft.Colors.RED_400)
+            self.page.update()
             return
         
         self._fits_path = ctrl.find_first_good_fits(df)
@@ -434,9 +433,15 @@ class ApiConexionView:
             self.file_info.update()
         else:
             self._add_log("❌ No se encontraron archivos FITS válidos", ft.Colors.RED_400)
+        
+        self.page.update()
     
     def _start_processing(self, e=None):
         """Inicia el procesamiento de la imagen"""
+        if self._processing:
+            self._add_log("⚠️ Ya hay un procesamiento en curso", ft.Colors.AMBER_400)
+            return
+        
         ctrl = self.controller
         
         # Verificar API key
@@ -451,26 +456,34 @@ class ApiConexionView:
             if not self._fits_path:
                 return
         
-        # Actualizar UI a estado de procesamiento
+        self._processing = True
+        
+        # Limpiar y actualizar UI
         self._clear_log()
-        self._update_ui_state(1, "Subiendo imagen a Astrometry.net...")
+        self._add_log("🚀 Iniciando procesamiento...", ft.Colors.BLUE_400)
+        self._update_ui_state(1, "Inicializando...")
         
         def _on_log(msg):
             self._add_log(msg)
             # Actualizar progreso según el mensaje
-            if "subiendo" in msg.lower():
-                self.progress_text.value = "📤 Subiendo imagen..."
-            elif "job id" in msg.lower():
-                self.progress_text.value = "⏳ Esperando en cola..."
-            elif "verificando estado" in msg.lower():
-                self.progress_text.value = "🔍 Resolviendo coordenadas..."
-            elif "calibración" in msg.lower():
-                self.progress_text.value = "📊 Obteniendo datos..."
-            elif "descargando" in msg.lower():
+            msg_lower = msg.lower()
+            if "subiendo" in msg_lower or "upload" in msg_lower:
+                self.progress_text.value = "📤 Subiendo imagen al servidor..."
+            elif "job" in msg_lower and "id" in msg_lower:
+                self.progress_text.value = "⏳ En cola de procesamiento..."
+            elif "verificando estado" in msg_lower:
+                self.progress_text.value = "🔍 Resolviendo coordenadas astronómicas..."
+            elif "calibración" in msg_lower:
+                self.progress_text.value = "📊 Calculando calibración astrométrica..."
+            elif "descargando" in msg_lower:
                 self.progress_text.value = "💾 Descargando resultados..."
+            elif "completado" in msg_lower or "éxito" in msg_lower:
+                self.progress_text.value = "✅ Finalizando..."
             self.progress_text.update()
+            self.page.update()
         
         def _on_done(ok, err):
+            self._processing = False
             if ok:
                 self._update_ui_state(2, "¡La imagen fue resuelta exitosamente!")
                 self._add_log("🎉 Procesamiento completado con éxito", ft.Colors.GREEN_400)
@@ -478,8 +491,9 @@ class ApiConexionView:
             else:
                 self._update_ui_state(-1, err or "Error en el procesamiento")
                 self._add_log(f"❌ Error: {err}", ft.Colors.RED_400)
+            self.page.update()
         
-        # Iniciar procesamiento
+        # Iniciar procesamiento en hilo separado
         ctrl.iniciar_procesamiento(
             self._fits_path,
             ctrl.output_dir or ctrl.setup_output_dir(),
@@ -497,10 +511,10 @@ class ApiConexionView:
         api_key_card = self._build_api_key_card(colors, ctrl)
         action_card = self._build_action_card(colors)
         
-        # Panel de log
+        # Panel de log con altura fija y scroll
         log_lv = ft.ListView(
             spacing=2,
-            height=250,
+            height=280,
             padding=ft.Padding.all(8),
             auto_scroll=True,
         )
@@ -512,6 +526,13 @@ class ApiConexionView:
                     ft.Row([
                         ft.Icon(ft.Icons.TERMINAL, color=colors["button_bg"]),
                         ft.Text("Registro de Actividad", size=14, weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
+                        ft.Container(expand=True),
+                        ft.IconButton(
+                            icon=ft.Icons.CLEAR,
+                            tooltip="Limpiar registro",
+                            on_click=lambda e: self._clear_log(),
+                            icon_size=16,
+                        ),
                     ], spacing=8),
                     ft.Divider(height=1, color=colors["panel_border"]),
                     log_lv,

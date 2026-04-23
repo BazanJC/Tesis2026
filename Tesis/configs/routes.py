@@ -3,6 +3,15 @@ import importlib
 
 ROUTES = [
     {
+        "path": "/api_resultados",
+        "view": "views.pages.api_resultados_view.ApiResultadosView",
+        "label": "Api_resultados",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+
+    {
         "path": "/api_conexion",
         "view": "views.pages.api_conexion_view.ApiConexionView",
         "label": "Api_conexion",

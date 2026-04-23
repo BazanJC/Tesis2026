@@ -3323,3 +3323,1217 @@ TypeError: TextField.__init__() got an unexpected keyword argument 'helper_text'
 2026-04-22 14:35:08,372 | INFO | Router | Navigating to: /cabecera
 2026-04-22 14:35:10,367 | INFO | Router | Navigating to: /api_conexion
 2026-04-22 15:47:26,884 | INFO | flet | Session was garbage collected: 1sV9VAVmwFHnvroh
+2026-04-22 18:01:44,811 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:01:44,812 | INFO | flet | Starting up TCP server on localhost:52982
+2026-04-22 18:01:44,819 | INFO | flet | Flet app has started...
+2026-04-22 18:01:45,226 | INFO | flet | App session started
+2026-04-22 18:01:45,227 | INFO | Router | Navigating to: /
+2026-04-22 18:01:45,241 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:01:46,852 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:01:50,040 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:04:09,388 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:04:17,042 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:04:19,170 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:04:22,200 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:08:28,586 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 18:08:29,512 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 88, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not callable
+2026-04-22 18:08:58,882 | INFO | flet | Session was garbage collected: 3UQWsfqq5hrVqdeY
+2026-04-22 18:10:07,237 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:10:07,238 | INFO | flet | Starting up TCP server on localhost:56738
+2026-04-22 18:10:07,243 | INFO | flet | Flet app has started...
+2026-04-22 18:10:07,535 | INFO | flet | App session started
+2026-04-22 18:10:07,536 | INFO | Router | Navigating to: /
+2026-04-22 18:10:07,550 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:10:10,599 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 18:10:13,119 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 88, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 30, in __init__
+    self.page.update()
+    ~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 269, in from_diff
+    added = list(builder.get_added_controls())
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 398, in get_added_controls
+    yield from self._configure_dataclass(
+        dc, None, False, configure_setattr_only
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1253, in _configure_dataclass
+    item._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:10:13,149 | ERROR | flet | Unhandled error in 'on_change' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 88, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 30, in __init__
+    self.page.update()
+    ~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 269, in from_diff
+    added = list(builder.get_added_controls())
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 398, in get_added_controls
+    yield from self._configure_dataclass(
+        dc, None, False, configure_setattr_only
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1253, in _configure_dataclass
+    item._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\layouts\main_layout.py", line 81, in <lambda>
+    on_change=lambda e: self.router.navigate(paths[e.control.selected_index]),
+                        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 34, in navigate
+    self.page.add(ft.Text("Internal application error"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_page.py", line 313, in add
+    self.update()
+    ~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:10:16,006 | ERROR | flet | Unhandled error in 'on_app_lifecycle_state_change' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:10:27,410 | ERROR | flet | Unhandled error in 'on_app_lifecycle_state_change' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:10:28,250 | ERROR | flet | Unhandled error in 'on_close' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:10:28,255 | INFO | flet | Session was garbage collected: K0BdImXaMBafFwLU
+2026-04-22 18:10:49,411 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:10:49,412 | INFO | flet | Starting up TCP server on localhost:50990
+2026-04-22 18:10:49,416 | INFO | flet | Flet app has started...
+2026-04-22 18:10:49,678 | INFO | flet | App session started
+2026-04-22 18:10:49,679 | INFO | Router | Navigating to: /
+2026-04-22 18:10:49,692 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:10:50,946 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:10:53,582 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:13:37,985 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:13:45,086 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:13:46,198 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:13:49,224 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:24:06,575 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:24:06,576 | INFO | flet | Starting up TCP server on localhost:50586
+2026-04-22 18:24:06,581 | INFO | flet | Flet app has started...
+2026-04-22 18:24:06,875 | INFO | flet | App session started
+2026-04-22 18:24:06,877 | INFO | Router | Navigating to: /
+2026-04-22 18:24:06,892 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:24:08,304 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:24:10,950 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:26:34,530 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:26:40,108 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:26:41,034 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:26:46,008 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:26:50,111 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 446, in _start_processing
+    self._add_log("🔍 Verificando archivos primero...", ft.Colors.BLUE_400)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 59, in _add_log
+    animate=ft.animation.Animation(300, ft.AnimationCurve.EASE_IN_OUT),
+            ^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\__init__.py", line 1180, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+AttributeError: module 'flet' has no attribute 'animation'. Did you mean: 'Animation'?
+2026-04-22 18:27:17,045 | INFO | flet | Session was garbage collected: ni3vU5PhE7aqbCKd
+2026-04-22 18:29:14,650 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:29:14,651 | INFO | flet | Starting up TCP server on localhost:52697
+2026-04-22 18:29:14,655 | INFO | flet | Flet app has started...
+2026-04-22 18:29:14,930 | INFO | flet | App session started
+2026-04-22 18:29:14,932 | INFO | Router | Navigating to: /
+2026-04-22 18:29:14,946 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:29:20,336 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:29:22,817 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:31:55,728 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:32:01,570 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:32:02,598 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:32:05,090 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:32:10,298 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 446, in _start_processing
+    self._add_log("🔍 Verificando archivos primero...", ft.Colors.BLUE_400)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 59, in _add_log
+    animate=ft.Animation.Animation(300, ft.AnimationCurve.EASE_IN_OUT),
+            ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'Animation' has no attribute 'Animation'
+2026-04-22 18:33:02,004 | INFO | flet | Session was garbage collected: wSoW25riFpQ6dcXi
+2026-04-22 18:33:33,957 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:33:33,957 | INFO | flet | Starting up TCP server on localhost:58589
+2026-04-22 18:33:33,961 | INFO | flet | Flet app has started...
+2026-04-22 18:33:34,236 | INFO | flet | App session started
+2026-04-22 18:33:34,237 | INFO | Router | Navigating to: /
+2026-04-22 18:33:34,253 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:33:35,916 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:33:38,504 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:36:06,931 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:36:12,535 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:36:13,611 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:36:16,563 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:40:26,937 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 18:40:27,334 | ERROR | Router | Error rendering view
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 88, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 30, in __init__
+    self.page.update()
+    ~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 269, in from_diff
+    added = list(builder.get_added_controls())
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 398, in get_added_controls
+    yield from self._configure_dataclass(
+        dc, None, False, configure_setattr_only
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1253, in _configure_dataclass
+    item._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:40:27,347 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 30, in navigate
+    view = routes[route](self.page, self)
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\configs\routes.py", line 88, in <lambda>
+    return lambda page, router: load_view(path)(page, router).render()
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 30, in __init__
+    self.page.update()
+    ~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 269, in from_diff
+    added = list(builder.get_added_controls())
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 398, in get_added_controls
+    yield from self._configure_dataclass(
+        dc, None, False, configure_setattr_only
+    )
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1253, in _configure_dataclass
+    item._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_conexion_view.py", line 292, in <lambda>
+    on_click=lambda e: self.router.navigate("/api_resultados"),
+                       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\core\router.py", line 34, in navigate
+    self.page.add(ft.Text("Internal application error"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_page.py", line 313, in add
+    self.update()
+    ~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:42:16,163 | ERROR | flet | Unhandled error in 'on_app_lifecycle_state_change' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:44:22,612 | ERROR | flet | Unhandled error in 'on_app_lifecycle_state_change' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:44:25,396 | ERROR | flet | Unhandled error in 'on_close' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 442, in _trigger_event
+    await session.after_event(session.index.get(self._i))
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 439, in after_event
+    await self.__auto_update(control)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 460, in __auto_update
+    control.update()
+    ~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 665, in update
+    self.__update(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\page.py", line 689, in __update
+    self.session.patch_control(c)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 232, in patch_control
+    patch, added_controls, removed_controls = self.__get_update_control_patch(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        control=control,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 515, in __get_update_control_patch
+    patch, added_controls, removed_controls = ObjectPatch.from_diff(
+                                              ~~~~~~~~~~~~~~~~~~~~~^
+        prev_control,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        frozen=frozen,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 266, in from_diff
+    builder._compare_values(parent, path or [], None, src, dst, frozen=frozen)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1072, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1136, in _compare_values
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, key), src, dst, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1042, in _compare_dataclasses
+    self._compare_values(dst, path, field_name, old, new, frozen)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 1120, in _compare_values
+    self._compare_lists(parent, _path_join(path, key), src, dst, frozen)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 798, in _compare_lists
+    self._compare_dataclasses(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        parent, _path_join(path, idx), old, new, frozen
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\object_patch.py", line 992, in _compare_dataclasses
+    dst._before_update_safe()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 293, in _before_update_safe
+    self.before_update()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\material\alert_dialog.py", line 242, in before_update
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: AlertDialog has nothing to display. Provide at minimum one of the following: title, content, actions
+2026-04-22 18:44:25,400 | INFO | flet | Session was garbage collected: 2W1tFAUHit4uh51c
+2026-04-22 18:52:49,888 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 18:52:49,889 | INFO | flet | Starting up TCP server on localhost:49670
+2026-04-22 18:52:49,893 | INFO | flet | Flet app has started...
+2026-04-22 18:52:50,284 | INFO | flet | App session started
+2026-04-22 18:52:50,285 | INFO | Router | Navigating to: /
+2026-04-22 18:52:50,297 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 18:52:52,057 | INFO | Router | Navigating to: /seleccion
+2026-04-22 18:52:54,731 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 18:55:13,041 | INFO | Router | Navigating to: /validacion
+2026-04-22 18:55:19,835 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 18:55:21,533 | INFO | Router | Navigating to: /cabecera
+2026-04-22 18:55:24,009 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 18:59:43,485 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 19:14:42,059 | INFO | flet | Session was garbage collected: KuafjxdkVSeMR7eb
+2026-04-22 20:30:31,594 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 20:30:31,595 | INFO | flet | Starting up TCP server on localhost:50819
+2026-04-22 20:30:31,601 | INFO | flet | Flet app has started...
+2026-04-22 20:30:32,136 | INFO | flet | App session started
+2026-04-22 20:30:32,139 | INFO | Router | Navigating to: /
+2026-04-22 20:30:32,166 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 20:30:35,378 | INFO | Router | Navigating to: /seleccion
+2026-04-22 20:30:40,016 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 20:33:18,014 | INFO | Router | Navigating to: /validacion
+2026-04-22 20:33:25,292 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 20:33:26,574 | INFO | Router | Navigating to: /cabecera
+2026-04-22 20:33:30,362 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 20:38:18,626 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 20:38:43,366 | ERROR | flet | Unhandled error in 'on_click' handler
+Traceback (most recent call last):
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\messaging\session.py", line 334, in dispatch_event
+    await control._trigger_event(event_name, event_data)
+  File "E:\Tesis_fotometria\TesisMejorado\venv\Lib\site-packages\flet\controls\base_control.py", line 440, in _trigger_event
+    event_handler(e)
+    ~~~~~~~~~~~~~^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 491, in <lambda>
+    on_click=lambda e: self._show_mapa(e, colors),
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "E:\Tesis_fotometria\TesisMejorado\Tesis\views\pages\api_resultados_view.py", line 93, in _show_mapa
+    self._add_log(f"Generando mapa para RA={ra_c:.2f}°, Dec={dec_c:.2f}°, Radio={radio:.2f}°")
+    ^^^^^^^^^^^^^
+AttributeError: 'ApiResultadosView' object has no attribute '_add_log'
+2026-04-22 20:44:04,829 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 20:44:04,830 | INFO | flet | Starting up TCP server on localhost:54066
+2026-04-22 20:44:04,836 | INFO | flet | Flet app has started...
+2026-04-22 20:44:05,213 | INFO | flet | App session started
+2026-04-22 20:44:05,215 | INFO | Router | Navigating to: /
+2026-04-22 20:44:05,243 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 20:44:06,447 | INFO | Router | Navigating to: /seleccion
+2026-04-22 20:44:09,256 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 20:46:45,221 | INFO | Router | Navigating to: /validacion
+2026-04-22 20:46:52,491 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 20:46:53,489 | INFO | Router | Navigating to: /cabecera
+2026-04-22 20:46:56,590 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 20:51:07,134 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 20:55:36,499 | INFO | flet | Session was garbage collected: YD689pLlapRSkhG4
+2026-04-22 21:02:32,995 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 21:02:32,996 | INFO | flet | Starting up TCP server on localhost:59834
+2026-04-22 21:02:33,001 | INFO | flet | Flet app has started...
+2026-04-22 21:02:33,279 | INFO | flet | App session started
+2026-04-22 21:02:33,281 | INFO | Router | Navigating to: /
+2026-04-22 21:02:33,307 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 21:02:41,349 | INFO | Router | Navigating to: /seleccion
+2026-04-22 21:02:44,607 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 21:05:25,272 | INFO | Router | Navigating to: /validacion
+2026-04-22 21:05:30,721 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 21:05:31,857 | INFO | Router | Navigating to: /cabecera
+2026-04-22 21:05:35,405 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 21:09:25,685 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:10:04,793 | WARNING | Router | Route not found: /api_mapas
+2026-04-22 21:10:04,794 | INFO | Router | Navigating to: /
+2026-04-22 21:10:06,738 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:19:53,357 | INFO | flet | Session was garbage collected: UXw4kUmQuyUpiCoI
+2026-04-22 21:27:02,230 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 21:27:02,231 | INFO | flet | Starting up TCP server on localhost:64412
+2026-04-22 21:27:02,236 | INFO | flet | Flet app has started...
+2026-04-22 21:27:02,974 | INFO | flet | App session started
+2026-04-22 21:27:02,975 | INFO | Router | Navigating to: /
+2026-04-22 21:27:02,988 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 21:27:04,533 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:27:06,936 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:27:17,531 | INFO | Router | Navigating to: /
+2026-04-22 21:27:19,073 | INFO | Router | Navigating to: /seleccion
+2026-04-22 21:27:22,263 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 21:29:38,335 | INFO | Router | Navigating to: /validacion
+2026-04-22 21:29:43,607 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 21:29:44,723 | INFO | Router | Navigating to: /cabecera
+2026-04-22 21:29:47,105 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 21:34:56,363 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:36:25,555 | INFO | flet | Session was garbage collected: DJ7SHVlM31jA24zO
+2026-04-22 21:39:25,709 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 21:39:25,710 | INFO | flet | Starting up TCP server on localhost:59989
+2026-04-22 21:39:25,715 | INFO | flet | Flet app has started...
+2026-04-22 21:39:26,025 | INFO | flet | App session started
+2026-04-22 21:39:26,027 | INFO | Router | Navigating to: /
+2026-04-22 21:39:26,044 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 21:39:27,788 | INFO | Router | Navigating to: /seleccion
+2026-04-22 21:39:31,011 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 21:41:53,349 | INFO | Router | Navigating to: /validacion
+2026-04-22 21:41:59,713 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 21:42:01,043 | INFO | Router | Navigating to: /cabecera
+2026-04-22 21:42:04,647 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 21:49:34,353 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 21:49:52,568 | INFO | flet | Session was garbage collected: JvwzWfXYusU8B3yZ
+2026-04-22 22:15:57,169 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 22:15:57,170 | INFO | flet | Starting up TCP server on localhost:61290
+2026-04-22 22:15:57,174 | INFO | flet | Flet app has started...
+2026-04-22 22:15:57,456 | INFO | flet | App session started
+2026-04-22 22:15:57,457 | INFO | Router | Navigating to: /
+2026-04-22 22:15:57,468 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 22:15:59,447 | INFO | Router | Navigating to: /seleccion
+2026-04-22 22:16:01,839 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 22:18:21,769 | INFO | Router | Navigating to: /validacion
+2026-04-22 22:18:28,363 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 22:18:29,403 | INFO | Router | Navigating to: /cabecera
+2026-04-22 22:18:31,701 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 22:21:00,450 | INFO | flet | Session was garbage collected: UmU0JqfIqe8jGcgC
+2026-04-22 22:21:10,230 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 22:21:10,232 | INFO | flet | Starting up TCP server on localhost:59104
+2026-04-22 22:21:10,237 | INFO | flet | Flet app has started...
+2026-04-22 22:21:10,528 | INFO | flet | App session started
+2026-04-22 22:21:10,530 | INFO | Router | Navigating to: /
+2026-04-22 22:21:10,543 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 22:21:17,031 | INFO | Router | Navigating to: /seleccion
+2026-04-22 22:21:19,651 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 22:23:45,647 | INFO | Router | Navigating to: /validacion
+2026-04-22 22:23:52,475 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 22:23:54,392 | INFO | Router | Navigating to: /cabecera
+2026-04-22 22:23:56,875 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 22:30:43,319 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 22:33:01,146 | INFO | flet | Session was garbage collected: HSLOCD9Nczwk7RTD
+2026-04-22 22:33:41,484 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 22:33:41,485 | INFO | flet | Starting up TCP server on localhost:57713
+2026-04-22 22:33:41,490 | INFO | flet | Flet app has started...
+2026-04-22 22:33:41,778 | INFO | flet | App session started
+2026-04-22 22:33:41,780 | INFO | Router | Navigating to: /
+2026-04-22 22:33:41,791 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 22:33:42,751 | INFO | Router | Navigating to: /seleccion
+2026-04-22 22:33:45,627 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 22:36:13,181 | INFO | Router | Navigating to: /validacion
+2026-04-22 22:36:18,825 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 22:36:19,889 | INFO | Router | Navigating to: /cabecera
+2026-04-22 22:36:22,038 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 22:41:35,793 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 22:43:06,526 | INFO | flet | Session was garbage collected: vwU8pcaKIv4bzN6h
+2026-04-22 22:44:24,421 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 22:44:24,422 | INFO | flet | Starting up TCP server on localhost:55890
+2026-04-22 22:44:24,426 | INFO | flet | Flet app has started...
+2026-04-22 22:44:24,695 | INFO | flet | App session started
+2026-04-22 22:44:24,696 | INFO | Router | Navigating to: /
+2026-04-22 22:44:24,708 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 22:44:26,337 | INFO | Router | Navigating to: /seleccion
+2026-04-22 22:44:33,611 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 22:46:57,038 | INFO | Router | Navigating to: /validacion
+2026-04-22 22:47:04,520 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 22:47:05,558 | INFO | Router | Navigating to: /cabecera
+2026-04-22 22:47:12,190 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 22:51:50,256 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 22:53:33,676 | INFO | flet | Session was garbage collected: luZqzRITiIxGJkbV
+2026-04-22 23:02:02,769 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 23:02:02,770 | INFO | flet | Starting up TCP server on localhost:59340
+2026-04-22 23:02:02,775 | INFO | flet | Flet app has started...
+2026-04-22 23:02:03,058 | INFO | flet | App session started
+2026-04-22 23:02:03,059 | INFO | Router | Navigating to: /
+2026-04-22 23:02:03,071 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 23:02:04,000 | INFO | Router | Navigating to: /seleccion
+2026-04-22 23:02:06,774 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 23:04:43,260 | INFO | Router | Navigating to: /validacion
+2026-04-22 23:04:48,716 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 23:04:51,874 | INFO | Router | Navigating to: /cabecera
+2026-04-22 23:04:55,248 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 23:09:17,260 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 23:10:46,693 | INFO | flet | Session was garbage collected: vZbOvESjUnFUUrdX
+2026-04-22 23:13:38,854 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 23:13:38,854 | INFO | flet | Starting up TCP server on localhost:62773
+2026-04-22 23:13:38,859 | INFO | flet | Flet app has started...
+2026-04-22 23:13:39,133 | INFO | flet | App session started
+2026-04-22 23:13:39,134 | INFO | Router | Navigating to: /
+2026-04-22 23:13:39,146 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 23:13:44,190 | INFO | Router | Navigating to: /seleccion
+2026-04-22 23:13:48,010 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 23:16:50,926 | INFO | Router | Navigating to: /validacion
+2026-04-22 23:16:55,658 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 23:16:56,621 | INFO | Router | Navigating to: /cabecera
+2026-04-22 23:16:59,538 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 23:21:22,628 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 23:24:41,542 | INFO | flet | Session was garbage collected: 30J7i9hVtIfPOKRu
+2026-04-22 23:25:17,631 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 23:25:17,632 | INFO | flet | Starting up TCP server on localhost:62724
+2026-04-22 23:25:17,636 | INFO | flet | Flet app has started...
+2026-04-22 23:25:17,921 | INFO | flet | App session started
+2026-04-22 23:25:17,923 | INFO | Router | Navigating to: /
+2026-04-22 23:25:17,937 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 23:25:18,836 | INFO | Router | Navigating to: /seleccion
+2026-04-22 23:25:22,012 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 23:28:18,208 | INFO | Router | Navigating to: /validacion
+2026-04-22 23:28:23,282 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 23:28:24,418 | INFO | Router | Navigating to: /cabecera
+2026-04-22 23:28:27,234 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 23:32:19,444 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 23:34:30,683 | INFO | flet | Session was garbage collected: 0A0Tk231nn9zanrz
+2026-04-22 23:36:52,219 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 23:36:52,220 | INFO | flet | Starting up TCP server on localhost:59522
+2026-04-22 23:36:52,225 | INFO | flet | Flet app has started...
+2026-04-22 23:36:52,531 | INFO | flet | App session started
+2026-04-22 23:36:52,534 | INFO | Router | Navigating to: /
+2026-04-22 23:36:52,548 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 23:36:53,369 | INFO | Router | Navigating to: /seleccion
+2026-04-22 23:36:55,923 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 23:39:33,239 | INFO | Router | Navigating to: /validacion
+2026-04-22 23:39:37,632 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 23:39:39,055 | INFO | Router | Navigating to: /cabecera
+2026-04-22 23:39:41,954 | INFO | Router | Navigating to: /api_conexion
+2026-04-22 23:44:43,389 | INFO | Router | Navigating to: /api_resultados
+2026-04-22 23:46:39,240 | INFO | flet | Session was garbage collected: 7mYqMkv1tKSL8zNX
+2026-04-22 23:52:26,612 | INFO | flet | Assets path configured: E:\Tesis_fotometria\TesisMejorado\Tesis\assets
+2026-04-22 23:52:26,613 | INFO | flet | Starting up TCP server on localhost:60447
+2026-04-22 23:52:26,618 | INFO | flet | Flet app has started...
+2026-04-22 23:52:26,896 | INFO | flet | App session started
+2026-04-22 23:52:26,898 | INFO | Router | Navigating to: /
+2026-04-22 23:52:26,911 | INFO | App | Aplicación iniciada con éxito
+2026-04-22 23:52:27,855 | INFO | Router | Navigating to: /seleccion
+2026-04-22 23:52:30,533 | INFO | Router | Navigating to: /clasificacion
+2026-04-22 23:54:53,855 | INFO | Router | Navigating to: /validacion
+2026-04-22 23:54:59,333 | INFO | Router | Navigating to: /confirmacion
+2026-04-22 23:55:00,337 | INFO | Router | Navigating to: /cabecera
+2026-04-22 23:55:02,883 | INFO | Router | Navigating to: /api_conexion
+2026-04-23 00:00:19,262 | INFO | Router | Navigating to: /api_resultados
+2026-04-23 00:00:26,023 | INFO | flet | Session was garbage collected: agLqO3kYKEiB50Td
