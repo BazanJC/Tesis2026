@@ -178,5 +178,33 @@
     "zoom_out":        "Zoom out",
     "zoom_reset":      "Reset view",
     "regenerar":       "Regenerate map"
+},
+"api_mapas": {
+    "titulo":           "Photometric Analysis",
+    "sin_dir":          "Error: No directory selected",
+    "sin_archivos":     "Required files not found",
+    "procesando":       "Running photometric analysis...",
+    "completado":       "Analysis completed successfully",
+    "error_analisis":   "Analysis error",
+    "progreso":         "Preparing analysis...",
+    "resultados":       "Analysis Results",
+    "grafico":          "Aperture Chart",
+    "tabla":            "Analysis Data",
+    "regenerar":        "Regenerate chart",
+    "eliminar_sel":     "Delete selected",
+    "limpiar_sel":      "Clear selection",
+    "confirmar_titulo": "Confirm deletion",
+    "confirmar_msg":    "Delete selected stars?",
+    "no_deshacer":      "This action cannot be undone.",
+    "continuar":        "Continue",
+    "estrellas_total":  "total stars",
+    "superposiciones":  "overlaps detected",
+    "flujos_positivos": "positive fluxes",
+    "snr_promedio":     "average SNR",
+    "fwhm":             "FWHM",
+    "radio_apertura":   "Aperture radius",
+    "anillo_fondo":     "Background ring",
+    "sin_datos_graf":   "No data to generate chart",
+    "guardado":         "Data saved automatically"
 }
 }

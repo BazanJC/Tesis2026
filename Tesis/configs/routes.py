@@ -2,24 +2,6 @@ import flet as ft
 import importlib
 
 ROUTES = [
-    {
-        "path": "/api_resultados",
-        "view": "views.pages.api_resultados_view.ApiResultadosView",
-        "label": "Api_resultados",
-        "icon": ft.Icons.CHEVRON_RIGHT,
-        "show_in_top": True,
-        "show_in_bottom": False,
-    },
-
-    {
-        "path": "/api_conexion",
-        "view": "views.pages.api_conexion_view.ApiConexionView",
-        "label": "Api_conexion",
-        "icon": ft.Icons.CHEVRON_RIGHT,
-        "show_in_top": True,
-        "show_in_bottom": False,
-    },
-
 
     {
         "path": "/",
@@ -65,6 +47,30 @@ ROUTES = [
         "path": "/cabecera",
         "view": "views.pages.cabecera_view.CabeceraView",
         "label": "Cabecera",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+        {
+        "path": "/api_conexion",
+        "view": "views.pages.api_conexion_view.ApiConexionView",
+        "label": "Api_conexion",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+            {
+        "path": "/api_resultados",
+        "view": "views.pages.api_resultados_view.ApiResultadosView",
+        "label": "Api_resultados",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+                {
+        "path": "/api_mapas",
+        "view": "views.pages.api_mapas_view.ApiMapasView",
+        "label": "Api_mapas",
         "icon": ft.Icons.CHEVRON_RIGHT,
         "show_in_top": True,
         "show_in_bottom": False,

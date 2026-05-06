@@ -178,5 +178,33 @@
     "zoom_out":        "Alejar",
     "zoom_reset":      "Restablecer vista",
     "regenerar":       "Regenerar mapa"
+},
+"api_mapas": {
+    "titulo":           "Análisis Fotométrico",
+    "sin_dir":          "Error: No hay directorio seleccionado",
+    "sin_archivos":     "No se encontraron los archivos necesarios",
+    "procesando":       "Ejecutando análisis fotométrico...",
+    "completado":       "Análisis completado exitosamente",
+    "error_analisis":   "Error en el análisis",
+    "progreso":         "Preparando análisis...",
+    "resultados":       "Resultados del Análisis",
+    "grafico":          "Gráfico de Aperturas",
+    "tabla":            "Datos del Análisis",
+    "regenerar":        "Regenerar gráfico",
+    "eliminar_sel":     "Eliminar seleccionadas",
+    "limpiar_sel":      "Limpiar selección",
+    "confirmar_titulo": "Confirmar eliminación",
+    "confirmar_msg":    "¿Eliminar las estrellas seleccionadas?",
+    "no_deshacer":      "Esta acción no se puede deshacer.",
+    "continuar":        "Continuar",
+    "estrellas_total":  "estrellas en total",
+    "superposiciones":  "superposiciones detectadas",
+    "flujos_positivos": "flujos positivos",
+    "snr_promedio":     "SNR promedio",
+    "fwhm":             "FWHM",
+    "radio_apertura":   "Radio apertura",
+    "anillo_fondo":     "Anillo fondo",
+    "sin_datos_graf":   "No hay datos para generar el gráfico",
+    "guardado":         "Datos guardados automáticamente"
 }
 }
