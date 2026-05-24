@@ -291,26 +291,56 @@ class ApiMapasController:
 
     # ── Eliminar estrellas ────────────────────────────────────
     def eliminar_estrellas(self,
-                           ids: list) -> tuple[bool, str]:
+                       ids: list) -> tuple[bool, str]:
+
         if not self.tiene_datos():
             return False, "Sin datos"
+
         try:
             logic = self._logic
-            filas = [
-                r.to_dict()
-                for _, r in logic.df_resultados.iterrows()
-                if r['id'] not in ids
-            ]
-            logic.df_resultados = (
-                pd.DataFrame(filas).reset_index(drop=True)
-                if filas
-                else pd.DataFrame(
-                    columns=logic.df_resultados.columns))
-            logic.recalcular_superposiciones_tras_eliminacion()
-            return True, f"Eliminadas {len(ids)} estrella(s)"
-        except Exception as ex:
-            return False, str(ex)
 
+            # ====================================================
+            # Filtrar estrellas eliminadas
+            # ====================================================
+            nuevo_df = logic.df_resultados[
+                ~logic.df_resultados['id'].isin(ids)
+            ].copy()
+
+            nuevo_df.reset_index(drop=True, inplace=True)
+
+            # ====================================================
+            # Actualizar dataframe interno
+            # ====================================================
+            logic.df_resultados = nuevo_df
+
+            # ====================================================
+            # Recalcular superposiciones
+            # ====================================================
+            logic.recalcular_superposiciones_tras_eliminacion()
+
+            # ====================================================
+            # Guardar CSV actualizado
+            # ====================================================
+            csv_path = os.path.join(
+                self.get_astrometry_dir(),
+                "resultados_fotometria.csv"
+            )
+
+            logic.df_resultados.to_csv(
+                csv_path,
+                index=False
+            )
+
+            return (
+                True,
+                f"Eliminadas {len(ids)} estrella(s) "
+                f"y CSV actualizado"
+            )
+
+        except Exception as ex:
+            import traceback
+            traceback.print_exc()
+            return False, str(ex)
     # ── Resúmenes ─────────────────────────────────────────────
     def get_resumen_fotometrico(self) -> dict:
         if not self.tiene_datos():

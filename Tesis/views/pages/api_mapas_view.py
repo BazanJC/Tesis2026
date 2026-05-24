@@ -509,7 +509,7 @@ class ApiMapasView:
             I18n.t("api_mapas.continuar"),
             icon=ft.Icons.ARROW_FORWARD,
             disabled=True,
-            on_click=lambda e: self.router.navigate("/"),
+            on_click=lambda e: self.router.navigate("/seleccion_estrellas"),
         )
         BT.register(self._btn_elim,
                     "api_mapas.eliminar_sel")

@@ -41,8 +41,17 @@ class ConfirmacionController:
             return None
         try:
             headers = pd.read_csv(path, nrows=0)
-            parse  = ['fecha'] if 'fecha' in headers.columns else None
-            df     = pd.read_csv(path, parse_dates=parse)
+            # SOLO CAMBIO: combinar fecha y hora si existen
+            df = pd.read_csv(path)
+            
+            if 'fecha' in df.columns and 'hora' in df.columns:
+                df['fecha'] = pd.to_datetime(
+                    df['fecha'].astype(str) + ' ' + df['hora'].astype(str),
+                    errors='coerce'
+                )
+            elif 'fecha' in df.columns:
+                df['fecha'] = pd.to_datetime(df['fecha'], errors='coerce')
+                
             return df
         except Exception as e:
             print(f"Error al cargar CSV: {e}")
@@ -69,11 +78,8 @@ class ConfirmacionController:
             'good_total':   '0s',
         }
         try:
+            # SOLO CAMBIO: ahora 'fecha' ya es datetime con hora incluida
             if 'fecha' in df.columns:
-                if df['fecha'].dtype == 'object':
-                    df['fecha'] = pd.to_datetime(
-                        df['fecha'], errors='coerce')
-
                 valid = df['fecha'].dropna()
                 if len(valid) > 0:
                     result['global_start'] = valid.min().strftime(

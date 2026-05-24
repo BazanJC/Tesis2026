@@ -9,8 +9,7 @@ import joblib
 import pickle
 import os
 import glob
-from datetime import datetime
-
+from datetime import datetime, timedelta
 
 class FitsClassifier:
 
@@ -25,7 +24,6 @@ class FitsClassifier:
     # ── Carga del modelo ──────────────────────────────────────
     def cargar_modelo(self, ruta):
         try:
-            # Soporta tanto joblib como pickle
             try:
                 data = joblib.load(ruta)
             except Exception:
@@ -44,13 +42,12 @@ class FitsClassifier:
             print(f"❌ Error al cargar modelo: {e}")
             return False
 
-    # ── Detección auto-calibrada (igual que en Colab) ─────────
+    # ── Detección auto-calibrada ──────────────────────────────
     def detectar_estrellas(self, imagen, median, std):
         img       = (imagen - median) / (std + 1e-6)
         sharpness = np.var(ndimage.laplace(img))
         snr       = np.mean(img)
 
-        # fwhm adaptativo
         if sharpness > 5:
             fwhm_est = 2.0
         elif sharpness > 2:
@@ -58,7 +55,6 @@ class FitsClassifier:
         else:
             fwhm_est = 4.5
 
-        # threshold adaptativo
         if snr > 1:
             threshold = 2.5 * std
         elif snr > 0.5:
@@ -66,7 +62,6 @@ class FitsClassifier:
         else:
             threshold = 4.0 * std
 
-        # sharplo/roundlo adaptativos
         if sharpness < 2:
             sharplo, sharphi = 0.1, 1.2
             roundlo, roundhi = -1.5, 1.5
@@ -99,12 +94,13 @@ class FitsClassifier:
         except Exception:
             return 0, 0, fwhm_est, -1
 
-    # ── Extracción de features ──
+    # ── Extracción de metadatos robusta (CORREGIDO) ───────────
     def extraer_metadata(self, file_path: str) -> dict:
-        """Extrae fecha, tiempo_exp, instrumento, filtro, objeto del header."""
+        """Extrae de manera inteligente la fecha, hora y parámetros ópticos del header."""
         metadata = {
             'fecha_obs':   'N/A',
             'fecha':       'N/A',
+            'hora':        'N/A',      
             'tiempo_exp':  0.0,
             'instrumento': 'N/A',
             'filtro':      'N/A',
@@ -114,8 +110,51 @@ class FitsClassifier:
             with fits.open(file_path, memmap=False) as hdul:
                 header = hdul[0].header
 
-                metadata['fecha_obs']   = header.get('DATE-OBS', 'N/A')
-                metadata['fecha']       = header.get('DATE-OBS', 'N/A')
+                # 1. Intentar con MJD-OBS (Modified Julian Date - Fecha Astronómica de Alta Precisión)
+                mjd = header.get('MJD-OBS', header.get('MJD', None))
+                if mjd is not None and mjd != 'N/A':
+                    try:
+                        from astropy.time import Time
+                        t_obj = Time(float(mjd), format='mjd')
+                        dt_obj = t_obj.datetime
+                        metadata['fecha'] = dt_obj.strftime('%Y-%m-%d')
+                        metadata['hora'] = dt_obj.strftime('%H:%M:%S')
+                        metadata['fecha_obs'] = dt_obj.strftime('%Y-%m-%dT%H:%M:%S')
+                    except:
+                        pass
+
+                # 2. Si no se resolvió por MJD, analizar el DATE-OBS estándar
+                if metadata['fecha'] == 'N/A':
+                    date_obs = header.get('DATE-OBS', 'N/A')
+                    metadata['fecha_obs'] = str(date_obs)
+                    
+                    if date_obs != 'N/A':
+                        date_str = str(date_obs).strip()
+                        if 'T' in date_str: # Formato combinado estándar: YYYY-MM-DDTHH:MM:SS
+                            partes = date_str.split('T')
+                            metadata['fecha'] = partes[0]
+                            metadata['hora'] = partes[1].split('.')[0]
+                        elif ' ' in date_str: # Formato con espacio: YYYY-MM-DD HH:MM:SS
+                            partes = date_str.split(' ')
+                            metadata['fecha'] = partes[0]
+                            metadata['hora'] = partes[1].split('.')[0]
+                        else:
+                            metadata['fecha'] = date_str
+
+                # 3. Si la fecha existe pero la hora sigue vacía (tu caso actual), buscar palabras clave de tiempo separadas
+                if metadata['hora'] == 'N/A' or metadata['hora'] == '00:00:00':
+                    for kw_time in ['TIME-OBS', 'UT', 'UT-START', 'TIME', 'TIMEUT', 'UTSTART']:
+                        if kw_time in header:
+                            time_val = str(header[kw_time]).strip()
+                            if time_val and time_val != 'N/A':
+                                metadata['hora'] = time_val.split('.')[0] # Elimina milisegundos si existen
+                                break
+                    
+                    # Sincronizar campo combinado si logramos rescatar la hora
+                    if metadata['fecha'] != 'N/A' and metadata['hora'] != 'N/A':
+                        metadata['fecha_obs'] = f"{metadata['fecha']}T{metadata['hora']}"
+
+                # Extraer parámetros complementarios
                 metadata['instrumento'] = header.get('INSTRUME', 'N/A')
                 metadata['objeto']      = header.get('OBJECT',   'N/A')
 
@@ -133,6 +172,7 @@ class FitsClassifier:
             print(f"Error al extraer metadatos de {file_path}: {e}")
 
         return metadata
+
     def extraer_features(self, imagen):
         features = {}
         imagen   = np.nan_to_num(imagen)
@@ -152,16 +192,13 @@ class FitsClassifier:
             'detection_flag': flag,
         })
 
-        # Borrosidad
         gaussian          = ndimage.gaussian_filter(imagen, sigma=1)
         features['blur']      = float(np.mean(np.abs(imagen - gaussian)))
         features['sharpness'] = float(np.var(ndimage.laplace(imagen)))
 
-        # Gradiente
         gx, gy             = np.gradient(imagen)
         features['gradient'] = float(np.mean(np.sqrt(gx**2 + gy**2)))
 
-        # FFT
         fft_shift = np.fft.fftshift(np.fft.fft2(imagen))
         magnitude = np.abs(fft_shift)
         h, w      = imagen.shape
@@ -174,28 +211,20 @@ class FitsClassifier:
         features['hf_energy'] = float(np.mean(high))
         features['hf_ratio']  = float(np.mean(high) / (np.mean(low) + 1e-6))
 
-        # Local
-        features['local_std'] = float(
-            np.std(ndimage.uniform_filter(imagen, size=5))
-        )
+        features['local_std'] = float(np.std(ndimage.uniform_filter(imagen, size=5)))
 
-        # Tenengrad
         sx = ndimage.sobel(imagen, axis=0)
         sy = ndimage.sobel(imagen, axis=1)
         features['tenengrad'] = float(np.mean(sx**2 + sy**2))
 
-        # Entropía
         hist, _ = np.histogram(imagen, bins=50)
         hist    = hist / (np.sum(hist) + 1e-6)
         features['entropy'] = float(-np.sum(hist * np.log2(hist + 1e-9)))
 
-        # ── Embedding 16x16 (igual que en Colab) ─────────────
-        # CRÍTICO: el modelo fue entrenado con features + embedding
-        img_small = resize(imagen, (16, 16)).flatten()  # 256 valores
+        img_small = resize(imagen, (16, 16)).flatten()
 
         return pd.Series(features), img_small
 
-    # ── Procesar un archivo FITS ──────────────────────────────
     def procesar_fits(self, file_path):
         try:
             with fits.open(file_path, memmap=False) as hdul:
@@ -207,9 +236,7 @@ class FitsClassifier:
 
                 features, img_small = self.extraer_features(img)
 
-                feat_vec = np.array(
-                    [features.get(f, 0) for f in self.feature_names]
-                )
+                feat_vec = np.array([features.get(f, 0) for f in self.feature_names])
                 X = np.hstack([feat_vec, img_small]).reshape(1, -1)
 
                 probs = self.model.predict_proba(X)[0]
@@ -218,33 +245,33 @@ class FitsClassifier:
                 if probs[1] > 0.40:
                     pred = 1
 
-            # ← Extrae metadatos en llamada separada
             meta = self.extraer_metadata(file_path)
 
             return {
-                'archivo':       os.path.basename(file_path),
-                'ruta_completa': file_path,
-                'categoria':     self.categorias[pred],
-                'probabilidad':  float(np.max(probs) * 100),
-                'num_estrellas': int(features.get('num_sources', 0)),
-                'sharpness':     float(features.get('sharpness', 0)),
-                'hf_ratio':      float(features.get('hf_ratio', 0)),
-                'tenengrad':     float(features.get('tenengrad', 0)),
-                'snr':           float(features.get('snr', 0)),
-                'blur':          float(features.get('blur', 0)),
-                # ← metadatos del header
-                'fecha_obs':     meta['fecha_obs'],
-                'fecha':         meta['fecha'],
-                'tiempo_exp':    meta['tiempo_exp'],
-                'instrumento':   meta['instrumento'],
-                'filtro':        meta['filtro'],
-                'objeto':        meta['objeto'],
+                'archivo':        os.path.basename(file_path),
+                'ruta_completa':  file_path,
+                'categoria':      self.categorias[pred],
+                'probabilidad':   float(np.max(probs) * 100),
+                'num_estrellas':  int(features.get('num_sources', 0)),
+                'sharpness':      float(features.get('sharpness', 0)),
+                'hf_ratio':       float(features.get('hf_ratio', 0)),
+                'tenengrad':      float(features.get('tenengrad', 0)),
+                'snr':            float(features.get('snr', 0)),
+                'blur':           float(features.get('blur', 0)),
+                'fecha_obs':      meta['fecha_obs'],
+                'fecha':          meta['fecha'],
+                'hora':           meta['hora'],
+                'tiempo_exp':     meta['tiempo_exp'],
+                'instrumento':    meta['instrumento'],
+                'filtro':         meta['filtro'],
+                'objeto':         meta['objeto'],
             }, img
 
         except Exception as e:
             print(f"Error al procesar {file_path}: {e}")
             return None, None
-    # ── Procesar directorio ───────────────────────────────────
+
+    # ── Procesar directorio con corrección temporal (CORREGIDO) ──
     def procesar_directorio(self, ruta_dir, callback_progreso=None):
         self.folder_path = ruta_dir
         archivos = []
@@ -254,6 +281,9 @@ class FitsClassifier:
         if not archivos:
             return []
 
+        # 🌟 CRÍTICO: Ordenar los archivos secuencialmente por nombre para respetar la línea de tiempo
+        archivos = sorted(archivos)
+
         resultados = []
         total      = len(archivos)
 
@@ -262,14 +292,39 @@ class FitsClassifier:
                 if callback_progreso:
                     callback_progreso(
                         (i + 1) / total,
-                        f"Procesando {i+1} de {total}: "
-                        f"{os.path.basename(archivo)}"
+                        f"Procesando {i+1} de {total}: {os.path.basename(archivo)}"
                     )
                 resultado, _ = self.procesar_fits(archivo)
                 if resultado:
                     resultados.append(resultado)
             except Exception as e:
                 print(f"Error: {archivo}: {e}")
+
+        # 🌟 SISTEMA DE RECONSTRUCCIÓN TEMPORAL INTELLIGENT ANTI-COLLAPSE
+        if resultados:
+            horas_extraidas = [r['hora'] for r in resultados]
+            # Si el 90% o más de las imágenes marcan exactamente la misma hora (ej. '00:00:00'), aplicamos el parche secuencial
+            if len(horas_extraidas) > 1 and horas_extraidas.count(horas_extraidas[0]) / len(horas_extraidas) > 0.9:
+                print("\n⚠️ Alerta de Datos: Se detectó un colapso temporal en los encabezados FITS (faltan las horas).")
+                print("⚡ Reconstruyendo de manera matemática la línea de tiempo basada en los tiempos de exposición...")
+                
+                try:
+                    hora_base = datetime.strptime(resultados[0]['hora'], "%H:%M:%S")
+                except:
+                    hora_base = datetime.strptime("00:00:00", "%H:%M:%S")
+                
+                segundos_acumulados = 0.0
+                for res in resultados:
+                    tiempo_actual = hora_base + timedelta(seconds=int(segundos_acumulados))
+                    res['hora'] = tiempo_actual.strftime("%H:%M:%S")
+                    res['fecha_obs'] = f"{res['fecha']}T{res['hora']}"
+                    
+                    # Sumamos el tiempo de exposición de la toma + 4 segundos estimados de descarga/guardado del sensor
+                    t_exp = res.get('tiempo_exp', 60.0)
+                    if t_exp <= 0: t_exp = 60.0
+                    segundos_acumulados += (t_exp + 4.0)
+
+                print("✅ Línea de tiempo recalculada con éxito para la serie temporal.")
 
         self.resultados_batch = resultados
         return resultados
@@ -283,22 +338,16 @@ class FitsClassifier:
 
         try:
             directorio_base    = self.folder_path or os.getcwd()
-            carpeta_resultados = os.path.join(
-                directorio_base, "resultados_fits"
-            )
+            carpeta_resultados = os.path.join(directorio_base, "resultados_fits")
             os.makedirs(carpeta_resultados, exist_ok=True)
 
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            ruta_csv  = os.path.join(
-                carpeta_resultados,
-                f"resultados_fits_{timestamp}.csv"
-            )
+            ruta_csv  = os.path.join(carpeta_resultados, f"resultados_fits_{timestamp}.csv")
 
-            # ← columnas completas incluyendo metadatos
             columnas = [
                 'archivo', 'categoria', 'probabilidad', 'num_estrellas',
                 'sharpness', 'hf_ratio', 'tenengrad', 'snr', 'blur',
-                'fecha_obs', 'fecha', 'tiempo_exp',
+                'fecha_obs', 'fecha', 'hora', 'tiempo_exp',  
                 'instrumento', 'filtro', 'objeto',
             ]
 
@@ -312,7 +361,6 @@ class FitsClassifier:
             print(f"Error al guardar CSV: {e}")
             return None
 
-    # ── Liberar memoria ───────────────────────────────────────
     def liberar(self):
         try:
             self.model            = None

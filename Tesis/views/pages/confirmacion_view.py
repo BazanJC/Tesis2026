@@ -154,7 +154,6 @@ class ConfirmacionView:
                 ],
             )
 
-        # ── Tabs manuales (Flet 0.81 no soporta Tab con content) ─
         tab_actual   = [0]
 
         content_dist  = _grafica_panel(

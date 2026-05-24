@@ -75,6 +75,16 @@ ROUTES = [
         "show_in_top": True,
         "show_in_bottom": False,
     },
+                    {
+        "path": "/seleccion_estrellas",
+        "view": "views.pages.seleccion_estrellas_view.SeleccionEstrellasView",
+        "label": "Seleccion_estrellas",
+        "icon": ft.Icons.CHEVRON_RIGHT,
+        "show_in_top": True,
+        "show_in_bottom": False,
+    },
+
+
     
 ]
 
