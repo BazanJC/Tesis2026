@@ -113,9 +113,9 @@ class ApiConexionView:
         colors = get_colors(self.page)
         
         steps = [
-            {"name": "1. Configurar", "icon": ft.Icons.SETTINGS},
-            {"name": "2. Procesar", "icon": ft.Icons.CLOUD_UPLOAD},
-            {"name": "3. Resultados", "icon": ft.Icons.DATA_USAGE},
+            {"name": I18n.t("api_conexion.paso_configurar"), "icon": ft.Icons.SETTINGS},
+            {"name": I18n.t("api_conexion.paso_procesar"), "icon": ft.Icons.CLOUD_UPLOAD},
+            {"name": I18n.t("api_conexion.paso_resultados"), "icon": ft.Icons.DATA_USAGE},
         ]
         
         step_indicators = []
@@ -165,14 +165,14 @@ class ApiConexionView:
         
         self.status_icon = ft.Icon(ft.Icons.PENDING, size=48, color=ft.Colors.ORANGE_400)
         self.status_title = ft.Text(
-            "Listo para comenzar",
+            I18n.t("api_conexion.listo"),
             size=20,
             weight=ft.FontWeight.BOLD,
             color=colors["text_primary"],
             text_align=ft.TextAlign.CENTER,
         )
         self.status_subtitle = ft.Text(
-            "Sigue los pasos para procesar tu imagen astronómica",
+            I18n.t("api_conexion.subtitulo_listo"),
             size=14,
             color=colors["text_secondary"],
             text_align=ft.TextAlign.CENTER,
@@ -181,7 +181,11 @@ class ApiConexionView:
         self.file_info = ft.Container(
             content=ft.Row([
                 ft.Icon(ft.Icons.IMAGE, size=16, color=colors["button_bg"]),
-                ft.Text("Archivo: No seleccionado", size=13, color=colors["text_secondary"]),
+                ft.Text(
+                    I18n.t("api_conexion.archivo_no_sel"),
+                    size=13,
+                    color=colors["text_secondary"],
+                ),
             ], spacing=5),
             visible=False,
         )
@@ -209,14 +213,16 @@ class ApiConexionView:
         key_masked = ctrl.get_api_key_masked()
         
         self.key_status = ft.Text(
-            f"✅ Clave configurada: {key_masked}" if key_actual else "⚠️ No hay clave configurada",
+            I18n.t("api_conexion.api_configurada").format(key=key_masked)
+            if key_actual
+            else I18n.t("api_conexion.api_sin_configurar"),
             size=12,
             color=ft.Colors.GREEN_600 if key_actual else ft.Colors.ORANGE_600,
         )
         
         self.key_field = ft.TextField(
-            label="Clave API de Astrometry.net",
-            hint_text="Ingresa tu API key",
+            label=I18n.t("api_conexion.api_key_label"),
+            hint_text=I18n.t("api_conexion.api_ingresar"),
             password=True,
             can_reveal_password=True,
             prefix_icon=ft.Icons.KEY,
@@ -227,25 +233,36 @@ class ApiConexionView:
         
         def _guardar_key(e):
             if not self.key_field.value:
-                self._add_log("⚠️ Por favor ingresa una API key", ft.Colors.AMBER_400)
+                self._add_log(
+                    I18n.t("api_conexion.api_sin_ingresar"),
+                    ft.Colors.AMBER_400,
+                )
                 return
             
             ok, msg = ctrl.save_api_key(self.key_field.value)
             if ok:
-                self.key_status.value = f"✅ Clave configurada: {ctrl.get_api_key_masked()}"
+                self.key_status.value = I18n.t(
+                    "api_conexion.api_configurada"
+                ).format(key=ctrl.get_api_key_masked())
                 self.key_status.color = ft.Colors.GREEN_600
-                self._add_log("✅ API key guardada correctamente", ft.Colors.GREEN_400)
+                self._add_log(
+                    I18n.t("api_conexion.api_guardada"),
+                    ft.Colors.GREEN_400,
+                )
                 self.key_field.value = ""
             else:
-                self.key_status.value = "❌ Clave inválida"
+                self.key_status.value = I18n.t("api_conexion.api_invalida")
                 self.key_status.color = ft.Colors.RED_400
-                self._add_log("❌ La API key es inválida", ft.Colors.RED_400)
+                self._add_log(
+                    I18n.t("api_conexion.api_invalida"),
+                    ft.Colors.RED_400,
+                )
             self.key_status.update()
             self.key_field.update()
             self.page.update()
         
         btn_guardar = ft.FilledButton(
-            "Guardar",
+            I18n.t("api_conexion.guardar"),
             icon=ft.Icons.SAVE,
             on_click=_guardar_key,
             style=ft.ButtonStyle(bgcolor=colors["button_bg"]),
@@ -256,13 +273,18 @@ class ApiConexionView:
                 content=ft.Column([
                     ft.Row([
                         ft.Icon(ft.Icons.LOCK, color=colors["button_bg"]),
-                        ft.Text("Configuración de API", size=16, weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
+                        ft.Text(
+                            I18n.t("api_conexion.config_api"),
+                            size=16,
+                            weight=ft.FontWeight.BOLD,
+                            color=colors["text_primary"],
+                        ),
                     ], spacing=8),
                     ft.Divider(height=1, color=colors["panel_border"]),
                     self.key_status,
                     ft.Row([self.key_field, btn_guardar], spacing=10),
                     ft.Text(
-                        "💡 No tienes clave? Obtén una gratis en http://astrometry.net",
+                        I18n.t("api_conexion.api_ayuda"),
                         size=11,
                         color=ft.Colors.BLUE_600,
                         italic=True,
@@ -278,7 +300,7 @@ class ApiConexionView:
         """Construye la tarjeta con los botones de acción"""
         
         self.main_button = ft.FilledButton(
-            "▶️ Iniciar Procesamiento",
+            I18n.t("api_conexion.iniciar"),
             icon=ft.Icons.PLAY_ARROW,
             on_click=self._start_processing,
             style=ft.ButtonStyle(
@@ -290,13 +312,13 @@ class ApiConexionView:
         )
         
         self.secondary_button = ft.OutlinedButton(
-            "🔄 Verificar Archivos",
+            I18n.t("api_conexion.verificar"),
             icon=ft.Icons.REFRESH,
             on_click=self._verify_files,
         )
         
         self.continue_button = ft.FilledButton(
-            "➡️ Continuar al Análisis",
+            I18n.t("api_conexion.continuar_analisis"),
             icon=ft.Icons.ARROW_FORWARD,
             on_click=lambda e: self.router.navigate("/api_resultados"),
             visible=False,
@@ -314,7 +336,12 @@ class ApiConexionView:
         return ft.Card(
             content=ft.Container(
                 content=ft.Column([
-                    ft.Text("🎯 Acciones", size=16, weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
+                    ft.Text(
+                        I18n.t("api_conexion.acciones"),
+                        size=16,
+                        weight=ft.FontWeight.BOLD,
+                        color=colors["text_primary"],
+                    ),
                     ft.Divider(height=1, color=colors["panel_border"]),
                     ft.Row([self.main_button, self.secondary_button], spacing=10),
                     ft.Column([self.progress_bar, self.progress_text], spacing=5),
@@ -336,9 +363,11 @@ class ApiConexionView:
         if step == 0:  # Configuración
             self.status_icon.name = ft.Icons.SETTINGS
             self.status_icon.color = colors["button_bg"]
-            self.status_title.value = "Listo para comenzar"
-            self.status_subtitle.value = "Verifica tu API key y los archivos"
-            self.main_button.text = "▶️ Iniciar Procesamiento"
+            self.status_title.value = I18n.t("api_conexion.listo")
+            self.status_subtitle.value = I18n.t(
+                "api_conexion.verifica_credenciales"
+            )
+            self.main_button.text = I18n.t("api_conexion.iniciar")
             self.main_button.icon = ft.Icons.PLAY_ARROW
             self.main_button.disabled = False
             self.secondary_button.disabled = False
@@ -349,22 +378,26 @@ class ApiConexionView:
         elif step == 1:  # Procesando
             self.status_icon.name = ft.Icons.HOURGLASS_EMPTY
             self.status_icon.color = ft.Colors.ORANGE_400
-            self.status_title.value = "Procesando imagen..."
-            self.status_subtitle.value = message or "Subiendo y resolviendo imagen"
-            self.main_button.text = "⏳ Procesando..."
+            self.status_title.value = I18n.t("api_conexion.procesando_imagen")
+            self.status_subtitle.value = message or I18n.t(
+                "api_conexion.subiendo_resolviendo"
+            )
+            self.main_button.text = I18n.t("api_conexion.procesando")
             self.main_button.disabled = True
             self.secondary_button.disabled = True
             self.progress_bar.visible = True
             self.progress_text.visible = True
-            self.progress_text.value = message or "Iniciando..."
+            self.progress_text.value = message or I18n.t("api_conexion.iniciando")
             self.continue_button.visible = False
             
         elif step == 2:  # Completado
             self.status_icon.name = ft.Icons.CHECK_CIRCLE
             self.status_icon.color = ft.Colors.GREEN_400
-            self.status_title.value = "¡Procesamiento Completado!"
-            self.status_subtitle.value = message or "La imagen fue resuelta exitosamente"
-            self.main_button.text = "✅ Completado"
+            self.status_title.value = I18n.t("api_conexion.completado")
+            self.status_subtitle.value = message or I18n.t(
+                "api_conexion.procesamiento_exitoso"
+            )
+            self.main_button.text = I18n.t("api_conexion.completado")
             self.main_button.disabled = True
             self.secondary_button.disabled = False
             self.progress_bar.visible = False
@@ -374,9 +407,11 @@ class ApiConexionView:
         elif step == -1:  # Error
             self.status_icon.name = ft.Icons.ERROR
             self.status_icon.color = ft.Colors.RED_400
-            self.status_title.value = "Error en el Procesamiento"
-            self.status_subtitle.value = message or "Ocurrió un error"
-            self.main_button.text = "🔄 Reintentar"
+            self.status_title.value = I18n.t("api_conexion.error_procesamiento")
+            self.status_subtitle.value = message or I18n.t(
+                "api_conexion.error_generico"
+            )
+            self.main_button.text = I18n.t("api_conexion.reintentar")
             self.main_button.disabled = False
             self.secondary_button.disabled = False
             self.progress_bar.visible = False
@@ -403,15 +438,15 @@ class ApiConexionView:
         ctrl = self.controller
         
         if not ctrl.get_api_key():
-            self._add_log("⚠️ Primero configura tu API key", ft.Colors.AMBER_400)
+            self._add_log(I18n.t("api_conexion.api_no_configurada"), ft.Colors.AMBER_400)
             return
         
-        self._add_log("🔍 Verificando archivos...")
+        self._add_log(I18n.t("api_conexion.api_verificando"))
         self.page.update()
         
         carpeta = ctrl.get_carpeta()
         if not carpeta:
-            self._add_log("❌ No hay directorio seleccionado", ft.Colors.RED_400)
+            self._add_log(I18n.t("api_conexion.sin_directorio_sel"), ft.Colors.RED_400)
             self.page.update()
             return
         
@@ -419,7 +454,7 @@ class ApiConexionView:
         df = ctrl.cargar_csv()
         
         if df is None:
-            self._add_log("❌ No se encontró el archivo CSV", ft.Colors.RED_400)
+            self._add_log(I18n.t("api_conexion.csv_no_encontrado"), ft.Colors.RED_400)
             self.page.update()
             return
         
@@ -427,31 +462,38 @@ class ApiConexionView:
         
         if self._fits_path:
             import os
-            self._add_log(f"✅ Archivo listo: {os.path.basename(self._fits_path)}", ft.Colors.GREEN_400)
+            self._add_log(
+                I18n.t("api_conexion.archivo_listo").format(
+                    file=os.path.basename(self._fits_path)
+                ),
+                ft.Colors.GREEN_400,
+            )
             self.file_info.visible = True
-            self.file_info.content.controls[1].value = f"Archivo: {os.path.basename(self._fits_path)}"
+            self.file_info.content.controls[1].value = I18n.t(
+                "api_conexion.archivo"
+            ).format(file=os.path.basename(self._fits_path))
             self.file_info.update()
         else:
-            self._add_log("❌ No se encontraron archivos FITS válidos", ft.Colors.RED_400)
+            self._add_log(I18n.t("api_conexion.sin_fits_validos"), ft.Colors.RED_400)
         
         self.page.update()
     
     def _start_processing(self, e=None):
         """Inicia el procesamiento de la imagen"""
         if self._processing:
-            self._add_log("⚠️ Ya hay un procesamiento en curso", ft.Colors.AMBER_400)
+            self._add_log(I18n.t("api_conexion.ya_procesando"), ft.Colors.AMBER_400)
             return
         
         ctrl = self.controller
         
         # Verificar API key
         if not ctrl.get_api_key():
-            self._add_log("⚠️ Configura tu API key primero", ft.Colors.AMBER_400)
+            self._add_log(I18n.t("api_conexion.configura_api"), ft.Colors.AMBER_400)
             return
         
         # Verificar archivo FITS
         if not self._fits_path:
-            self._add_log("🔍 Verificando archivos primero...", ft.Colors.BLUE_400)
+            self._add_log(I18n.t("api_conexion.verifica_primero"), ft.Colors.BLUE_400)
             self._verify_files()
             if not self._fits_path:
                 return
@@ -460,38 +502,56 @@ class ApiConexionView:
         
         # Limpiar y actualizar UI
         self._clear_log()
-        self._add_log("🚀 Iniciando procesamiento...", ft.Colors.BLUE_400)
-        self._update_ui_state(1, "Inicializando...")
+        self._add_log(I18n.t("api_conexion.iniciando_proceso"), ft.Colors.BLUE_400)
+        self._update_ui_state(1, I18n.t("api_conexion.iniciando"))
         
         def _on_log(msg):
             self._add_log(msg)
-            # Actualizar progreso según el mensaje
-            msg_lower = msg.lower()
-            if "subiendo" in msg_lower or "upload" in msg_lower:
-                self.progress_text.value = "📤 Subiendo imagen al servidor..."
-            elif "job" in msg_lower and "id" in msg_lower:
-                self.progress_text.value = "⏳ En cola de procesamiento..."
-            elif "verificando estado" in msg_lower:
-                self.progress_text.value = "🔍 Resolviendo coordenadas astronómicas..."
-            elif "calibración" in msg_lower:
-                self.progress_text.value = "📊 Calculando calibración astrométrica..."
-            elif "descargando" in msg_lower:
-                self.progress_text.value = "💾 Descargando resultados..."
-            elif "completado" in msg_lower or "éxito" in msg_lower:
-                self.progress_text.value = "✅ Finalizando..."
-            self.progress_text.update()
-            self.page.update()
+
+            def _apply_progress():
+                # En Flet 1.x los controles solo se actualizan desde el
+                # executor de la página; _on_log llega del hilo de polling.
+                msg_lower = msg.lower()
+                if "subiendo" in msg_lower or "upload" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.subiendo_servidor")
+                elif "job" in msg_lower and "id" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.en_cola")
+                elif "verificando estado" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.resolviendo")
+                elif "calibración" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.calculando_calibracion")
+                elif "descargando" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.descargando")
+                elif "completado" in msg_lower or "éxito" in msg_lower:
+                    self.progress_text.value = I18n.t("api_conexion.finalizando")
+                self.progress_text.update()
+                self.page.update()
+
+            self.page.run_thread(_apply_progress)
         
         def _on_done(ok, err):
-            self._processing = False
-            if ok:
-                self._update_ui_state(2, "¡La imagen fue resuelta exitosamente!")
-                self._add_log("🎉 Procesamiento completado con éxito", ft.Colors.GREEN_400)
-                self._add_log("📁 Los resultados están listos para el análisis", ft.Colors.GREEN_400)
-            else:
-                self._update_ui_state(-1, err or "Error en el procesamiento")
-                self._add_log(f"❌ Error: {err}", ft.Colors.RED_400)
-            self.page.update()
+            def _finish():
+                self._processing = False
+                if ok:
+                    self._update_ui_state(
+                        2, I18n.t("api_conexion.procesamiento_exitoso")
+                    )
+                    self._add_log(
+                        I18n.t("api_conexion.procesamiento_listo"),
+                        ft.Colors.GREEN_400,
+                    )
+                    self._add_log(
+                        I18n.t("api_conexion.resultados_listos"),
+                        ft.Colors.GREEN_400,
+                    )
+                else:
+                    self._update_ui_state(
+                        -1, err or I18n.t("api_conexion.error_procesamiento")
+                    )
+                    self._add_log(f"❌ Error: {err}", ft.Colors.RED_400)
+                self.page.update()
+
+            self.page.run_thread(_finish)
         
         # Iniciar procesamiento en hilo separado
         ctrl.iniciar_procesamiento(
@@ -525,11 +585,16 @@ class ApiConexionView:
                 content=ft.Column([
                     ft.Row([
                         ft.Icon(ft.Icons.TERMINAL, color=colors["button_bg"]),
-                        ft.Text("Registro de Actividad", size=14, weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
+                        ft.Text(
+                            I18n.t("api_conexion.registro_actividad"),
+                            size=14,
+                            weight=ft.FontWeight.BOLD,
+                            color=colors["text_primary"],
+                        ),
                         ft.Container(expand=True),
                         ft.IconButton(
                             icon=ft.Icons.CLEAR,
-                            tooltip="Limpiar registro",
+                            tooltip=I18n.t("api_conexion.limpiar_registro"),
                             on_click=lambda e: self._clear_log(),
                             icon_size=16,
                         ),

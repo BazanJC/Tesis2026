@@ -12,6 +12,27 @@ class AppState:
     classifier_thread   = None
     update_queue        = None
 
+    # ── Estado del campo validado para la siguiente vista ──
+    selected_reference_ids = set()
+    selected_study_id      = None
+    reference_image_path    = ""
+    reference_image_name    = ""
+    field_catalog_path      = ""
+    field_validated         = False
+    field_summary           = {}
+    tracking_result         = {}
+
+    @classmethod
+    def reset_field_state(cls):
+        cls.selected_reference_ids = set()
+        cls.selected_study_id = None
+        cls.reference_image_path = ""
+        cls.reference_image_name = ""
+        cls.field_catalog_path = ""
+        cls.field_validated = False
+        cls.field_summary = {}
+        cls.tracking_result = {}
+
     @classmethod
     def liberar_clasificador(cls):
         """Libera memoria del clasificador. Seguro llamarlo desde cualquier vista."""
@@ -29,5 +50,5 @@ class AppState:
         cls.classifier_thread = None
         cls.update_queue      = None
         gc.collect()
-        print("✅ Memoria del clasificador liberada desde AppState")
+        print("Memoria del clasificador liberada desde AppState")
         return True

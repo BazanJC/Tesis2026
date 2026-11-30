@@ -2,6 +2,7 @@ import flet as ft
 from views.layouts.main_layout import MainLayout
 from controllers.cabecera_controller import CabeceraController
 from core.i18n import I18n, T, BT
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 
@@ -27,7 +28,6 @@ class CabeceraView:
                 modal=True,
                 shape=ft.RoundedRectangleBorder(radius=12),
             )
-            self.page.overlay.append(self._dialog)
 
     def _open_dialog(self, dialog_content=None):
         self._init_dialog()
@@ -36,22 +36,17 @@ class CabeceraView:
             self._dialog.content = dialog_content.get("content")
             self._dialog.actions = dialog_content.get("actions")
             self._dialog.actions_alignment = dialog_content.get("actions_alignment", ft.MainAxisAlignment.END)
-        self._dialog.open = True
-        self.page.update()
+        ui_helpers.open_dialog(self.page, self._dialog)
 
     def _close_dialog(self):
         if self._dialog:
-            self._dialog.open = False
-            self.page.update()
+            ui_helpers.pop_dialog(self.page, self._dialog)
 
     def _snackbar(self, msg: str, color=None):
         colors = get_colors(self.page)
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(msg, color=ft.Colors.WHITE),
-            bgcolor=color or colors["button_bg"],
-            open=True,
+        ui_helpers.show_snack(
+            self.page, msg, bgcolor=color or colors["button_bg"],
         )
-        self.page.update()
 
     # ── Construir fila de campo ───────────────────────────────
     def _build_field_row(self, key, header, edit_mode: bool,
@@ -98,7 +93,7 @@ class CabeceraView:
                     restrict_lbl,
                 ]),
                 ft.Row([
-                    ft.Text("Comentario:", width=110,
+                    ft.Text(I18n.t("cabecera.campo_comentario"), width=110,
                             color=colors["text_secondary"]),
                     com_ctrl,
                 ]),
@@ -123,7 +118,8 @@ class CabeceraView:
         lv_completa.controls.clear()
 
         if not self._header:
-            msg = ft.Text(self._error_msg or "Sin datos",
+            msg = ft.Text(
+                          self._error_msg or I18n.t("cabecera.sin_datos"),
                           color=colors["text_secondary"], size=15)
             lv_principal.controls.append(msg)
             lv_completa.controls.append(msg)
@@ -251,7 +247,7 @@ class CabeceraView:
                 border_radius=10,
             ),
             "actions": [
-                ft.TextButton("Cancelar",
+                ft.TextButton(I18n.t("cabecera.cancelar_accion"),
                     on_click=lambda e: self._close_dialog(),
                     style=ft.ButtonStyle(color=colors["text_secondary"])),
                 ft.TextButton(I18n.t("cabecera.agregar"),
@@ -265,7 +261,7 @@ class CabeceraView:
     # ── Dialog eliminar campo ─────────────────────────────────
     def _show_eliminar(self, e, lv_p, lv_c, colors):
         if not self._header:
-            self._snackbar("No hay cabecera cargada")
+            self._snackbar(I18n.t("cabecera.sin_cabecera"))
             return
 
         restricted = self.controller.get_restricted()
@@ -275,7 +271,7 @@ class CabeceraView:
         ])
 
         if not disponibles:
-            self._snackbar("No hay campos que se puedan eliminar")
+            self._snackbar(I18n.t("cabecera.sin_campos_eliminables"))
             return
 
         dropdown = ft.Dropdown(
@@ -289,7 +285,9 @@ class CabeceraView:
         def _confirmar(e):
             sel = dropdown.value
             if not sel:
-                dropdown.error_text = "Seleccione un campo"
+                dropdown.error_text = I18n.t(
+                    "cabecera.seleccionar_campo_error"
+                )
                 self.page.update()
                 return
 
@@ -302,11 +300,14 @@ class CabeceraView:
                     content=ft.Column([
                         ft.Text(I18n.t("cabecera.confirmar_msg"),
                                 color=colors["text_primary"]),
-                        ft.Text(f"Campo: {sel}",
+                        ft.Text(I18n.t("cabecera.campo_seleccionado").format(
+                                    field=sel),
                                 weight=ft.FontWeight.BOLD,
                                 color=colors["text_primary"]),
                         ft.Text(
-                            f"Valor: {self._header[sel]}",
+                            I18n.t("cabecera.valor_seleccionado").format(
+                                value=self._header[sel]
+                            ),
                             color=colors["text"]),
                         ft.Text(I18n.t("cabecera.no_deshacer"),
                                 size=12, color=ft.Colors.RED_400,
@@ -317,7 +318,7 @@ class CabeceraView:
                     border_radius=10,
                 ),
                 "actions": [
-                    ft.TextButton("Cancelar",
+                    ft.TextButton(I18n.t("cabecera.cancelar_accion"),
                         on_click=lambda e: self._close_dialog(),
                         style=ft.ButtonStyle(
                             color=colors["text_secondary"])),
@@ -337,7 +338,7 @@ class CabeceraView:
                 weight=ft.FontWeight.BOLD, color=colors["text_primary"]),
             "content": ft.Container(
                 content=ft.Column([
-                    ft.Text("Seleccione el campo a eliminar:",
+                    ft.Text(I18n.t("cabecera.seleccionar_campo_prompt"),
                             color=colors["text_primary"]),
                     dropdown,
                     ft.Text(I18n.t("cabecera.campos_restringidos"),
@@ -349,7 +350,7 @@ class CabeceraView:
                 border_radius=10,
             ),
             "actions": [
-                ft.TextButton("Cancelar",
+                ft.TextButton(I18n.t("cabecera.cancelar_accion"),
                     on_click=lambda e: self._close_dialog(),
                     style=ft.ButtonStyle(color=colors["text_secondary"])),
                 ft.TextButton(I18n.t("cabecera.eliminar"),
@@ -447,7 +448,7 @@ class CabeceraView:
                 spacing=10,
                 alignment=ft.MainAxisAlignment.CENTER,
             ),
-            padding=ft.padding.symmetric(vertical=10, horizontal=0),
+            padding=ft.Padding.symmetric(vertical=10, horizontal=0),
             border_radius=10,
             bgcolor=colors["panel_bg"],
             border=ft.Border.all(1, colors["panel_border"]),

@@ -10,37 +10,60 @@ import pickle
 import os
 import glob
 from datetime import datetime, timedelta
+from pathlib import Path
 
 class FitsClassifier:
 
-    def __init__(self, model_path="modelIA/modelo_xgboost.pkl"):
+    def __init__(self, model_path=None):
         self.model            = None
         self.feature_names    = None
         self.categorias       = None
         self.resultados_batch = []
         self.folder_path      = None
-        self.cargar_modelo(model_path)
+        default_model = Path(__file__).resolve().parents[1] / "modelIA" / "modelo_xgboost.pkl"
+        resolved_model = (
+            Path(model_path)
+            if model_path is not None
+            else default_model
+        )
+        if not resolved_model.is_absolute():
+            resolved_model = Path(__file__).resolve().parents[1] / resolved_model
+        self.cargar_modelo(str(resolved_model))
 
     # ── Carga del modelo ──────────────────────────────────────
     def cargar_modelo(self, ruta):
+        model_path = Path(ruta).resolve()
+        if not model_path.is_file():
+            raise FileNotFoundError(
+                f"No se encontró el modelo de clasificación: {model_path}"
+            )
+
         try:
             try:
-                data = joblib.load(ruta)
+                data = joblib.load(model_path)
             except Exception:
-                with open(ruta, 'rb') as f:
+                with model_path.open('rb') as f:
                     data = pickle.load(f)
 
             self.model         = data['modelo']
             self.feature_names = data['feature_names']
             self.categorias    = data['clases']
 
+            if (
+                self.model is None
+                or not self.feature_names
+                or not self.categorias
+            ):
+                raise ValueError("El archivo del modelo no contiene datos válidos")
+
             print(f"✅ Modelo cargado | "
                   f"{len(self.feature_names)} features | "
                   f"clases: {self.categorias}")
             return True
         except Exception as e:
-            print(f"❌ Error al cargar modelo: {e}")
-            return False
+            raise RuntimeError(
+                f"No se pudo cargar el modelo {model_path}: {e}"
+            ) from e
 
     # ── Detección auto-calibrada ──────────────────────────────
     def detectar_estrellas(self, imagen, median, std):

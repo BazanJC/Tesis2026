@@ -4,6 +4,7 @@ import pandas as pd
 from views.layouts.main_layout import MainLayout
 from controllers.api_mapas_controller import ApiMapasController
 from core.i18n import I18n, T, BT
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 
@@ -13,7 +14,6 @@ class ApiMapasView:
         self.router     = router
         self.controller = ApiMapasController()
         self._sel: dict = {}
-        self._graf_path: str | None = None
         self._rebuild_tabla = None
 
         # ✅ AlertDialog con contenido mínimo obligatorio
@@ -30,29 +30,20 @@ class ApiMapasView:
                     on_click=lambda e: self._close_dialog()),
             ],
         )
-        self.page.overlay.append(self._confirm_dialog)
-        # ✅ Sin page.update() aquí — lo hace render()
+        # Flet 1.x: dialogs vía page.show_dialog, no page.overlay
 
         self.controller.setup_dirs()
 
     # ── Dialog ────────────────────────────────────────────────
     def _open_dialog(self):
-        self._confirm_dialog.open = True
-        self.page.update()
+        ui_helpers.open_dialog(self.page, self._confirm_dialog)
 
     def _close_dialog(self, e=None):
-        self._confirm_dialog.open = False
-        self.page.update()
+        ui_helpers.pop_dialog(self.page, self._confirm_dialog)
 
     # ── Snackbar ──────────────────────────────────────────────
     def _snack(self, msg: str, color=None):
-        colors = get_colors(self.page)
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(msg, color=ft.Colors.WHITE),
-            bgcolor=color or colors["button_bg"],
-            open=True,
-        )
-        self.page.update()
+        ui_helpers.show_snack(self.page, msg, bgcolor=color or ft.Colors.BLUE_700)
 
     # ── Tarjeta estadística ───────────────────────────────────
     def _stat_card(self, label: str, value: str,
@@ -97,19 +88,19 @@ class ApiMapasView:
 
         cards = ft.Row([
             self._stat_card(
-                "Estrellas", str(n_total),
+                I18n.t("api_mapas.estrellas_total"), str(n_total),
                 ft.Icons.STAR,
                 ft.Colors.AMBER_400, colors),
             self._stat_card(
-                "Superposiciones", str(n_super),
+                I18n.t("api_mapas.superposiciones"), str(n_super),
                 ft.Icons.WARNING_ROUNDED,
                 ft.Colors.ORANGE_400, colors),
             self._stat_card(
-                "Flujos positivos", str(n_pos),
+                I18n.t("api_mapas.flujos_positivos"), str(n_pos),
                 ft.Icons.TRENDING_UP,
                 ft.Colors.GREEN_400, colors),
             self._stat_card(
-                "SNR promedio", f"{snr:.1f}",
+                I18n.t("api_mapas.snr_promedio"), f"{snr:.1f}",
                 ft.Icons.SIGNAL_CELLULAR_ALT,
                 ft.Colors.BLUE_400, colors),
         ], spacing=12, expand=True)
@@ -133,8 +124,8 @@ class ApiMapasView:
 
         params_row = ft.Row([
             _param("FWHM",         f"{fwhm:.2f} px"),
-            _param("Radio aper.",  f"{r_ap:.2f} px"),
-            _param("Anillo fondo",
+            _param(I18n.t("api_mapas.radio_apertura"), f"{r_ap:.2f} px"),
+            _param(I18n.t("api_mapas.anillo_fondo"),
                    f"{r_in:.2f}–{r_out:.2f} px"),
         ], spacing=10)
 
@@ -150,14 +141,13 @@ class ApiMapasView:
     # ── Generar gráfico en hilo ───────────────────────────────
     def _regen_grafico(self, img_area: ft.Container,
                        colors: dict):
-        out = self.controller._output_path("grafico")
-        ok  = self.controller.generar_grafico(out)
+        image_b64 = self.controller.generar_grafico()
 
-        if ok:
-            self._graf_path = out
+        if image_b64:
             img_area.content = ft.InteractiveViewer(
                 content=ft.Image(
-                    src=out, width=780, height=560,
+                    src=f"data:image/png;base64,{image_b64}",
+                    width=780, height=560,
                     fit=ft.BoxFit.CONTAIN),
                 min_scale=0.3, max_scale=5.0,
                 scale=1.0,
@@ -168,7 +158,7 @@ class ApiMapasView:
             img_area.content = ft.Column([
                 ft.Icon(ft.Icons.IMAGE_NOT_SUPPORTED,
                         color=ft.Colors.RED_400, size=40),
-                ft.Text("Error al generar gráfico",
+                ft.Text(I18n.t("api_mapas.error"),
                         color=ft.Colors.RED_400),
             ], horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                alignment=ft.MainAxisAlignment.CENTER)
@@ -193,7 +183,7 @@ class ApiMapasView:
                 ft.ProgressRing(
                     width=40, height=40,
                     color=colors["button_bg"]),
-                ft.Text("Generando gráfico...", size=13,
+                ft.Text(I18n.t("api_mapas.iniciando"), size=13,
                         color=colors["text_secondary"]),
             ], horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                alignment=ft.MainAxisAlignment.CENTER),
@@ -201,14 +191,14 @@ class ApiMapasView:
 
         def _regen(e=None):
             if not self.controller.tiene_datos():
-                self._snack("Sin datos disponibles",
+                self._snack(I18n.t("api_mapas.sin_datos"),
                             ft.Colors.AMBER_700)
                 return
             img_area.content = ft.Column([
                 ft.ProgressRing(
                     width=40, height=40,
                     color=colors["button_bg"]),
-                ft.Text("Regenerando...", size=13,
+                ft.Text(I18n.t("api_mapas.iniciando"), size=13,
                         color=colors["text_secondary"]),
             ], horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                alignment=ft.MainAxisAlignment.CENTER)
@@ -285,7 +275,7 @@ class ApiMapasView:
             except Exception:
                 pass
             if isinstance(val, bool):
-                return "Sí" if val else "No"
+                return I18n.t("seleccion_estrellas.tabla_si" if val else "seleccion_estrellas.tabla_no")
             if isinstance(val, float):
                 return (f"{val:.3f}"
                         if abs(val) < 1000
@@ -322,7 +312,7 @@ class ApiMapasView:
                     content=ft.Checkbox(
                         value=False,
                         on_change=_sel_all,
-                        tooltip="Seleccionar todo"),
+                        tooltip=I18n.t("api_mapas.seleccionar_todo")),
                     width=44,
                     alignment=ft.Alignment(0, 0),
                     border=ft.Border.all(
@@ -469,6 +459,9 @@ class ApiMapasView:
             I18n.t("api_mapas.iniciando"),
             size=12, color=colors["text_secondary"])
 
+        # ── Reintentar descarga (si hay Job ID persistido) ──
+        retry_row = ft.Row([], spacing=10, visible=False)
+
         panel_prog = ft.Container(
             content=ft.Column([
                 ft.Row([status_icon, status_text],
@@ -476,6 +469,7 @@ class ApiMapasView:
                 ft.Container(height=6),
                 prog_bar,
                 prog_text,
+                retry_row,
             ], spacing=4),
             padding=ft.Padding.all(14),
             border_radius=10,
@@ -614,13 +608,13 @@ class ApiMapasView:
             )
             self._confirm_dialog.actions = [
                 ft.TextButton(
-                    "Cancelar",
+                    I18n.t("api_mapas.cancelar"),
                     data="cancelar",          # ← identificador
                     on_click=_confirmar,
                     style=ft.ButtonStyle(
                         color=colors["text_secondary"])),
                 ft.TextButton(
-                    "Eliminar",
+                    I18n.t("api_mapas.eliminar"),
                     data="confirmar",          # ← identificador
                     on_click=_confirmar,
                     style=ft.ButtonStyle(
@@ -724,21 +718,77 @@ class ApiMapasView:
             self.page.run_thread(_ui)
 
         # ── Validar y lanzar análisis ─────────────────────
-        ok_v, msg_v = ctrl.validar_archivos()
-        if not ok_v:
+        def _mostrar_fallo(msg_v: str):
             status_icon.name  = ft.Icons.ERROR
             status_icon.color = ft.Colors.RED_400
             status_text.value = (
                 f"{I18n.t('api_mapas.sin_archivos')}: "
                 f"{msg_v}")
             prog_bar.visible = False
-        else:
+            hay_job = ctrl.get_saved_job_id() is not None
+            retry_row.visible = hay_job
+            retry_row.disabled = False
+            self.page.update()
+
+        def _reintentar(e=None):
+            job = ctrl.get_saved_job_id()
+            retry_row.disabled = True
+            retry_row.update()
+            status_icon.name  = ft.Icons.CLOUD_DOWNLOAD
+            status_icon.color = ft.Colors.ORANGE_400
+            status_text.value = (
+                I18n.t("api_mapas.redescargando").format(job=job))
+            prog_bar.visible = True
+            prog_text.value  = I18n.t("api_mapas.redescarga_intento")
+            self.page.update()
+
+            def _bg():
+                ok_r = ctrl.intentar_redescarga()
+
+                def _ui_r():
+                    if ok_r:
+                        _lanzar_analisis()
+                    else:
+                        _mostrar_fallo(
+                            I18n.t("api_mapas.redescarga_fallo"))
+                self.page.run_thread(_ui_r)
+
+            self.page.run_thread(_bg)
+
+        def _lanzar_analisis():
+            ok_v, msg_v = ctrl.validar_archivos()
+            if not ok_v:
+                _mostrar_fallo(msg_v)
+                return
+            retry_row.visible = False
+            self.page.update()
             ctrl.iniciar_analisis(
                 _on_status,
                 _on_progress,
                 _on_done,
                 _on_error,
             )
+
+        if ctrl.get_saved_job_id() is not None:
+            retry_row.controls = [
+                ft.Text(
+                    I18n.t("api_mapas.job_guardado"),
+                    size=12,
+                    color=colors["text_secondary"],
+                    selectable=True,
+                ),
+                ft.OutlinedButton(
+                    I18n.t("api_mapas.reintentar_descarga"),
+                    icon=ft.Icons.CLOUD_DOWNLOAD,
+                    on_click=_reintentar,
+                    style=ft.ButtonStyle(
+                        color=ft.Colors.BLUE_700,
+                        side=ft.BorderSide(1, ft.Colors.BLUE_400),
+                    ),
+                ),
+            ]
+
+        _lanzar_analisis()
 
         # ── Layout ────────────────────────────────────────
         content = ft.Column(

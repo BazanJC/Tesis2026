@@ -5,6 +5,7 @@ import asyncio
 from views.layouts.main_layout import MainLayout
 from controllers.clasificacion_controller import ClasificacionController
 from core.i18n import I18n, T, BT
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 
@@ -75,7 +76,7 @@ class ClasificacionView:
         BT.register(btn_continuar, "clasificacion.continuar")
 
         btn_liberar = ft.OutlinedButton(
-            "Liberar memoria",
+            I18n.t("clasificacion.liberar_memoria"),
             icon=ft.Icons.MEMORY,
             visible=self.controller.ya_procesado(),
             on_click=self._liberar_memoria,
@@ -90,7 +91,9 @@ class ClasificacionView:
                 and not self.controller.thread_vivo()
                 and not self._poll_activo):
 
-            txt_progreso.value = f"Carpeta: {carpeta} — Iniciando..."
+            txt_progreso.value = I18n.t(
+                "clasificacion.carpeta_iniciando"
+            ).format(folder=carpeta)
             
             # Forzar actualización inicial
             self.page.update()
@@ -289,16 +292,13 @@ class ClasificacionView:
             self._poll_activo = False
             self._poll_task = None
         
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(
-                "✅ Memoria liberada correctamente"
-                if ok else
-                "⚠️ No se puede liberar — proceso en curso"
-            ),
+        ui_helpers.show_snack(
+            self.page,
+            "✅ Memoria liberada correctamente"
+            if ok else
+            "⚠️ No se puede liberar — proceso en curso",
             bgcolor=ft.Colors.GREEN_700 if ok else ft.Colors.ORANGE_700,
         )
-        self.page.snack_bar.open = True
-        self.page.update()
     
     def __del__(self):
         """Limpieza al destruir la vista"""

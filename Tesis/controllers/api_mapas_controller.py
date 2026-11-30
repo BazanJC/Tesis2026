@@ -64,16 +64,67 @@ class ApiMapasController:
             ["corr_file.fits", "*corr*.fits", "*.corr"],
             self.get_astrometry_dir())
 
+    # ── Imagen de referencia ──────────────────────────────────
+    def get_reference_image(self) -> str | None:
+        """Ruta de la imagen original enviada a Astrometry.net.
+
+        ``new-image.fits`` se genera al vuelo y su descarga suele
+        truncarse, pero sus píxeles son idénticos a esta imagen; el WCS
+        se toma de ``wcs.fits``. Orden de búsqueda:
+          1. ``astrometry_output/imagen_referencia.txt`` (persistida).
+          2. CSV de clasificación: primera ``categoria == "buenas"``.
+          3. ``AppState.reference_image_path`` (misma sesión).
+        """
+        astro_dir = self.get_astrometry_dir()
+        marker = os.path.join(astro_dir, "imagen_referencia.txt")
+        if os.path.isfile(marker):
+            try:
+                with open(marker, "r", encoding="utf-8") as fh:
+                    path = fh.read().strip()
+                if path and os.path.isfile(path):
+                    return path
+            except OSError:
+                pass
+
+        carpeta = self.get_carpeta()
+        csv_path = AppState.clasificacion_csv or ""
+        if not csv_path or not os.path.isfile(csv_path):
+            res = os.path.join(carpeta, "resultados_fits")
+            csvs = (glob.glob(
+                os.path.join(res, "resultados_fits_*.csv"))
+                if carpeta else [])
+            csv_path = max(csvs, key=os.path.getmtime) if csvs else ""
+        if csv_path and os.path.isfile(csv_path):
+            try:
+                df = pd.read_csv(csv_path)
+                buenas = df[
+                    df["categoria"].astype(str).str.lower() == "buenas"]
+                for nombre in buenas["archivo"].astype(str):
+                    path = os.path.join(carpeta, nombre)
+                    if os.path.isfile(path):
+                        return path
+            except Exception:
+                pass
+
+        path = getattr(AppState, "reference_image_path", "") or ""
+        if path and os.path.isfile(path):
+            return path
+        return None
+
     def get_archivo_imagen(self) -> str | None:
         """
-        Busca imagen principal evitando archivos auxiliares
-        (corr, wcs, rdls, axy).
+        Busca la imagen principal para fotometría/mapas.
         Orden de preferencia:
-          1. new_fits_file.fits
-          2. *new*.fits / *new-image*.fits
+          1. imagen de referencia original (píxeles idénticos a
+             new-image.fits, WCS desde wcs.fits)
+          2. new_fits_file.fits / *new*.fits
           3. *solved*.fits
           4. cualquier .fits que no sea auxiliar
         """
+        referencia = self.get_reference_image()
+        if referencia:
+            return referencia
+
         base = self.get_astrometry_dir()
         directorios = [base]
         fits_sub = os.path.join(base, "fits_descargados")
@@ -169,6 +220,42 @@ class ApiMapasController:
 
         return True, "OK"
 
+    # ── Redescarga desde Job persistido ─────────────────────────
+    def get_saved_job_id(self) -> int | None:
+        """Job ID guardado en astrometry_output/job_id.txt, si existe."""
+        astro_dir = self.get_astrometry_dir()
+        if not os.path.isdir(astro_dir):
+            return None
+        path = os.path.join(astro_dir, "job_id.txt")
+        if not os.path.isfile(path):
+            return None
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                return int(str(fh.read()).strip())
+        except (OSError, ValueError):
+            return None
+
+    def intentar_redescarga(self, on_log=print) -> bool:
+        """Reintenta descargar los archivos del Job resuelto.
+
+        No repite la subida ni el solve: usa el Job ID persistido tras
+        la última astrometría exitosa. Los endpoints de descarga son
+        públicos, así que no hace falta la API key.
+        """
+        job_id = self.get_saved_job_id()
+        if not job_id:
+            return False
+        from services.astrometry_client import AstrometryAPI
+
+        api = AstrometryAPI(api_key="", output_directory="")
+        api.job_id = job_id
+
+        def _log(msg):
+            on_log(msg)
+
+        api._log = _log
+        return api.redownload_files(self.get_astrometry_dir())
+
     # ── Análisis ──────────────────────────────────────────────
     def iniciar_analisis(self, on_status, on_progress,
                          on_done, on_error=None):
@@ -234,20 +321,16 @@ class ApiMapasController:
             self.get_astrometry_dir(),
             f"{nombre}_{ts}.png")
 
-    def generar_grafico(self, output_path: str = None,
-                        max_estrellas: int = 60) -> bool:
+    def generar_grafico(self, max_estrellas: int = 60) -> str | None:
         if not self.tiene_datos():
-            return False
+            return None
         try:
-            out = output_path or self._output_path("grafico")
-            self._logic.generar_grafico_aperturas(
+            return self._logic.generar_grafico_aperturas(
                 mostrar_grafico=False,
-                output_path=out,
                 max_estrellas=max_estrellas)
-            return os.path.exists(out)
-        except Exception as e:
+        except (OSError, RuntimeError, ValueError) as e:
             print(f"Error gráfico aperturas: {e}")
-            return False
+            return None
 
     def generar_histograma(self,
                            output_path: str = None

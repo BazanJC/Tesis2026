@@ -102,9 +102,9 @@ def _setup_style(dark: bool) -> dict:
     return p
 
 
-def _fig_to_b64(fig: plt.Figure) -> str:
+def _fig_to_b64(fig: plt.Figure, dpi: int = 130) -> str:
     buf = io.BytesIO()
-    fig.savefig(buf, format='png', dpi=130,
+    fig.savefig(buf, format='png', dpi=dpi,
                 bbox_inches='tight', pad_inches=0.15)
     plt.close(fig)
     buf.seek(0)
@@ -281,6 +281,30 @@ class FotometriaLogic:
             if not os.path.exists(ruta):
                 raise FileNotFoundError(
                     f"Archivo {nombre} no encontrado: {ruta}")
+
+        # Detectar truncado/corrupto ANTES de acceder a .data para dar
+        # un mensaje claro (astropy rompería con un ValueError críptico
+        # de reshape si faltan bytes de datos).
+        try:
+            size_real = os.path.getsize(ruta_imagen)
+            with fits.open(ruta_imagen, memmap=False) as h:
+                fi = h.fileinfo(0) or {}
+                dat_loc = fi.get('datLoc') or fi.get('data_offset')
+                dat_span = fi.get('datSpan') or fi.get('dat_span')
+                if dat_loc is not None and dat_span is not None:
+                    size_esperado = dat_loc + dat_span
+                    if size_real < size_esperado:
+                        pct = 100.0 * size_real / size_esperado
+                        raise ValueError(
+                            f"La imagen FITS está truncada o corrupta "
+                            f"({size_real:,} de {size_esperado:,} bytes, "
+                            f"{pct:.1f}% disponible). Reintenta el paso "
+                            f"de astrometría para descargarla de nuevo."
+                        )
+        except (ValueError, OSError):
+            raise
+        except Exception:
+            pass  # no bloquear: fits.open de abajo dará el error real
 
         with fits.open(ruta_imagen, memmap=False) as h:
             data = h[0].data
@@ -841,7 +865,7 @@ class FotometriaLogic:
             raise ValueError("Sin datos")
 
         p   = _setup_style(dark=True)
-        fig = plt.figure(figsize=(14, 11),
+        fig = plt.figure(figsize=(8, 6),
                          facecolor=p['bg'])
         ax  = fig.add_subplot(111)
         ax.set_facecolor(p['axes_bg'])
@@ -930,7 +954,7 @@ class FotometriaLogic:
                         facecolor=p['bg'])
             self._log(f"Gráfico → {output_path}")
 
-        b64 = _fig_to_b64(fig)
+        b64 = _fig_to_b64(fig, dpi=100)
         if mostrar_grafico:
             plt.show()
         return b64

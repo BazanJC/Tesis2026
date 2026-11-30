@@ -5,21 +5,14 @@ Usa SeleccionEstrellasController para toda la lógica de datos.
 """
 
 import flet as ft
-import io
-import base64
-import numpy as np
 import pandas as pd
-import matplotlib
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patheffects as pe
-from matplotlib.patches import Circle
-from astropy.visualization import ZScaleInterval, ImageNormalize, AsinhStretch
-
+from services.field_plot import render_field_b64
 from views.layouts.main_layout import MainLayout
 from controllers.seleccion_estrellas_controller import SeleccionEstrellasController
 from core.i18n import I18n, T, BT
+from core.state import AppState
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 
@@ -35,6 +28,9 @@ class SeleccionEstrellasView:
         self._tabla_col = None
         self._resumen_cont = None
         self._rebuild_tabla = None
+        self._plot_viewer = None
+        self._plot_image = None
+        self._image_generation = 0
 
         # Cargar datos al iniciar
         ok, msg = self.controller.cargar_datos()
@@ -45,283 +41,74 @@ class SeleccionEstrellasView:
     # ─────────────────────────────────────────────────────────
     def _snack(self, msg: str, color=None):
         colors = get_colors(self.page)
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(msg, color=ft.Colors.WHITE),
-            bgcolor=color or colors["button_bg"],
-            open=True,
+        ui_helpers.show_snack(
+            self.page, msg, bgcolor=color or colors["button_bg"],
         )
-        self.page.update()
 
     # ─────────────────────────────────────────────────────────
     # IMAGEN
     # ─────────────────────────────────────────────────────────
     def _generar_imagen_b64(self) -> str | None:
+        """Delega la gráfica del campo al servicio compartido."""
         img_data = self.controller.get_img_data()
         df = self.controller.get_df()
 
         if img_data is None or df is None:
             return None
 
-        refs = self.controller.get_refs()
-        estudio = self.controller.get_estudio()
-
-        try:
-            plt.style.use("dark_background")
-
-            fig, ax = plt.subplots(figsize=(18, 13), facecolor="#070b14")
-
-            ax.set_facecolor("#070b14")
-
-            # =========================================================
-            # NORMALIZACIÓN MEJORADA
-            # =========================================================
-            norm = ImageNormalize(
-                img_data, interval=ZScaleInterval(), stretch=AsinhStretch(a=0.08)
-            )
-
-            ax.imshow(
-                img_data,
-                cmap="inferno",
-                norm=norm,
-                origin="lower",
-                interpolation="nearest",  # <- MÁS NÍTIDO
-                alpha=1.0,
-            )
-
-            # =========================================================
-            # GRID SUTIL
-            # =========================================================
-            ax.grid(color="white", alpha=0.05, linestyle="--", linewidth=0.4)
-
-            # =========================================================
-            # DIBUJAR ESTRELLAS
-            # =========================================================
-            for _, row in df.iterrows():
-                eid = row["id"]
-
-                xp = float(row["x_pixel"])
-                yp = float(row["y_pixel"])
-
-                mag_cat = row.get("mag_catalogo", np.nan)
-
-                is_ref = eid in refs
-                is_est = eid == estudio
-
-                # -----------------------------------------------------
-                # ESTILO SEGÚN TIPO
-                # -----------------------------------------------------
-                if is_ref:
-                    edge_color = "#2da8ff"
-                    text_color = "#5cc0ff"
-
-                    radius = 34
-                    lw = 2.8
-
-                    label = (
-                        f"{eid}\nMAG {float(mag_cat):.2f}"
-                        if pd.notna(mag_cat)
-                        else f"{eid}"
-                    )
-
-                    z = 10
-
-                elif is_est:
-                    edge_color = "#ff4d4d"
-                    text_color = "#ff8080"
-
-                    radius = 34
-                    lw = 3.0
-
-                    label = f"{eid}"
-
-                    z = 11
-
-                else:
-                    edge_color = "#b0bec5"
-                    text_color = "#eceff1"
-
-                    radius = 20
-                    lw = 1.2
-
-                    label = f"{eid}"
-
-                    z = 5
-
-                # -----------------------------------------------------
-                # CÍRCULO PRINCIPAL
-                # -----------------------------------------------------
-                circ = Circle(
-                    (xp, yp),
-                    radius=radius,
-                    fill=False,
-                    edgecolor=edge_color,
-                    linewidth=lw,
-                    alpha=0.95,
-                    zorder=z,
-                )
-
-                ax.add_patch(circ)
-
-                # -----------------------------------------------------
-                # GLOW EXTERIOR
-                # -----------------------------------------------------
-                glow = Circle(
-                    (xp, yp),
-                    radius=radius + 1.5,
-                    fill=False,
-                    edgecolor=edge_color,
-                    linewidth=6,
-                    alpha=0.10,
-                    zorder=z - 1,
-                )
-
-                ax.add_patch(glow)
-
-                # -----------------------------------------------------
-                # TEXTO MEJORADO
-                # -----------------------------------------------------
-                txt = ax.text(
-                    xp + radius + 8,
-                    yp,
-                    label,
-                    fontsize=11 if (is_ref or is_est) else 9,
-                    color=text_color,
-                    va="center",
-                    ha="left",
-                    fontweight="bold",
-                    zorder=z + 2,
-                    bbox=dict(
-                        boxstyle="round,pad=0.25",
-                        facecolor="black",
-                        edgecolor="none",
-                        alpha=0.55,
-                    ),
-                )
-
-                txt.set_path_effects([pe.withStroke(linewidth=3.2, foreground="black")])
-
-            # =========================================================
-            # LEYENDA PROFESIONAL
-            # =========================================================
-            from matplotlib.lines import Line2D
-
-            handles = [
-                Line2D(
-                    [0], [0], color="#2da8ff", lw=3, label=f"Referencia ({len(refs)})"
-                ),
-                Line2D(
-                    [0],
-                    [0],
-                    color="#ff4d4d",
-                    lw=3,
-                    label=f"Estudio ({1 if estudio else 0})",
-                ),
-                Line2D([0], [0], color="#b0bec5", lw=1.5, label="No seleccionado"),
-            ]
-
-            leg = ax.legend(
-                handles=handles,
-                loc="upper right",
-                fontsize=10,
-                framealpha=0.85,
-                facecolor="#101722",
-                edgecolor="#263238",
-            )
-
-            for t in leg.get_texts():
-                t.set_color("white")
-
-            # =========================================================
-            # TÍTULO
-            # =========================================================
-            ax.set_title(
-                "SELECCIÓN DE ESTRELLAS",
-                fontsize=18,
-                color="#e3f2fd",
-                pad=18,
-                fontweight="bold",
-            )
-
-            # =========================================================
-            # EJES
-            # =========================================================
-            ax.set_xlabel("X (pixeles)", fontsize=11, color="#90a4ae")
-
-            ax.set_ylabel("Y (pixeles)", fontsize=11, color="#90a4ae")
-
-            ax.tick_params(colors="#78909c", labelsize=9)
-
-            # =========================================================
-            # BORDES
-            # =========================================================
-            for spine in ax.spines.values():
-                spine.set_color("#37474f")
-                spine.set_linewidth(1.2)
-
-            fig.tight_layout()
-
-            # =========================================================
-            # EXPORTAR
-            # =========================================================
-            buf = io.BytesIO()
-
-            fig.savefig(
-                buf, format="png", dpi=130, bbox_inches="tight", facecolor="#070b14"
-            )
-
-            plt.close(fig)
-
-            buf.seek(0)
-
-            return base64.b64encode(buf.read()).decode("utf-8")
-
-        except Exception as e:
-            print(f"[SeleccionView] Error imagen: {e}")
-
-            plt.close("all")
-
-            return None
+        return render_field_b64(
+            img_data,
+            df,
+            self.controller.get_refs(),
+            self.controller.get_estudio(),
+        )
 
     def _actualizar_imagen(self):
         if self._img_container is None:
             return
-        self._img_container.content = ft.Column(
-            [
-                ft.ProgressRing(width=40, height=40, color=ft.Colors.BLUE_400),
-                ft.Text("Actualizando imagen...", size=12, color=ft.Colors.GREY_400),
-            ],
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-            alignment=ft.MainAxisAlignment.CENTER,
-        )
-        try:
-            self._img_container.update()
-        except Exception:
-            pass
+        self._image_generation += 1
+        generation = self._image_generation
 
         def _gen():
             b64 = self._generar_imagen_b64()
+            if generation != self._image_generation:
+                return
+
+            update_container = False
             if b64:
-                self._img_container.content = ft.InteractiveViewer(
-                    content=ft.Image(
-                        src=f"data:image/png;base64,{b64}",
+                image_src = f"data:image/png;base64,{b64}"
+                if self._plot_viewer is None:
+                    self._plot_image = ft.Image(
+                        src=image_src,
                         width=1400,
                         height=950,
                         fit=ft.BoxFit.CONTAIN,
                         filter_quality=ft.FilterQuality.HIGH,
-                    ),
-                    min_scale=0.2,
-                    max_scale=20.0,
-                    scale=1.0,
-                    boundary_margin=ft.Margin.all(20),
-                    constrained=False,
-                )
+                    )
+                    self._plot_viewer = ft.InteractiveViewer(
+                        content=self._plot_image,
+                        min_scale=0.2,
+                        max_scale=20.0,
+                        scale=1.0,
+                        boundary_margin=ft.Margin.all(20),
+                        constrained=False,
+                    )
+                    self._img_container.content = self._plot_viewer
+                    update_container = True
+                else:
+                    self._plot_image.src = image_src
+                    self._plot_image.update()
             else:
                 self._img_container.content = ft.Text(
-                    "Sin imagen disponible", color=ft.Colors.GREY_500
+                    I18n.t("seleccion_estrellas.imagen_error"),
+                    color=ft.Colors.GREY_500,
                 )
+                self._plot_viewer = None
+                self._plot_image = None
+                update_container = True
             try:
-                self._img_container.update()
-                self.page.update()
+                if update_container:
+                    self._img_container.update()
             except Exception:
                 pass
 
@@ -337,7 +124,15 @@ class SeleccionEstrellasView:
         refs = self.controller.get_refs()
         estudio = self.controller.get_estudio()
         zp_g, zp_e, n_zp = self.controller.calcular_zp_global()
-        ok, msg = self.controller.validar_seleccion()
+        ok, _ = self.controller.validar_seleccion()
+        if ok:
+            msg = I18n.t("seleccion_estrellas.estado_completo")
+        elif len(refs) < 3:
+            msg = I18n.t("seleccion_estrellas.estado_faltan_refs").format(
+                n=3 - len(refs)
+            )
+        else:
+            msg = I18n.t("seleccion_estrellas.estado_falta_est")
 
         est_col = ft.Colors.GREEN_400 if ok else ft.Colors.AMBER_400
         est_ico = ft.Icons.CHECK_CIRCLE if ok else ft.Icons.WARNING_AMBER
@@ -353,7 +148,14 @@ class SeleccionEstrellasView:
                 padding=ft.Padding(left=10, top=3, right=10, bottom=3),
             )
             for r in sorted(refs)
-        ] or [ft.Text("Ninguna", size=11, color=ft.Colors.GREY_500, italic=True)]
+        ] or [
+            ft.Text(
+                I18n.t("seleccion_estrellas.resumen_ninguna"),
+                size=11,
+                color=ft.Colors.GREY_500,
+                italic=True,
+            )
+        ]
 
         est_chip = (
             ft.Container(
@@ -368,14 +170,23 @@ class SeleccionEstrellasView:
                 padding=ft.Padding(left=10, top=3, right=10, bottom=3),
             )
             if estudio is not None
-            else ft.Text("Ninguna", size=11, color=ft.Colors.GREY_500, italic=True)
+            else ft.Text(
+                I18n.t("seleccion_estrellas.resumen_ninguna"),
+                size=11,
+                color=ft.Colors.GREY_500,
+                italic=True,
+            )
         )
 
         if pd.notna(zp_g):
-            zp_txt = f"ZP global: {zp_g:.4f} ± {zp_e:.4f}  (N={n_zp})"
+            zp_txt = I18n.t("seleccion_estrellas.resumen_zp_ok").format(
+                zp=f"{zp_g:.4f}",
+                err=f"{zp_e:.4f}",
+                n=n_zp,
+            )
             zp_col = ft.Colors.GREEN_400 if len(refs) >= 3 else ft.Colors.AMBER_400
         else:
-            zp_txt = "ZP global: — (necesita ≥3 refs con mag catálogo)"
+            zp_txt = I18n.t("seleccion_estrellas.resumen_zp_vacio")
             zp_col = ft.Colors.GREY_500
 
         self._resumen_cont.content = ft.Column(
@@ -400,7 +211,7 @@ class SeleccionEstrellasView:
                         ft.Column(
                             [
                                 ft.Text(
-                                    "🔵 Referencias:",
+                                    I18n.t("seleccion_estrellas.resumen_refs"),
                                     size=12,
                                     weight=ft.FontWeight.BOLD,
                                     color=ft.Colors.BLUE_300,
@@ -413,7 +224,7 @@ class SeleccionEstrellasView:
                         ft.Column(
                             [
                                 ft.Text(
-                                    "🔴 Estrella de estudio:",
+                                    I18n.t("seleccion_estrellas.resumen_estudio"),
                                     size=12,
                                     weight=ft.FontWeight.BOLD,
                                     color=ft.Colors.RED_300,
@@ -468,7 +279,11 @@ class SeleccionEstrellasView:
             except Exception:
                 pass
             if isinstance(val, bool):
-                return "Sí" if val else "No"
+                return I18n.t(
+                    "seleccion_estrellas.tabla_si"
+                    if val
+                    else "seleccion_estrellas.tabla_no"
+                )
             if isinstance(val, float):
                 return f"{val:.3f}" if abs(val) < 1000 else f"{val:.2e}"
             s = str(val)
@@ -479,7 +294,11 @@ class SeleccionEstrellasView:
             df = self.controller.get_df()
             if df is None or df.empty:
                 tabla_col.controls.append(
-                    ft.Text("Sin datos", color=colors["text_secondary"], italic=True)
+                    ft.Text(
+                        I18n.t("seleccion_estrellas.tabla_sin_datos"),
+                        color=colors["text_secondary"],
+                        italic=True,
+                    )
                 )
                 return
 
@@ -491,7 +310,7 @@ class SeleccionEstrellasView:
             h_cells = [
                 ft.Container(
                     content=ft.Text(
-                        "Rol",
+                        I18n.t("seleccion_estrellas.tabla_rol"),
                         size=10,
                         weight=ft.FontWeight.BOLD,
                         text_align=ft.TextAlign.CENTER,
@@ -552,7 +371,7 @@ class SeleccionEstrellasView:
                                     ft.Icons.CIRCLE, color=ft.Colors.BLUE_400, size=10
                                 ),
                                 ft.Text(
-                                    "REF",
+                                    I18n.t("seleccion_estrellas.tabla_ref_corto"),
                                     size=10,
                                     color=ft.Colors.BLUE_300,
                                     weight=ft.FontWeight.BOLD,
@@ -573,7 +392,7 @@ class SeleccionEstrellasView:
                                     ft.Icons.CIRCLE, color=ft.Colors.RED_400, size=10
                                 ),
                                 ft.Text(
-                                    "EST",
+                                    I18n.t("seleccion_estrellas.tabla_est_corto"),
                                     size=10,
                                     color=ft.Colors.RED_300,
                                     weight=ft.FontWeight.BOLD,
@@ -596,14 +415,29 @@ class SeleccionEstrellasView:
 
                 def _on_tap(e, i=eid, pr=puede_ref):
                     if self._modo == "referencia":
-                        ok, msg = self.controller.toggle_referencia(i)
+                        ok, _ = self.controller.toggle_referencia(i)
                         if not ok:
-                            self._snack(f"⚠️ {msg}", ft.Colors.AMBER_700)
+                            key = (
+                                "alerta_sin_catalogo"
+                                if not pr
+                                else "alerta_ya_estudio"
+                            )
+                            self._snack(
+                                "⚠️ "
+                                + I18n.t(f"seleccion_estrellas.{key}").format(id=i),
+                                ft.Colors.AMBER_700,
+                            )
                             return
                     else:
-                        ok, msg = self.controller.set_estudio(i)
+                        ok, _ = self.controller.set_estudio(i)
                         if not ok:
-                            self._snack(f"⚠️ {msg}", ft.Colors.AMBER_700)
+                            self._snack(
+                                "⚠️ "
+                                + I18n.t("seleccion_estrellas.alerta_ya_ref").format(
+                                    id=i
+                                ),
+                                ft.Colors.AMBER_700,
+                            )
                             return
 
                     _rebuild()
@@ -649,9 +483,9 @@ class SeleccionEstrellasView:
                     )
 
                 tooltip = (
-                    "✅ Tiene mag catálogo — puede ser referencia"
+                    I18n.t("seleccion_estrellas.tabla_tooltip_ref")
                     if puede_ref
-                    else "⚠️ Sin mag catálogo — solo estudio"
+                    else I18n.t("seleccion_estrellas.tabla_tooltip_nocat")
                 )
 
                 filas_lv.controls.append(
@@ -674,7 +508,9 @@ class SeleccionEstrellasView:
             tabla_col.controls.extend(
                 [
                     ft.Text(
-                        f"{len(df)} estrellas  —  toca una fila para seleccionar",
+                        I18n.t("seleccion_estrellas.tabla_count_hint").format(
+                            count=len(df)
+                        ),
                         size=11,
                         color=colors["text_secondary"],
                         italic=True,
@@ -705,7 +541,9 @@ class SeleccionEstrellasView:
                 [
                     ft.ProgressRing(width=48, height=48, color=colors["button_bg"]),
                     ft.Text(
-                        "Cargando imagen...", size=14, color=colors["text_secondary"]
+                        I18n.t("seleccion_estrellas.imagen_cargando"),
+                        size=14,
+                        color=colors["text_secondary"],
                     ),
                 ],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
@@ -715,12 +553,16 @@ class SeleccionEstrellasView:
 
         # ── Selector de modo ──────────────────────────────
         lbl_ref = ft.Text(
-            "🔵 Seleccionar Referencia",
+            I18n.t("seleccion_estrellas.modo_referencia"),
             size=13,
             color=ft.Colors.WHITE,
             weight=ft.FontWeight.BOLD,
         )
-        lbl_est = ft.Text("🔴 Seleccionar Estudio", size=13, color=ft.Colors.BLUE_300)
+        lbl_est = ft.Text(
+            I18n.t("seleccion_estrellas.modo_estudio"),
+            size=13,
+            color=ft.Colors.BLUE_300,
+        )
 
         btn_ref = ft.Container(
             content=lbl_ref,
@@ -769,12 +611,15 @@ class SeleccionEstrellasView:
         selector_modo = ft.Row(
             [
                 ft.Text(
-                    "Modo:", size=13, color=colors["text"], weight=ft.FontWeight.BOLD
+                    I18n.t("seleccion_estrellas.modo_label"),
+                    size=13,
+                    color=colors["text"],
+                    weight=ft.FontWeight.BOLD,
                 ),
                 ft.Row([btn_ref, btn_est], spacing=0),
                 ft.Container(expand=True),
                 ft.Text(
-                    "🔵 toca fila = referencia  │  🔴 toca fila = estudio",
+                    I18n.t("seleccion_estrellas.modo_hint"),
                     size=11,
                     color=colors["text_secondary"],
                     italic=True,
@@ -786,7 +631,7 @@ class SeleccionEstrellasView:
         # ── Resumen ───────────────────────────────────────
         self._resumen_cont = ft.Container(
             content=ft.Text(
-                "Selecciona estrellas para ver el resumen",
+                I18n.t("seleccion_estrellas.resumen_hint"),
                 size=12,
                 color=colors["text_secondary"],
                 italic=True,
@@ -807,13 +652,13 @@ class SeleccionEstrellasView:
                             [
                                 ft.Icon(ft.Icons.TABLE_CHART, color=ft.Colors.WHITE),
                                 ft.Text(
-                                    "Estrellas disponibles",
+                                    I18n.t("seleccion_estrellas.tabla_titulo"),
                                     color=ft.Colors.WHITE,
                                     weight=ft.FontWeight.BOLD,
                                 ),
                                 ft.Container(expand=True),
                                 ft.Text(
-                                    "⚠️ amarillo = sin mag catálogo",
+                                    I18n.t("seleccion_estrellas.tabla_sin_catalogo"),
                                     size=10,
                                     color=ft.Colors.AMBER_200,
                                     italic=True,
@@ -841,17 +686,17 @@ class SeleccionEstrellasView:
 
         # ── Botones ───────────────────────────────────────
         btn_limpiar = ft.OutlinedButton(
-            "Limpiar selección",
+            I18n.t("seleccion_estrellas.btn_limpiar"),
             icon=ft.Icons.CLEAR_ALL,
             on_click=lambda e: self._limpiar(colors),
         )
 
         btn_guardar = ft.FilledButton(
-            "Guardar y Continuar →",
+            I18n.t("seleccion_estrellas.btn_guardar"),
             icon=ft.Icons.SAVE,
             on_click=lambda e: self._on_guardar(colors),
         )
-        BT.register(btn_guardar, "api_mapas.continuar")
+        BT.register(btn_guardar, "seleccion_estrellas.btn_guardar")
 
         # ── Layout ────────────────────────────────────────
         content = ft.Column(
@@ -867,7 +712,7 @@ class SeleccionEstrellasView:
                         horizontal_alignment=(ft.CrossAxisAlignment.CENTER),
                         controls=[
                             ft.Text(
-                                "🌟 Selección de Estrellas",
+                                I18n.t("seleccion_estrellas.titulo"),
                                 size=22,
                                 weight=ft.FontWeight.BOLD,
                                 color=colors["text_primary"],
@@ -880,7 +725,7 @@ class SeleccionEstrellasView:
                                 alignment=ft.Alignment(0, 0),
                             ),
                             ft.Text(
-                                "Rueda del mouse = zoom  │  Arrastra = mover",
+                                I18n.t("seleccion_estrellas.imagen_hint"),
                                 size=11,
                                 italic=True,
                                 color=colors["text_secondary"],
@@ -931,8 +776,29 @@ class SeleccionEstrellasView:
             pass
 
     def _on_guardar(self, colors: dict):
-        ok, msg = self.controller.guardar_csv()
+        ok, msg = self.controller.confirmar_validacion()
         if ok:
-            self._snack(f"✅ {msg}", ft.Colors.GREEN_700)
+            AppState.field_validated = True
+            AppState.field_summary = self.controller.build_field_summary()
+            self._actualizar_resumen(colors)
+            self._snack(
+                I18n.t("seleccion_estrellas.campo_listo"),
+                ft.Colors.GREEN_700,
+            )
+            self.router.navigate("/validacion_estrellas")
         else:
-            self._snack(f"⚠️ {msg}", ft.Colors.AMBER_700)
+            AppState.field_validated = False
+            self._actualizar_resumen(colors)
+            refs = self.controller.get_refs()
+            study = self.controller.get_estudio()
+            if len(refs) < 3:
+                message = I18n.t(
+                    "seleccion_estrellas.campo_faltan_refs"
+                ).format(count=3 - len(refs))
+            elif study is None:
+                message = I18n.t("seleccion_estrellas.campo_falta_estudio")
+            else:
+                message = I18n.t("seleccion_estrellas.guardado_error").format(
+                    msg=msg
+                )
+            self._snack("⚠️ " + message, ft.Colors.AMBER_700)

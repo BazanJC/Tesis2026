@@ -207,6 +207,58 @@ class SeleccionEstrellasController:
     def limpiar_seleccion(self):
         self._refs.clear()
         self._estudio = None
+        AppState.selected_reference_ids = set()
+        AppState.selected_study_id = None
+        AppState.field_validated = False
+        AppState.field_summary = {}
+
+    def build_field_summary(self) -> dict:
+        """Resumen útil para la siguiente vista de tracking."""
+        if self._df is None:
+            return {}
+
+        refs = self.get_refs()
+        estudio = self.get_estudio()
+        zp_g, zp_e, n_zp = self.calcular_zp_global()
+        ok, msg = self.validar_seleccion()
+
+        resumen = {
+            "total_estrellas": len(self._df),
+            "n_referencias": len(refs),
+            "referencias": sorted(refs),
+            "estrella_estudio": estudio,
+            "zp_global": float(zp_g) if pd.notna(zp_g) else None,
+            "zp_error": float(zp_e) if pd.notna(zp_e) else None,
+            "n_zp": int(n_zp),
+            "campo_valido": ok,
+            "mensaje": msg,
+            "imagen_referencia": self._img_path or AppState.reference_image_path,
+            "catalogo_path": self._csv_path,
+        }
+        AppState.field_summary = resumen
+        return resumen
+
+    def confirmar_validacion(self) -> tuple[bool, str]:
+        """Guarda el estado de la selección para que la siguiente vista pueda usarlo."""
+        ok, msg = self.validar_seleccion()
+        if not ok:
+            AppState.field_validated = False
+            return False, msg
+
+        if self._csv_path:
+            guardado_ok, guardado_msg = self.guardar_csv()
+            if not guardado_ok:
+                AppState.field_validated = False
+                return False, guardado_msg
+
+        AppState.selected_reference_ids = set(self._refs)
+        AppState.selected_study_id = self._estudio
+        AppState.reference_image_path = self._img_path
+        AppState.reference_image_name = os.path.basename(self._img_path) if self._img_path else ""
+        AppState.field_catalog_path = self._csv_path
+        AppState.field_validated = True
+        AppState.field_summary = self.build_field_summary()
+        return True, "Campo validado y listo para tracking"
 
     # ── ZP Global ─────────────────────────────────────────────
     def calcular_zp_global(self) -> tuple[float, float, int]:

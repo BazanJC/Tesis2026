@@ -1,7 +1,9 @@
 import os
 import glob
+import numpy as np
 import pandas as pd
 from core.state import AppState
+
 
 class ApiResultadosController:
 
@@ -100,3 +102,74 @@ class ApiResultadosController:
             )
         except (KeyError, ValueError, TypeError):
             return None
+
+    def cargar_coordenadas_locales(
+        self,
+    ) -> tuple[list[tuple[float, float]] | None, str]:
+        """Lee coordenadas de estrellas del archivo CORR como respaldo local."""
+        base = self.get_astrometry_dir()
+        directorios = [base, os.path.join(base, "fits_descargados")]
+        patrones = ["corr_file.fits", "*corr*.fits", "*.corr"]
+        errores = []
+
+        for directorio in directorios:
+            for patron in patrones:
+                for path in glob.glob(os.path.join(directorio, patron)):
+                    try:
+                        from astropy.io import fits
+
+                        with fits.open(path, memmap=False) as hdul:
+                            tabla = next(
+                                (hdu.data for hdu in hdul[1:]
+                                 if hdu.data is not None
+                                 and getattr(hdu.data, "dtype", None) is not None
+                                 and hdu.data.dtype.names),
+                                None,
+                            )
+                            if tabla is None:
+                                errores.append(
+                                    f"{os.path.basename(path)} no contiene tabla.")
+                                continue
+                            columnas = {
+                                str(nombre).casefold(): nombre
+                                for nombre in tabla.dtype.names
+                            }
+                        pares = (
+                            ("field_ra", "field_dec"),
+                            ("ra", "dec"),
+                            ("raicrs", "deicrs"),
+                            ("index_ra", "index_dec"),
+                        )
+                        par = next(
+                            ((columnas[ra], columnas[dec])
+                             for ra, dec in pares
+                             if ra in columnas and dec in columnas),
+                            None,
+                        )
+                        if par is None:
+                            errores.append(
+                                f"{os.path.basename(path)} no contiene RA/Dec.")
+                            continue
+
+                        ra = np.asarray(tabla[par[0]], dtype=np.float64)
+                        dec = np.asarray(tabla[par[1]], dtype=np.float64)
+                        coords = pd.DataFrame(
+                            {"ra": ra, "dec": dec}).dropna()
+                        coords = coords[
+                            coords["ra"].between(0, 360)
+                            & coords["dec"].between(-90, 90)
+                        ].drop_duplicates()
+                        if not coords.empty:
+                            return [
+                                (float(row.ra), float(row.dec))
+                                for row in coords.itertuples(index=False)
+                            ], ""
+                        errores.append(
+                            f"{os.path.basename(path)} no contiene coordenadas válidas.")
+                    except (OSError, ValueError, ImportError) as exc:
+                        errores.append(
+                            f"No se pudo leer {os.path.basename(path)}: {exc}")
+
+        if errores:
+            return None, " ".join(errores)
+        return None, "No se encontró un archivo CORR con coordenadas locales."

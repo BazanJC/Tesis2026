@@ -24,7 +24,7 @@ class FletingApp:
             menu_items.append(
                 ft.TextButton(
                     text=label,
-                    icon=ft.icons.CIRCLE,
+                    icon=ft.Icons.CIRCLE,
                     on_click=lambda e, r=f"/{route}": self.router.navigate(r),
                 )
             )

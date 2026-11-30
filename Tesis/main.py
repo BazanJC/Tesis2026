@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import flet as ft
 from configs.app_config import AppConfig
 from core.logger import get_logger
@@ -14,6 +16,9 @@ def main(page: ft.Page):
         if page.platform in (ft.PagePlatform.WINDOWS,
                               ft.PagePlatform.LINUX,
                               ft.PagePlatform.MACOS):
+            page.window.icon     = str(
+                Path(__file__).resolve().parent / "assets" / "icon.ico"
+            )
             page.window.width     = AppConfig.DEFAULT_SCREEN["width"]
             page.window.height    = AppConfig.DEFAULT_SCREEN["height"]
             page.window.left      = 100

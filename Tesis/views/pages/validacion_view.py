@@ -6,6 +6,7 @@ from views.components.fits_viewer import FitsViewer
 from controllers.validacion_controller import ValidacionController
 from services.fits_processor import FitsProcessor
 from core.i18n import I18n, T, BT
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 class ValidacionView:
@@ -66,12 +67,10 @@ class ValidacionView:
 
         self._rebuild_list()
 
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(
-                f"{I18n.t('validacion.cat_actualizada')}"
-                f"{filename} → {new_cat}"
-            ),
-            open=True,
+        ui_helpers.show_snack(
+            self.page,
+            f"{I18n.t('validacion.cat_actualizada')}"
+            f"{filename} → {new_cat}",
         )
         try:
             self.page.update()

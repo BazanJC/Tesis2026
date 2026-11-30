@@ -1,11 +1,13 @@
 import flet as ft
+
+from core import ui_helpers
 import os
 import concurrent.futures
 from services.fits_processor import FitsProcessor
 
 
 class FitsViewer:
-    """Visualizador FITS con dialog único persistente."""
+    """Visualizador FITS con diálogo de detalle por apertura."""
 
     def __init__(self, page, fits_processor: FitsProcessor,
                  on_image_selected=None, on_category_changed=None):
@@ -28,16 +30,22 @@ class FitsViewer:
         self.vista_color        = None
         self.vista_grises       = None
 
-        # ── Dialog único persistente ──────────────────────────
-        # Se crea UNA vez y se reutiliza — evita ghost dialogs
+        # ── Diálogo por apertura ──────────────────────────────
+        # Flet 1.x: cada apertura crea una instancia nueva montada con
+        # page.show_dialog() y desmontada por su ciclo de dismiss.
+        # Reusar la instancia puede chocar con la ventana del async
+        # dismiss y provocar "Dialog is already opened".
         self._dialog_content = ft.Column(
             scroll=ft.ScrollMode.AUTO,
             spacing=10,
             height=850,
             width=980,
         )
+        self._dialog = None
 
-        self._dialog = ft.AlertDialog(
+    def _build_dialog(self) -> ft.AlertDialog:
+        """Crea una instancia nueva del diálogo de detalle."""
+        return ft.AlertDialog(
             modal=True,
             content=ft.Container(content=self._dialog_content),
             actions=[
@@ -53,10 +61,6 @@ class FitsViewer:
             actions_alignment=ft.MainAxisAlignment.END,
             shape=ft.RoundedRectangleBorder(radius=15),
         )
-
-        # Registrar en overlay UNA vez
-        self.page.overlay.append(self._dialog)
-        self.page.update()
 
     def set_folder_path(self, path: str):
         self.folder_path = path
@@ -85,8 +89,7 @@ class FitsViewer:
 
     # ── Cerrar dialog ─────────────────────────────────────────
     def _on_cerrar(self, e):
-        self._dialog.open = False
-        self.page.update()
+        ui_helpers.pop_dialog(self.page, self._dialog)
 
         if self.current_file and self.folder_path and self.on_image_selected:
             self.on_image_selected(
@@ -109,9 +112,8 @@ class FitsViewer:
 
     def cleanup(self):
         self._limpiar_temp()
-        # Elimina del overlay al destruir la vista
-        if self._dialog in self.page.overlay:
-            self.page.overlay.remove(self._dialog)
+        # Flet 1.x: quita el diálogo de la pila si quedó abierto
+        ui_helpers.pop_dialog(self.page, self._dialog)
 
     # ── Cambiar categoría ─────────────────────────────────────
     def change_category(self, new_cat: str):
@@ -125,12 +127,10 @@ class FitsViewer:
             self.category_text.color = self._cat_color(new_cat)
             self.page.update()
 
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(f"Categoría: {old_cat} → {new_cat}"),
+        ui_helpers.show_snack(
+            self.page, f"Categoría: {old_cat} → {new_cat}",
             bgcolor=ft.Colors.GREY_900,
-            open=True,
         )
-        self.page.update()
 
         if self.on_category_changed:
             self.on_category_changed(self.current_file, new_cat)
@@ -225,7 +225,8 @@ class FitsViewer:
         self.contrast_level   = contrast_level
         file_path = os.path.join(self.folder_path, file)
 
-        # Muestra dialog con spinner mientras procesa
+        # Dialog nuevo + spinner mientras procesa
+        self._dialog = self._build_dialog()
         self._dialog.title = ft.Text("Procesando imagen...",
                                      size=18, color=ft.Colors.BLUE_700)
         self._dialog_content.controls = [
@@ -242,8 +243,7 @@ class FitsViewer:
                 height=200,
             )
         ]
-        self._dialog.open = True
-        self.page.update()
+        ui_helpers.open_dialog(self.page, self._dialog)
 
         # ── Procesar en paralelo ──────────────────────────────
         results = {}

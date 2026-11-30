@@ -1,17 +1,53 @@
 {
-  "app": {
-    "name": "Tesis"
-  },
-  "menu": {
-    "home": "Inicio",
-    "settings": "Configurações",
-    "help": "Ajuda"
-  },
-  "home": {
-    "title": "Bem-vindo ao Tesis"
-  },
-  "settings": {
-    "title": "Configurações",
-    "language": "Idioma"
-  }
+    "app": {
+        "name": "Tesis"
+    },
+    "menu": {
+        "home": "Inicio",
+        "settings": "Configurações",
+        "help": "Ajuda"
+    },
+    "home": {
+        "title": "Bem-vindo ao Tesis"
+    },
+    "settings": {
+        "title": "Configurações",
+        "language": "Idioma"
+    },
+    "validacion_estrellas": {
+        "titulo": "Validação do campo",
+        "estado_listo": "Campo validado e pronto para o tracking",
+        "estado_falta": "Falta validar o campo antes de continuar",
+        "ninguna": "Sem classificação",
+        "estado_estudio": "Estudo #{id}  ·  Referência: {reference}",
+        "descripcion": "Revise cada frame e corrija sua categoria se o classificador errou. As alterações são salvas no CSV de resultados e o tracking as usará como estão.",
+        "total": "frames no total",
+        "sin_frames": "Não há frames para revisar. Preencha a seleção e validação de estrelas primeiro.",
+        "cat_actualizada": "Categoria atualizada: {archivo} → {nueva_categoria}",
+        "cat_error": "Não foi possível atualizar a categoria",
+        "volver": "Voltar às estrelas",
+        "continuar": "Continuar ao tracking",
+        "frames_titulo": "Frames do campo",
+        "mapa_campo": "Mapa do campo (nós)",
+        "mapa_cargando": "Gerando o grafo de nós do campo...",
+        "mapa_error": "Não foi possível gerar o grafo de nós do campo",
+        "graph_title": "Grafo de vizinhos do catálogo (K = {count})",
+        "graph_neighbors": "Vizinhos mais próximos (K={count})",
+        "graph_references": "Referências ({count})",
+        "graph_study": "Estrela de estudo ({count})",
+        "graph_other": "Outras estrelas ({count})",
+        "graph_legend": "Vermelho: estrela de estudo; azul: referências",
+        "graph_catalog_error": "Não foi possível carregar o catálogo de estrelas.",
+        "graph_empty": "O catálogo não tem posições finitas para graficar.",
+        "graph_image_error": "Não foi possível carregar o grafo de vizinhos gerado.",
+        "axis_x": "X (pixels)",
+        "axis_y": "Y (pixels)"
+    },
+    "api_mapas": {
+        "reintentar_descarga": "Repetir download",
+        "job_guardado": "A última astrometria resolveu o Job {job}: não é preciso repetir a análise, apenas baixar os arquivos de novo.",
+        "redescargando": "Repetindo download do Job {job}...",
+        "redescarga_intento": "Baixando arquivos de Astrometry.net (até 5 tentativas por arquivo)...",
+        "redescarga_fallo": "o download falhou de novo — repita o passo de astrometria"
+    }
 }

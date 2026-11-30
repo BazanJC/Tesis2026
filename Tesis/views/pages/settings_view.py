@@ -36,7 +36,6 @@ class SettingsView:
                     on_change=lambda e: self._change_language(e.control.value),
                     content=ft.Column(
                         controls=[
-                            ft.Radio(value="pt", label="Português 🇧🇷"),
                             ft.Radio(value="en", label="English 🇺🇸"),
                             ft.Radio(value="es", label="Español 🇪🇸"),
                         ]

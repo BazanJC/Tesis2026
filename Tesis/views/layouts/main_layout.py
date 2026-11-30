@@ -34,12 +34,17 @@ class MainLayout(ft.Row):
         colors     = get_colors(self._page)
         nav_routes = [r for r in ROUTES if r.get("show_in_top")]
         paths      = [r["path"] for r in nav_routes]
-        selected   = paths.index(self._ruta_actual) if self._ruta_actual in paths else 0
+        current_route = next(
+            (route for route in ROUTES if route["path"] == self._ruta_actual),
+            {},
+        )
+        selected_path = current_route.get("nav_parent", self._ruta_actual)
+        selected = paths.index(selected_path) if selected_path in paths else 0
 
         destinations = [
             ft.NavigationRailDestination(
                 icon=r["icon"],
-                selected_icon=r["icon"],
+                selected_icon=r.get("selected_icon", r["icon"]),
                 label=I18n.t(r["label"]) if "." in r["label"] else r["label"],
             )
             for r in nav_routes
@@ -70,6 +75,68 @@ class MainLayout(ft.Row):
             # ← agrega esta línea, igual que el toggle_tema
             self.router.navigate(self._ruta_actual)
 
+        leading_controls = [
+            ft.Container(height=16),
+            ft.Icon(ft.Icons.STARS, color=colors["icon_color"], size=36),
+            ft.Text(
+                I18n.t("app.name"),
+                size=11,
+                weight=ft.FontWeight.BOLD,
+                color=colors["text_primary"],
+                text_align=ft.TextAlign.CENTER,
+            ),
+            ft.Container(height=8),
+        ]
+        workflow_key = current_route.get("workflow")
+        if workflow_key:
+            step = current_route["workflow_step"]
+            total = current_route["workflow_total"]
+            leading_controls.extend(
+                [
+                    ft.Container(
+                        width=210,
+                        padding=10,
+                        border_radius=10,
+                        bgcolor=colors["panel_bg"],
+                        border=ft.Border.all(1, colors["panel_border"]),
+                        content=ft.Column(
+                            spacing=6,
+                            controls=[
+                                ft.Text(
+                                    I18n.t("nav.workflow"),
+                                    size=10,
+                                    weight=ft.FontWeight.BOLD,
+                                    color=colors["text_secondary"],
+                                ),
+                                ft.Text(
+                                    I18n.t(workflow_key),
+                                    size=12,
+                                    weight=ft.FontWeight.W_600,
+                                    color=colors["text_primary"],
+                                    max_lines=1,
+                                    overflow=ft.TextOverflow.ELLIPSIS,
+                                ),
+                                ft.ProgressBar(
+                                    value=step / total,
+                                    color=colors["primary"],
+                                    bgcolor=colors["panel_border"],
+                                    height=4,
+                                ),
+                                ft.Text(
+                                    I18n.t("nav.step").format(
+                                        current=step,
+                                        total=total,
+                                    ),
+                                    size=10,
+                                    color=colors["text_secondary"],
+                                ),
+                            ],
+                        ),
+                    ),
+                    ft.Container(height=8),
+                ]
+            )
+
         return ft.NavigationRail(
             selected_index=selected,
             label_type=ft.NavigationRailLabelType.ALL,
@@ -81,19 +148,7 @@ class MainLayout(ft.Row):
             on_change=lambda e: self.router.navigate(paths[e.control.selected_index]),
             leading=ft.Column(
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[
-                    ft.Container(height=16),
-                    ft.Icon(ft.Icons.STARS,
-                            color=colors["icon_color"], size=36),
-                    ft.Text(
-                        I18n.t("app.name"),
-                        size=11,
-                        weight=ft.FontWeight.BOLD,
-                        color=colors["text_primary"],
-                        text_align=ft.TextAlign.CENTER,
-                    ),
-                    ft.Container(height=8),
-                ],
+                controls=leading_controls,
             ),
             trailing=ft.Column(
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,

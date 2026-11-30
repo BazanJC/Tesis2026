@@ -1,11 +1,10 @@
 import flet as ft
 import os
-import threading
-import asyncio
 from views.layouts.main_layout import MainLayout
 from controllers.api_resultados_controller import ApiResultadosController
 from services.star_map_service import StarMapService
 from core.i18n import I18n, T, BT
+from core import ui_helpers
 from configs.theme import get_colors, Sizes
 
 
@@ -19,6 +18,7 @@ class ApiResultadosView:
         self._mapa_dialog = None
         self._generating_map = False
         self._loop = None  # Para almacenar el event loop
+        self._enrich_star_names = None
 
         # Cargar datos
         self.controller.setup_dirs()
@@ -30,13 +30,7 @@ class ApiResultadosView:
 
     # ── Helpers ───────────────────────────────────────────────
     def _snack(self, msg: str, color=None):
-        colors = get_colors(self.page)
-        self.page.snack_bar = ft.SnackBar(
-            content=ft.Text(msg, color=ft.Colors.WHITE),
-            bgcolor=color or colors["button_bg"],
-            open=True,
-        )
-        self.page.update()
+        ui_helpers.show_snack(self.page, msg, bgcolor=color or ft.Colors.BLUE_700)
 
     def _init_dialog(self):
         if self._mapa_dialog is None:
@@ -45,17 +39,14 @@ class ApiResultadosView:
                 shape=ft.RoundedRectangleBorder(radius=14),
                 actions_alignment=ft.MainAxisAlignment.END,
             )
-            self.page.overlay.append(self._mapa_dialog)
 
     def _open_mapa(self):
         self._init_dialog()
-        self._mapa_dialog.open = True
-        self.page.update()
+        ui_helpers.open_dialog(self.page, self._mapa_dialog)
 
     def _close_mapa(self, e=None):
         if self._mapa_dialog:
-            self._mapa_dialog.open = False
-            self.page.update()
+            ui_helpers.pop_dialog(self.page, self._mapa_dialog)
 
     # ── Tarjeta de calibración ────────────────────────────────
     def _cal_card(self, label: str, value: str, colors: dict) -> ft.Container:
@@ -74,7 +65,7 @@ class ApiResultadosView:
     # ── Mapa estelar optimizado ───────────────────────────────
     def _show_mapa(self, e, colors: dict):
         if self._generating_map:
-            self._snack("Ya se está generando el mapa...",
+            self._snack(I18n.t("api_resultados.mapa_ya_generando"),
                         ft.Colors.AMBER_700)
             return
 
@@ -91,6 +82,11 @@ class ApiResultadosView:
             return
 
         ra_c, dec_c, radio = coords
+        enriquecer_nombres = bool(
+            self._enrich_star_names and self._enrich_star_names.value
+        )
+        coordenadas_locales, error_local = (
+            self.controller.cargar_coordenadas_locales())
         self._generating_map = True
         self._init_dialog()
 
@@ -98,10 +94,15 @@ class ApiResultadosView:
         loading = ft.Column([
             ft.ProgressRing(width=50, height=50,
                             color=colors["button_bg"]),
-            ft.Text("Generando mapa estelar...",
+            ft.Text(I18n.t("api_resultados.mapa_generando"),
                     size=14, color=colors["text_primary"]),
-            ft.Text("Consultando catálogo VizieR...",
+            ft.Text(I18n.t("api_resultados.catalogo_local"),
                     size=11, color=colors["text_secondary"]),
+            *(
+                [ft.Text(I18n.t("api_resultados.vizier_consultando"),
+                         size=11, color=colors["text_secondary"])]
+                if enriquecer_nombres else []
+            ),
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         spacing=10)
 
@@ -117,7 +118,7 @@ class ApiResultadosView:
         self._mapa_dialog.title = ft.Row([
             ft.Icon(ft.Icons.STAR_RATE,
                     color=ft.Colors.AMBER_400, size=24),
-            ft.Text("Mapa Estelar", size=18,
+            ft.Text(I18n.t("api_resultados.mapa_estelar"), size=18,
                     weight=ft.FontWeight.BOLD,
                     color=colors["text_primary"]),
         ], spacing=10)
@@ -125,8 +126,9 @@ class ApiResultadosView:
         self._mapa_dialog.content = ft.Container(
             content=ft.Column([
                 ft.Text(
-                    f"RA {ra_c:.3f}° | Dec {dec_c:.3f}° "
-                    f"| Radio {radio:.3f}°",
+                    I18n.t("api_resultados.centro_mapa").format(
+                        ra=ra_c, dec=dec_c, radius=radio
+                    ),
                     size=11, color=colors["text_secondary"],
                     text_align=ft.TextAlign.CENTER),
                 ft.Container(height=5),
@@ -140,7 +142,7 @@ class ApiResultadosView:
 
         self._mapa_dialog.actions = [
             ft.TextButton(
-                "Cerrar", on_click=self._close_mapa,
+                I18n.t("api_resultados.cerrar"), on_click=self._close_mapa,
                 style=ft.ButtonStyle(color=colors["button_bg"])),
         ]
 
@@ -152,7 +154,10 @@ class ApiResultadosView:
         def _generate():
             try:
                 b64, msg = StarMapService.generar(
-                    ra_c, dec_c, radio)
+                    ra_c, dec_c, radio, coordenadas_locales,
+                    enriquecer_nombres=enriquecer_nombres)
+                if not b64 and error_local:
+                    msg = f"{msg}\n{error_local}"
             except Exception as ex:
                 b64, msg = None, str(ex)
 
@@ -169,34 +174,36 @@ class ApiResultadosView:
                     boundary_margin=ft.Margin.all(20),
                     constrained=False,
                 )
-                self.page.snack_bar = ft.SnackBar(
-                    content=ft.Text(f"✅ {msg}",
-                                    color=ft.Colors.WHITE),
-                    bgcolor=ft.Colors.GREEN_700,
-                    open=True,
+                es_respaldo_local = msg.startswith("Mapa local generado")
+                hay_aviso = "Aviso:" in msg
+                ui_helpers.show_snack(
+                    self.page,
+                    f"{'⚠️' if es_respaldo_local or hay_aviso else '✅'} {msg}",
+                    bgcolor=(
+                        ft.Colors.AMBER_800
+                        if es_respaldo_local or hay_aviso
+                        else ft.Colors.GREEN_700
+                    ),
                 )
             else:
                 img_container.content = ft.Column([
                     ft.Icon(ft.Icons.ERROR_OUTLINE,
                             color=ft.Colors.RED_400, size=40),
-                    ft.Text("Error al generar el mapa",
+                    ft.Text(I18n.t("api_resultados.error_mapa"),
                             color=ft.Colors.RED_400, size=14),
                     ft.Text(msg, size=11,
                             color=colors["text_secondary"],
                             text_align=ft.TextAlign.CENTER),
                     ft.FilledButton(
-                        "Reintentar",
+                        I18n.t("api_resultados.reintentar_mapa"),
                         icon=ft.Icons.REFRESH,
                         on_click=lambda e: self._show_mapa(
                             e, colors)),
                 ], horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=8,
                 alignment=ft.MainAxisAlignment.CENTER)
-                self.page.snack_bar = ft.SnackBar(
-                    content=ft.Text(f"❌ {msg}",
-                                    color=ft.Colors.WHITE),
-                    bgcolor=ft.Colors.RED_700,
-                    open=True,
+                ui_helpers.show_snack(
+                    self.page, f"❌ {msg}", bgcolor=ft.Colors.RED_700,
                 )
 
             self._generating_map = False
@@ -359,6 +366,11 @@ class ApiResultadosView:
         btn_actualizar = ft.FilledTonalButton(
             I18n.t("api_resultados.actualizar"), icon=ft.Icons.REFRESH, on_click=actualizar
         )
+        self._enrich_star_names = ft.Checkbox(
+            label=I18n.t("api_resultados.vizier_opcional"),
+            value=False,
+            tooltip=I18n.t("api_resultados.vizier_tooltip"),
+        )
         btn_mapa = ft.FilledButton(
             I18n.t("api_resultados.mapa_estelar"), icon=ft.Icons.MAP,
             on_click=lambda e: self._show_mapa(e, colors)
@@ -395,7 +407,8 @@ class ApiResultadosView:
                               weight=ft.FontWeight.BOLD,
                               color=colors["text_primary"]),
                             ft.Container(height=4),
-                            ft.Row([btn_actualizar, btn_mapa], spacing=12),
+                            ft.Row([btn_actualizar, btn_mapa, self._enrich_star_names],
+                                   spacing=12, wrap=True),
                             cal_panel,
                             fits_panel,
                             ft.Row(alignment=ft.MainAxisAlignment.END, controls=[btn_continuar]),
